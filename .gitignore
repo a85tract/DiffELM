@@ -1,0 +1,14 @@
+# the E3SM Fortran is not redistributed here: no preprocessed copies
+# (output/staged, regenerate with recast-elm's case/stage.py) and no
+# generated recorder or probed caller
+/output/staged/
+/output/recorded*/staged/
+*.f90
+*.F90
+# bytecode and compiled artefacts
+__pycache__/
+*.pyc
+*.so
+*.o
+*.mod
+.venv/

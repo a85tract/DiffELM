@@ -1,0 +1,9 @@
+fortran:photosynthesismod
+  [ok ] frontend   elm                       
+  [ok ] transform  port.elm-jax              
+  [ok ] oracle     dump-replay                 dump-replay:photosynthesismod:351fc2e74786ada9
+  [ok ] verifier   differential.tolerance      ulp_bounded: every one of 129024 points within 9 ULP (gate 32); 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesishydraulicstress (never called under the case's flags (use_hydrstress = .false., use_c13 = .false.); its own state object params_inst is of a type private to the module, which no recorder can use-associate -- a later unit under its own case), photosynthesishydraulicstress_flat (never called under the case's flags (use_hydrstress = .false., use_c13 = .false.); its own state object params_inst is of a type private to the module, which no recorder can use-associate -- a later unit under its own case), photosynthesistotal (not probed on this recording (record.py --subprograms photosynthesis photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
+  [ok ] store      fs-evidence                 1 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/a202dafb5310a1554b6e8ae86be447462e323814e65834265e3fbb3a1576a625.json
+
+1 unit(s), 1 verdict(s), all passed

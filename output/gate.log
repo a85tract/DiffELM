@@ -1,0 +1,13 @@
+fortran:photosynthesismod
+  [ok ] frontend   elm                       
+  [ok ] transform  translate.elm             
+  [ok ] verifier   static.rwset                sampled: 93 blocks match; waived readparams/B006: framework stub: ncd_io; readparams/B010: framework stub: ncd_io; readparams/B014: framework stub: ncd_io; readparams/B020: framework stub: ncd_io; readparams/B026: framework stub: ncd_io
+  [ok ] oracle     dump-replay                 dump-replay:photosynthesismod:68d2a3a38dbce5cc
+  [ok ] verifier   differential.bitexact       bit_exact: 61440 points across 1 subprogram(s), all bit-exact; 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesishydraulicstress (never called under the case's flags (use_hydrstress = .false., use_c13 = .false.); its own state object params_inst is of a type private to the module, which no recorder can use-associate -- a later unit under its own case), photosynthesishydraulicstress_flat (never called under the case's flags (use_hydrstress = .false., use_c13 = .false.); its own state object params_inst is of a type private to the module, which no recorder can use-associate -- a later unit under its own case), photosynthesistotal (not probed on this recording (record.py --subprograms photosynthesis photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
+  [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
+  [ok ] store      fs-evidence                 3 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/811afb43a106f38a4d46f14ded033623d09088ef327474fc4107827e0b90923c.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/b7f437a694baeab50e9d6a6fb25bd6fd58fe18fd9c1bf35361c515242b7cb64f.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/5e355328640607b638cfe7a367bb0681cb1f6b1d6c0f0324edf5e160ac21bbe6.json
+
+1 unit(s), 3 verdict(s), all passed
