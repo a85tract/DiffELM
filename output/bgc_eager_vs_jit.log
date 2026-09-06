@@ -1,0 +1,5 @@
+photosyns_vars__psnsun_z_patch: recorded np.float64(5.012175646334206)  numpy np.float64(5.012175646334206)  eager np.float64(5.181070016013993)  jit np.float64(5.1810700160139955)
+photosyns_vars__ac_patch: recorded np.float64(5.221656182776961)  numpy np.float64(5.221656182776961)  eager np.float64(5.404791041785722)  jit np.float64(5.404791041785728)
+photosyns_vars__aj_patch: recorded np.float64(7.976862105878317)  numpy np.float64(7.976862105878317)  eager np.float64(8.154657035596646)  jit np.float64(8.154657035596626)
+photosyns_vars__gs_mol_patch: recorded np.float64(68120.80790230074)  numpy np.float64(68120.80790230074)  eager np.float64(70412.42612185629)  jit np.float64(70412.42612185633)
+photosyns_vars__cisun_z_patch: recorded np.float64(24.533077158173494)  numpy np.float64(24.533077158173494)  eager np.float64(24.48066213201541)  jit np.float64(24.480662132015407)

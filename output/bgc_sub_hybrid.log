@@ -1,0 +1,16 @@
+hybrid: captured 3 call(s) from dump 0007
+call 0: numpy returns 4 value(s), jax returns 8
+   out[0] max ULP 0  numpy=[24.53156428]  jax=[24.53156428]
+   out[1] max ULP 157478804926544  numpy=[68120.8079023]  jax=[70412.42612186]
+   out[2] max ULP 0  numpy=[1.]  jax=[1.]
+   out[3] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 1: numpy returns 4 value(s), jax returns 8
+   out[0] max ULP 2  numpy=[23.16274869]  jax=[23.16274869]
+   out[1] max ULP 2  numpy=[75320.75651082]  jax=[75320.75651082]
+   out[2] max ULP 0  numpy=[1.]  jax=[1.]
+   out[3] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 2: numpy returns 4 value(s), jax returns 8
+   out[0] max ULP 1  numpy=[15.46542787]  jax=[15.46542787]
+   out[1] max ULP 0  numpy=[282242.14075427]  jax=[282242.14075427]
+   out[2] max ULP 0  numpy=[2.]  jax=[2.]
+   out[3] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'

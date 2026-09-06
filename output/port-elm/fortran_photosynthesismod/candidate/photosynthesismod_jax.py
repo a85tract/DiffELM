@@ -1503,10 +1503,10 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
     iter = jnp.int32(0)
     _done_1 = False
 
-    def _body_13(_w1, _c):
+    def _body_14(_w1, _c):
         _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
 
-        def _true_12(_c):
+        def _true_13(_c):
             _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
 
             def _true_1(_c):
@@ -1519,7 +1519,7 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
                 return (_done_1,)
             _done_1, = lax.cond(iter == itmax, _true_1, _false_1, (_done_1,))
 
-            def _true_11(_c):
+            def _true_12(_c):
                 iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
                 iter = iter + 1
 
@@ -1564,104 +1564,113 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
                     return (x, _ret)
                 x, _ret = lax.cond(jnp.logical_or(abs(xm) <= tol1, fb == 0.0), _true_4, _false_4, (x, _ret))
 
-                def _true_8(_c):
-                    s, p, q, r, e, d = _c
-                    s = fb / fa
+                def _true_11(_c):
+                    s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
 
-                    def _true_5(_c):
-                        p, q, r = _c
-                        p = F_2P * xm * s
-                        q = 1.0 - s
-                        return (p, q, r)
+                    def _true_8(_c):
+                        s, p, q, r, e, d = _c
+                        s = fb / fa
 
-                    def _false_5(_c):
-                        p, q, r = _c
-                        q = fa / fc
-                        r = fb / fc
-                        p = s * (F_2P * xm * q * (q - r) - (b - a) * (r - 1.0))
-                        q = (q - 1.0) * (r - 1.0) * (s - 1.0)
-                        return (p, q, r)
-                    p, q, r = lax.cond(a == c, _true_5, _false_5, (p, q, r))
+                        def _true_5(_c):
+                            p, q, r = _c
+                            p = F_2P * xm * s
+                            q = 1.0 - s
+                            return (p, q, r)
 
-                    def _true_6(_c):
-                        q, = _c
-                        q = -q
-                        return (q,)
+                        def _false_5(_c):
+                            p, q, r = _c
+                            q = fa / fc
+                            r = fb / fc
+                            p = s * (F_2P * xm * q * (q - r) - (b - a) * (r - 1.0))
+                            q = (q - 1.0) * (r - 1.0) * (s - 1.0)
+                            return (p, q, r)
+                        p, q, r = lax.cond(a == c, _true_5, _false_5, (p, q, r))
 
-                    def _false_6(_c):
-                        q, = _c
-                        return (q,)
-                    q, = lax.cond(p > 0.0, _true_6, _false_6, (q,))
-                    p = abs(p)
+                        def _true_6(_c):
+                            q, = _c
+                            q = -q
+                            return (q,)
 
-                    def _true_7(_c):
-                        e, d = _c
-                        e = d
-                        d = p / q
-                        return (e, d)
+                        def _false_6(_c):
+                            q, = _c
+                            return (q,)
+                        q, = lax.cond(p > 0.0, _true_6, _false_6, (q,))
+                        p = abs(p)
 
-                    def _false_7(_c):
-                        e, d = _c
+                        def _true_7(_c):
+                            e, d = _c
+                            e = d
+                            d = p / q
+                            return (e, d)
+
+                        def _false_7(_c):
+                            e, d = _c
+                            d = xm
+                            e = d
+                            return (e, d)
+                        e, d = lax.cond(F_2P * p < _f_min(F_3P * xm * q - abs(tol1 * q), abs(e * q)), _true_7, _false_7, (e, d))
+                        return (s, p, q, r, e, d)
+
+                    def _false_8(_c):
+                        s, p, q, r, e, d = _c
                         d = xm
                         e = d
-                        return (e, d)
-                    e, d = lax.cond(F_2P * p < _f_min(F_3P * xm * q - abs(tol1 * q), abs(e * q)), _true_7, _false_7, (e, d))
-                    return (s, p, q, r, e, d)
+                        return (s, p, q, r, e, d)
+                    s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e) >= tol1, abs(fa) > abs(fb)), _true_8, _false_8, (s, p, q, r, e, d))
+                    a = b
+                    fa = fb
 
-                def _false_8(_c):
-                    s, p, q, r, e, d = _c
-                    d = xm
-                    e = d
-                    return (s, p, q, r, e, d)
-                s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e) >= tol1, abs(fa) > abs(fb)), _true_8, _false_8, (s, p, q, r, e, d))
-                a = b
-                fa = fb
+                    def _true_9(_c):
+                        b, = _c
+                        b = b + d
+                        return (b,)
 
-                def _true_9(_c):
-                    b, = _c
-                    b = b + d
-                    return (b,)
+                    def _false_9(_c):
+                        b, = _c
+                        b = b + _f_sign(tol1, xm)
+                        return (b,)
+                    b, = lax.cond(abs(d) > tol1, _true_9, _false_9, (b,))
+                    fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(b, ip, iv, ic, it, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
 
-                def _false_9(_c):
-                    b, = _c
-                    b = b + _f_sign(tol1, xm)
-                    return (b,)
-                b, = lax.cond(abs(d) > tol1, _true_9, _false_9, (b,))
-                fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(b, ip, iv, ic, it, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
+                    def _true_10(_c):
+                        _done_1, = _c
+                        _done_1 = True
+                        return (_done_1,)
 
-                def _true_10(_c):
-                    _done_1, = _c
-                    _done_1 = True
-                    return (_done_1,)
+                    def _false_10(_c):
+                        _done_1, = _c
+                        return (_done_1,)
+                    _done_1, = lax.cond(fb == 0.0, _true_10, _false_10, (_done_1,))
+                    return (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
 
-                def _false_10(_c):
-                    _done_1, = _c
-                    return (_done_1,)
-                _done_1, = lax.cond(fb == 0.0, _true_10, _false_10, (_done_1,))
+                def _false_11(_c):
+                    s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
+                    return (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
+                s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(jnp.logical_not(_ret), _true_11, _false_11, (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
                 return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
 
-            def _false_11(_c):
+            def _false_12(_c):
                 iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
                 return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
-            iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_11, _false_11, (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
+            iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_12, _false_12, (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
             return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
-        def _false_12(_c):
+        def _false_13(_c):
             _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
             return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
-        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_not(_done_1), _true_12, _false_12, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
+        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_and(jnp.logical_not(_done_1), jnp.logical_not(_ret)), _true_13, _false_13, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
         return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
-    _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.fori_loop(0, 21, _body_13, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
+    _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.fori_loop(0, 21, _body_14, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
 
-    def _true_14(_c):
+    def _true_15(_c):
         x, = _c
         x = b
         return (x,)
 
-    def _false_14(_c):
+    def _false_15(_c):
         x, = _c
         return (x,)
-    x, = lax.cond(jnp.logical_not(_ret), _true_14, _false_14, (x,))
+    x, = lax.cond(jnp.logical_not(_ret), _true_15, _false_15, (x,))
     return (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
 
@@ -3300,10 +3309,10 @@ def _brent_phs_flat_k_impl(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sh
     iter = jnp.int32(0)
     _done_1 = False
 
-    def _body_18(_w1, _c):
+    def _body_19(_w1, _c):
         _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _c
 
-        def _true_17(_c):
+        def _true_18(_c):
             _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _c
 
             def _true_1(_c):
@@ -3316,7 +3325,7 @@ def _brent_phs_flat_k_impl(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sh
                 return (_done_1,)
             _done_1, = lax.cond(iter == itmax, _true_1, _false_1, (_done_1,))
 
-            def _true_16(_c):
+            def _true_17(_c):
                 iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1 = _c
                 iter = iter + 1
 
@@ -3385,121 +3394,130 @@ def _brent_phs_flat_k_impl(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sh
                     return (xsun, xsha, _ret)
                 xsun, xsha, _ret = lax.cond(jnp.logical_or(abs(xm[SUN - 1]) <= tol1[SUN - 1], fb[SUN - 1] == 0.0), _true_7, _false_7, (xsun, xsha, _ret))
 
-                def _body_14(phase, _c):
-                    s, p, q, r, e, d, a, fa, b = _c
+                def _true_16(_c):
+                    s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _c
 
-                    def _true_13(_c):
+                    def _body_14(phase, _c):
                         s, p, q, r, e, d, a, fa, b = _c
 
-                        def _true_11(_c):
-                            s, p, q, r, e, d = _c
-                            s = s.at[phase - 1].set(fb[phase - 1] / fa[phase - 1])
+                        def _true_13(_c):
+                            s, p, q, r, e, d, a, fa, b = _c
 
-                            def _true_8(_c):
-                                p, q, r = _c
-                                p = p.at[phase - 1].set(F_2P * xm[phase - 1] * s[phase - 1])
-                                q = q.at[phase - 1].set(1.0 - s[phase - 1])
-                                return (p, q, r)
+                            def _true_11(_c):
+                                s, p, q, r, e, d = _c
+                                s = s.at[phase - 1].set(fb[phase - 1] / fa[phase - 1])
 
-                            def _false_8(_c):
-                                p, q, r = _c
-                                q = q.at[phase - 1].set(fa[phase - 1] / fc[phase - 1])
-                                r = r.at[phase - 1].set(fb[phase - 1] / fc[phase - 1])
-                                p = p.at[phase - 1].set(s[phase - 1] * (F_2P * xm[phase - 1] * q[phase - 1] * (q[phase - 1] - r[phase - 1]) - (b[phase - 1] - a[phase - 1]) * (r[phase - 1] - 1.0)))
-                                q = q.at[phase - 1].set((q[phase - 1] - 1.0) * (r[phase - 1] - 1.0) * (s[phase - 1] - 1.0))
-                                return (p, q, r)
-                            p, q, r = lax.cond(a[phase - 1] == c[phase - 1], _true_8, _false_8, (p, q, r))
+                                def _true_8(_c):
+                                    p, q, r = _c
+                                    p = p.at[phase - 1].set(F_2P * xm[phase - 1] * s[phase - 1])
+                                    q = q.at[phase - 1].set(1.0 - s[phase - 1])
+                                    return (p, q, r)
 
-                            def _true_9(_c):
-                                q, = _c
-                                q = q.at[phase - 1].set(-q[phase - 1])
-                                return (q,)
+                                def _false_8(_c):
+                                    p, q, r = _c
+                                    q = q.at[phase - 1].set(fa[phase - 1] / fc[phase - 1])
+                                    r = r.at[phase - 1].set(fb[phase - 1] / fc[phase - 1])
+                                    p = p.at[phase - 1].set(s[phase - 1] * (F_2P * xm[phase - 1] * q[phase - 1] * (q[phase - 1] - r[phase - 1]) - (b[phase - 1] - a[phase - 1]) * (r[phase - 1] - 1.0)))
+                                    q = q.at[phase - 1].set((q[phase - 1] - 1.0) * (r[phase - 1] - 1.0) * (s[phase - 1] - 1.0))
+                                    return (p, q, r)
+                                p, q, r = lax.cond(a[phase - 1] == c[phase - 1], _true_8, _false_8, (p, q, r))
 
-                            def _false_9(_c):
-                                q, = _c
-                                return (q,)
-                            q, = lax.cond(p[phase - 1] > 0.0, _true_9, _false_9, (q,))
-                            p = p.at[phase - 1].set(abs(p[phase - 1]))
+                                def _true_9(_c):
+                                    q, = _c
+                                    q = q.at[phase - 1].set(-q[phase - 1])
+                                    return (q,)
 
-                            def _true_10(_c):
-                                e, d = _c
-                                e = e.at[phase - 1].set(d[phase - 1])
-                                d = d.at[phase - 1].set(p[phase - 1] / q[phase - 1])
-                                return (e, d)
+                                def _false_9(_c):
+                                    q, = _c
+                                    return (q,)
+                                q, = lax.cond(p[phase - 1] > 0.0, _true_9, _false_9, (q,))
+                                p = p.at[phase - 1].set(abs(p[phase - 1]))
 
-                            def _false_10(_c):
-                                e, d = _c
+                                def _true_10(_c):
+                                    e, d = _c
+                                    e = e.at[phase - 1].set(d[phase - 1])
+                                    d = d.at[phase - 1].set(p[phase - 1] / q[phase - 1])
+                                    return (e, d)
+
+                                def _false_10(_c):
+                                    e, d = _c
+                                    d = d.at[phase - 1].set(xm[phase - 1])
+                                    e = e.at[phase - 1].set(d[phase - 1])
+                                    return (e, d)
+                                e, d = lax.cond(F_2P * p[phase - 1] < _f_min(F_3P * xm[phase - 1] * q[phase - 1] - abs(tol1[phase - 1] * q[phase - 1]), abs(e[phase - 1] * q[phase - 1])), _true_10, _false_10, (e, d))
+                                return (s, p, q, r, e, d)
+
+                            def _false_11(_c):
+                                s, p, q, r, e, d = _c
                                 d = d.at[phase - 1].set(xm[phase - 1])
                                 e = e.at[phase - 1].set(d[phase - 1])
-                                return (e, d)
-                            e, d = lax.cond(F_2P * p[phase - 1] < _f_min(F_3P * xm[phase - 1] * q[phase - 1] - abs(tol1[phase - 1] * q[phase - 1]), abs(e[phase - 1] * q[phase - 1])), _true_10, _false_10, (e, d))
-                            return (s, p, q, r, e, d)
+                                return (s, p, q, r, e, d)
+                            s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e[phase - 1]) >= tol1[phase - 1], abs(fa[phase - 1]) > abs(fb[phase - 1])), _true_11, _false_11, (s, p, q, r, e, d))
+                            a = a.at[phase - 1].set(b[phase - 1])
+                            fa = fa.at[phase - 1].set(fb[phase - 1])
 
-                        def _false_11(_c):
-                            s, p, q, r, e, d = _c
-                            d = d.at[phase - 1].set(xm[phase - 1])
-                            e = e.at[phase - 1].set(d[phase - 1])
-                            return (s, p, q, r, e, d)
-                        s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e[phase - 1]) >= tol1[phase - 1], abs(fa[phase - 1]) > abs(fb[phase - 1])), _true_11, _false_11, (s, p, q, r, e, d))
-                        a = a.at[phase - 1].set(b[phase - 1])
-                        fa = fa.at[phase - 1].set(fb[phase - 1])
+                            def _true_12(_c):
+                                b, = _c
+                                b = b.at[phase - 1].set(b[phase - 1] + d[phase - 1])
+                                return (b,)
 
-                        def _true_12(_c):
-                            b, = _c
-                            b = b.at[phase - 1].set(b[phase - 1] + d[phase - 1])
-                            return (b,)
+                            def _false_12(_c):
+                                b, = _c
+                                b = b.at[phase - 1].set(b[phase - 1] + _f_sign(tol1[phase - 1], xm[phase - 1]))
+                                return (b,)
+                            b, = lax.cond(abs(d[phase - 1]) > tol1[phase - 1], _true_12, _false_12, (b,))
+                            return (s, p, q, r, e, d, a, fa, b)
 
-                        def _false_12(_c):
-                            b, = _c
-                            b = b.at[phase - 1].set(b[phase - 1] + _f_sign(tol1[phase - 1], xm[phase - 1]))
-                            return (b,)
-                        b, = lax.cond(abs(d[phase - 1]) > tol1[phase - 1], _true_12, _false_12, (b,))
+                        def _false_13(_c):
+                            s, p, q, r, e, d, a, fa, b = _c
+                            return (s, p, q, r, e, d, a, fa, b)
+                        s, p, q, r, e, d, a, fa, b = lax.cond(phase < nphs + 1, _true_13, _false_13, (s, p, q, r, e, d, a, fa, b))
                         return (s, p, q, r, e, d, a, fa, b)
+                    s, p, q, r, e, d, a, fa, b = lax.fori_loop(1, a.shape[0] + 1, _body_14, (s, p, q, r, e, d, a, fa, b))
+                    x, _t1, _t2, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, b[SUN - 1], b[SHA - 1], ip, iv, ic, it, bsun, bsha, bflag, gb_mol, gs_mol_sun, gs_mol_sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                    fb = fb.at[SUN - 1].set(_t1)
+                    fb = fb.at[SHA - 1].set(_t2)
 
-                    def _false_13(_c):
-                        s, p, q, r, e, d, a, fa, b = _c
-                        return (s, p, q, r, e, d, a, fa, b)
-                    s, p, q, r, e, d, a, fa, b = lax.cond(phase < nphs + 1, _true_13, _false_13, (s, p, q, r, e, d, a, fa, b))
-                    return (s, p, q, r, e, d, a, fa, b)
-                s, p, q, r, e, d, a, fa, b = lax.fori_loop(1, a.shape[0] + 1, _body_14, (s, p, q, r, e, d, a, fa, b))
-                x, _t1, _t2, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, b[SUN - 1], b[SHA - 1], ip, iv, ic, it, bsun, bsha, bflag, gb_mol, gs_mol_sun, gs_mol_sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
-                fb = fb.at[SUN - 1].set(_t1)
-                fb = fb.at[SHA - 1].set(_t2)
+                    def _true_15(_c):
+                        _done_1, = _c
+                        _done_1 = True
+                        return (_done_1,)
 
-                def _true_15(_c):
-                    _done_1, = _c
-                    _done_1 = True
-                    return (_done_1,)
+                    def _false_15(_c):
+                        _done_1, = _c
+                        return (_done_1,)
+                    _done_1, = lax.cond(jnp.logical_and(fb[SUN - 1] == 0.0, fb[SHA - 1] == 0.0), _true_15, _false_15, (_done_1,))
+                    return (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1)
 
-                def _false_15(_c):
-                    _done_1, = _c
-                    return (_done_1,)
-                _done_1, = lax.cond(jnp.logical_and(fb[SUN - 1] == 0.0, fb[SHA - 1] == 0.0), _true_15, _false_15, (_done_1,))
+                def _false_16(_c):
+                    s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _c
+                    return (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1)
+                s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = lax.cond(jnp.logical_not(_ret), _true_16, _false_16, (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1))
                 return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1)
 
-            def _false_16(_c):
+            def _false_17(_c):
                 iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1 = _c
                 return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1)
-            iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_16, _false_16, (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1))
+            iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_17, _false_17, (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1))
             return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
 
-        def _false_17(_c):
+        def _false_18(_c):
             _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _c
             return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
-        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = lax.cond(jnp.logical_not(_done_1), _true_17, _false_17, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
+        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = lax.cond(jnp.logical_and(jnp.logical_not(_done_1), jnp.logical_not(_ret)), _true_18, _false_18, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
         return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
-    _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = lax.fori_loop(0, 21, _body_18, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
+    _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = lax.fori_loop(0, 21, _body_19, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
 
-    def _true_19(_c):
+    def _true_20(_c):
         xsun, xsha = _c
         xsun = b[SUN - 1]
         xsha = b[SHA - 1]
         return (xsun, xsha)
 
-    def _false_19(_c):
+    def _false_20(_c):
         xsun, xsha = _c
         return (xsun, xsha)
-    xsun, xsha = lax.cond(jnp.logical_not(_ret), _true_19, _false_19, (xsun, xsha))
+    xsun, xsha = lax.cond(jnp.logical_not(_ret), _true_20, _false_20, (xsun, xsha))
     return (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
 
 

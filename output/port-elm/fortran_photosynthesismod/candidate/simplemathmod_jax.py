@@ -404,22 +404,31 @@ def _maxloc__k_impl(arr):
     i = jnp.int32(0)
     val = jnp.max(arr)
 
-    def _body_2(i, _c):
+    def _body_3(i, _c):
         maxloc_, _r, _ret = _c
 
-        def _true_1(_c):
+        def _true_2(_c):
             maxloc_, _r, _ret = _c
-            maxloc_ = jnp.int32(i)
-            _r = maxloc_
-            _ret = True
+
+            def _true_1(_c):
+                maxloc_, _r, _ret = _c
+                maxloc_ = jnp.int32(i)
+                _r = maxloc_
+                _ret = True
+                return (maxloc_, _r, _ret)
+
+            def _false_1(_c):
+                maxloc_, _r, _ret = _c
+                return (maxloc_, _r, _ret)
+            maxloc_, _r, _ret = lax.cond(arr[i - 1] == val, _true_1, _false_1, (maxloc_, _r, _ret))
             return (maxloc_, _r, _ret)
 
-        def _false_1(_c):
+        def _false_2(_c):
             maxloc_, _r, _ret = _c
             return (maxloc_, _r, _ret)
-        maxloc_, _r, _ret = lax.cond(arr[i - 1] == val, _true_1, _false_1, (maxloc_, _r, _ret))
+        maxloc_, _r, _ret = lax.cond(jnp.logical_not(_ret), _true_2, _false_2, (maxloc_, _r, _ret))
         return (maxloc_, _r, _ret)
-    maxloc_, _r, _ret = lax.fori_loop(1, jnp.size(arr) + 1, _body_2, (maxloc_, _r, _ret))
+    maxloc_, _r, _ret = lax.fori_loop(1, jnp.size(arr) + 1, _body_3, (maxloc_, _r, _ret))
     return jnp.where(_ret, _r, maxloc_)
 
 

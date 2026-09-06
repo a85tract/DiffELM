@@ -1,0 +1,17 @@
+ci_func: captured 4 call(s) from dump 0007
+call 0: numpy returns 3 value(s), jax returns 7
+   out[0] max ULP 0  numpy=[0.71093306]  jax=[0.71093306]
+   out[1] max ULP 0  numpy=[70573.63443968]  jax=[70573.63443968]
+   out[2] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 1: numpy returns 3 value(s), jax returns 7
+   out[0] max ULP 0  numpy=[0.43816705]  jax=[0.43816705]
+   out[1] max ULP 0  numpy=[69633.42429823]  jax=[69633.42429823]
+   out[2] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 2: numpy returns 3 value(s), jax returns 7
+   out[0] max ULP 0  numpy=[-0.00151288]  jax=[-0.00151288]
+   out[1] max ULP 0  numpy=[68120.8079023]  jax=[68120.8079023]
+   out[2] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 3: numpy returns 3 value(s), jax returns 7
+   out[0] max ULP 8  numpy=[2.15021251]  jax=[2.15021251]
+   out[1] max ULP 1  numpy=[82179.59615673]  jax=[82179.59615673]
+   out[2] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
