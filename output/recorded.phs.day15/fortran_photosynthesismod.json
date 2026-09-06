@@ -1,0 +1,9 @@
+{
+  "output": "output",
+  "oracle": "dump-replay",
+  "stages": {
+    "dump-replay": {
+      "dumps": "output/recorded.phs.day15/dumps/fortran_photosynthesismod"
+    }
+  }
+}

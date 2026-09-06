@@ -1,0 +1,13 @@
+fortran:photosynthesismod
+  [ok ] frontend   elm                       
+  [ok ] transform  translate.elm             
+  [ok ] verifier   static.rwset                sampled: 93 blocks match; waived readparams/B006: framework stub: ncd_io; readparams/B010: framework stub: ncd_io; readparams/B014: framework stub: ncd_io; readparams/B020: framework stub: ncd_io; readparams/B026: framework stub: ncd_io
+  [ok ] oracle     dump-replay                 dump-replay:photosynthesismod:d6e439f9be5465ff
+  [ok ] verifier   differential.bitexact       bit_exact: 267264 points across 1 subprogram(s), all bit-exact; 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesis (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesis_flat (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesistotal (not probed on this recording (record.py --subprograms ... photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
+  [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
+  [ok ] store      fs-evidence                 3 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/45a5fb9e9e8bfd16f49639a3b8ac5c434875ae87f14d8146a5ba1cd13141a617.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/78cdbbf9da728f75d401ad49ce4ce0ebb569d43f6cf5c8f2a6e5f39acc7ccad4.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/a591f51708b8d1781d6c243ee63ed42f182227ae6a16d106a9ca26f31b705328.json
+
+1 unit(s), 3 verdict(s), all passed
