@@ -30,7 +30,7 @@ model step; the C13/C14 fields are untouched under `use_cn = .false.`.
 | `static.rwset` | 93 blocks match | 93 | 93 | 93 | 93 | 93 | 93 |
 | `differential.bitexact` (NumPy, 42 outputs x 96 calls x 32 patches; the canopy sums add 11 x 96 x 32; the hydraulic-stress routine has 50 outputs x 96 x 32 plus its per-layer arrays) | 129,024 points, 0 ULP | 129,024, 0 ULP | 129,024, 0 ULP | 162,816, 0 ULP, both routines | 267,264, 0 ULP | 267,264, 0 ULP | 129,024, 0 ULP |
 | `differential.tolerance` (JAX kernel, gate 32 ULP) | every point within 10 ULP | 101,616 dominant points within 21 ULP; tail at values of zero | every point within 9 ULP | 131,608 dominant within 21 ULP; the same tail | every point within 23 ULP | 236,000 dominant within 8 ULP; tail a signed zero | 98,736 dominant within 31 ULP; tail at values of zero |
-| `jax.grad` against `jax.jvp` (noon, `case/gradients.py`) | | exact (0.0) over 88 inputs; forward mode vs finite differences 2.1e-7 | | | exact over 125 inputs; finite differences disagree as the anchor's solver noise (step sweep in `output/gradients_phs_step*.log`) | | |
+| `jax.grad` against `jax.jvp` (noon, `case/gradients.py`) | | exact (0.0) over 88 inputs; forward mode vs finite differences 2.1e-7 | | | exact over 125 inputs; finite differences disagree as the anchor's solver noise (step sweep in `output/gradients_phs_step*.log`) | | exact over 94 inputs; forward mode vs finite differences 1.7e-6; d(psn)/d(leafn, leafp) per patch |
 
 The account of the unit, the engine rules it forced and the derivatives is
 `recast-elm/docs/photosynthesis.md`.

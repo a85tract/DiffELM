@@ -1,0 +1,138 @@
+photosynthesis_flat from /Users/yueqichen/agent/recast-elm/output/port-elm/fortran_photosynthesismod/candidate
+sample photosynthesis_flat_0007.txt: phase='sun', fn=4
+94 real inputs; 42 outputs
+== forward mode vs central finite difference of the NumPy adapter
+  d/desat_tv                          rel 1.93e-08
+  d/deair                             rel 2.29e-08
+  d/doair                             rel 3.39e-09
+  d/dcair                             rel 2.54e-08
+  d/drb                               rel 6.06e-07
+  d/dbtran                            rel 3.20e-09
+  d/ddayl_factor                      rel 6.40e-09
+  d/dcanopystate_vars__laisha_z_patch rel 0.00e+00 (zero)
+  d/dcanopystate_vars__laisun_z_patch rel 4.28e-07 (zero)
+  d/dphotosyns_vars__ac_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__ag_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__aj_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__alphapsnsha_patch rel 0.00e+00 (zero)
+  d/dphotosyns_vars__alphapsnsun_patch rel 0.00e+00 (zero)
+  d/dphotosyns_vars__an_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__ap_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__bbb_patch        rel 0.00e+00 (zero)
+  d/dphotosyns_vars__cisha_z_patch    rel 2.80e-11
+  d/dphotosyns_vars__cisun_z_patch    rel 2.47e-11
+  d/dphotosyns_vars__cp_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__gb_mol_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_vars__gs_mol_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_vars__kc_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__ko_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__kp_z_patch       rel 0.00e+00 (zero)
+  d/dphotosyns_vars__lmrsha_patch     rel 1.01e-37 (zero)
+  d/dphotosyns_vars__lmrsha_z_patch   rel 8.16e-38 (zero)
+  d/dphotosyns_vars__lmrsun_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_vars__lmrsun_z_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_vars__mbb_patch        rel 0.00e+00 (zero)
+  d/dphotosyns_vars__psnsha_patch     rel 1.12e-10
+  d/dphotosyns_vars__psnsha_wc_patch  rel 9.50e-11
+  d/dphotosyns_vars__psnsha_wj_patch  rel 4.91e-12
+  d/dphotosyns_vars__psnsha_wp_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_vars__psnsha_z_patch   rel 4.21e-37 (zero)
+  d/dphotosyns_vars__psnsun_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_vars__psnsun_wc_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_vars__psnsun_wj_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_vars__psnsun_wp_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_vars__psnsun_z_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_vars__qe_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_vars__rh_leaf_patch    rel 0.00e+00 (zero)
+  d/dphotosyns_vars__rssha_patch      rel 2.70e-35 (zero)
+  d/dphotosyns_vars__rssha_z_patch    rel 5.22e-35 (zero)
+  d/dphotosyns_vars__rssun_patch      rel 0.00e+00 (zero)
+  d/dphotosyns_vars__rssun_z_patch    rel 0.00e+00 (zero)
+  d/dphotosyns_vars__theta_cj_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_vars__tpu_z_patch      rel 0.00e+00 (zero)
+  d/dphotosyns_vars__vcmax25_top_patch rel 0.00e+00 (zero)
+  d/dphotosyns_vars__vcmax_z_patch    rel 0.00e+00 (zero)
+  d/dsolarabs_vars__parsha_z_patch    rel 0.00e+00 (zero)
+  d/dsolarabs_vars__parsun_z_patch    rel 8.54e-08
+  d/dsurfalb_vars__tlai_z_patch       rel 1.06e-08
+  d/dsurfalb_vars__vcmaxcintsha_patch rel 0.00e+00 (zero)
+  d/dsurfalb_vars__vcmaxcintsun_patch rel 0.00e+00 (zero)
+  d/dtop_as__pbot                     rel 1.62e-08
+  d/dveg_es__t_a10                    rel 1.78e-10
+  d/dveg_es__t_veg                    rel 7.50e-09
+  d/dveg_es__thm                      rel 1.56e-06
+  d/dveg_ns__leafn                    rel 1.72e-06
+  d/dveg_ns__leafn_storage            rel 0.00e+00 (zero)
+  d/dveg_ns__leafn_xfer               rel 0.00e+00 (zero)
+  d/dveg_ps__leafp                    rel 2.01e-08
+  d/dveg_ps__leafp_storage            rel 0.00e+00 (zero)
+  d/dveg_ps__leafp_xfer               rel 0.00e+00 (zero)
+  d/dveg_vp__act25                    rel 0.00e+00 (zero)
+  d/dveg_vp__bbbopt                   rel 5.62e-08
+  d/dveg_vp__c3psn                    rel 0.00e+00 (zero)
+  d/dveg_vp__cpha                     rel 2.40e-09
+  d/dveg_vp__flnr                     rel 0.00e+00 (zero)
+  d/dveg_vp__fnitr                    rel 0.00e+00 (zero)
+  d/dveg_vp__fnr                      rel 0.00e+00 (zero)
+  d/dveg_vp__i_vc                     rel 0.00e+00 (zero)
+  d/dveg_vp__jmaxha                   rel 3.70e-08
+  d/dveg_vp__jmaxhd                   rel 1.49e-09
+  d/dveg_vp__kcha                     rel 8.55e-10
+  d/dveg_vp__koha                     rel 8.51e-09
+  d/dveg_vp__leafcn                   rel 0.00e+00 (zero)
+  d/dveg_vp__lmrha                    rel 4.85e-07
+  d/dveg_vp__lmrhd                    rel 4.08e-08
+  d/dveg_vp__lmrse                    rel 6.19e-10
+  d/dveg_vp__mbbopt                   rel 1.61e-08
+  d/dveg_vp__qe                       rel 5.20e-10
+  d/dveg_vp__s_vc                     rel 0.00e+00 (zero)
+  d/dveg_vp__slatop                   rel 0.00e+00 (zero)
+  d/dveg_vp__theta_cj                 rel 7.06e-10
+  d/dveg_vp__tpuha                    rel 1.87e-07
+  d/dveg_vp__tpuhd                    rel 5.00e-09
+  d/dveg_vp__vcmaxha                  rel 2.21e-09
+  d/dveg_vp__vcmaxhd                  rel 2.44e-10
+  d/dpftvarcon__vcmax_np1             rel 3.34e-10
+  d/dpftvarcon__vcmax_np2             rel 1.79e-08
+  d/dpftvarcon__vcmax_np3             rel 2.45e-09
+  d/dpftvarcon__vcmax_np4             rel 3.19e-09
+worst forward-vs-FD relative disagreement over nonzero tangents: 1.72e-06
+== reverse mode (jax.grad of the summed outputs) vs forward mode
+  grad agrees with jvp to rel 0.00e+00 over 94 inputs
+== d(sum psnsun_z over the 4 active patches) / d(input), per patch [4, 6, 14, 15]
+  esat_tv                          -0.0003098, -0.0004102, -1.387e-05, -0.00013
+  eair                             +0.0006731, +0.001017, +2.434e-05, +0.0002688
+  oair                             -0.0001716, -0.0002338, +0, -8.831e-05
+  cair                             +0.1837, +0.2349, +0.00471, +0.09953
+  rb                               +0.001036, +0.00351, -0.0001377, +5.31e-05
+  btran                            +4.641, +5.334, +3.554, +2.649
+  dayl_factor                      +5.579, +6.611, +4.2, +3.123
+  photosyns_vars__psnsun_z_patch   +0, +0, +0, +0
+  solarabs_vars__parsun_z_patch    +0.0001629, +0.0003649, +0.1811, +5.712e-05
+  surfalb_vars__tlai_z_patch       -2.966, +14.99, -4.467, -7.523
+  top_as__pbot                     -9.087e-05 (sum)
+  veg_es__t_a10                    +0.252, +0.3906, +0, +0.1295
+  veg_es__t_veg                    -0.5648, -0.8838, +0.0384, -0.284
+  veg_es__thm                      +0.00015, +0.0005743, -2.394e-05, +9.77e-06
+  veg_ns__leafn                    +0.128, -24.38, +0.06298, +10.02
+  veg_ps__leafp                    +39.61, +123.8, +45.22, +26.9
+  veg_vp__bbbopt                   +0.000134 (sum)
+  veg_vp__cpha                     -0.0001406 (sum)
+  veg_vp__jmaxha                   +2.096e-05 (sum)
+  veg_vp__jmaxhd                   +0.0002113 (sum)
+  veg_vp__kcha                     -0.0001933 (sum)
+  veg_vp__koha                     +5.274e-05 (sum)
+  veg_vp__lmrha                    +9.456e-07 (sum)
+  veg_vp__lmrhd                    +1.133e-05 (sum)
+  veg_vp__lmrse                    -0.003578 (sum)
+  veg_vp__mbbopt                   +0.8604 (sum)
+  veg_vp__qe                       +503.2 (sum)
+  veg_vp__theta_cj                 +32.21 (sum)
+  veg_vp__tpuha                    +1.676e-06 (sum)
+  veg_vp__tpuhd                    +1.657e-05 (sum)
+  veg_vp__vcmaxha                  +0.0002125 (sum)
+  veg_vp__vcmaxhd                  +0.002135 (sum)
+  pftvarcon__vcmax_np1             +15.96 (sum)
+  pftvarcon__vcmax_np2             +2.103 (sum)
+  pftvarcon__vcmax_np3             -48.41 (sum)
+  pftvarcon__vcmax_np4             -2.415 (sum)
