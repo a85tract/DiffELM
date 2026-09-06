@@ -1,0 +1,14 @@
+photosynthesishydraulicstress_flat from /Users/yueqichen/agent/recast-elm/output/port-elm/fortran_photosynthesismod/candidate
+sample photosynthesishydraulicstress_flat_0012.txt: phase=None, fn=4
+125 real inputs; 50 outputs
+== forward mode vs central finite difference of the NumPy adapter
+  d/dcanopystate_inst__elai_patch     rel 7.73e-04  <-- disagree
+  d/dcanopystate_inst__vegwp_patch    rel 6.41e-01  <-- disagree
+  d/dcol_pp__dz                       rel 7.35e-01  <-- disagree
+  d/dparams_inst__kmax                rel 3.77e-03  <-- disagree
+  d/dsoilstate_inst__hk_l_col         rel 8.06e-01  <-- disagree
+  d/dsurfalb_inst__vcmaxcintsha_patch rel 7.99e-01  <-- disagree
+  d/dtop_as__rhobot                   rel 1.62e-02  <-- disagree
+  d/dveg_vp__root_density             rel 7.20e-01  <-- disagree
+  d/dveg_vp__root_radius              rel 6.16e-01  <-- disagree
+worst forward-vs-FD relative disagreement over nonzero tangents: 8.06e-01

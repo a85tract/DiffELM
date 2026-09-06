@@ -1,0 +1,203 @@
+photosynthesishydraulicstress_flat from /Users/yueqichen/agent/recast-elm/output/port-elm/fortran_photosynthesismod/candidate
+sample photosynthesishydraulicstress_flat_0012.txt: phase=None, fn=4
+125 real inputs; 50 outputs
+== forward mode vs central finite difference of the NumPy adapter
+  d/desat_tv                          rel 5.64e-08
+  d/deair                             rel 1.37e-09
+  d/doair                             rel 1.29e-09
+  d/dcair                             rel 2.33e-08
+  d/drb                               rel 1.89e-07
+  d/dbsun                             rel 0.00e+00 (zero)
+  d/dbsha                             rel 0.00e+00 (zero)
+  d/dbtran                            rel 0.00e+00 (zero)
+  d/ddayl_factor                      rel 8.36e-10
+  d/dqsatl                            rel 1.48e-05
+  d/dqaf                              rel 3.75e-05
+  d/dcanopystate_inst__elai_patch     rel 1.16e-03  <-- disagree
+  d/dcanopystate_inst__esai_patch     rel 1.70e-04  <-- disagree
+  d/dcanopystate_inst__htop_patch     rel 3.66e-05
+  d/dcanopystate_inst__laisha_patch   rel 3.10e-05
+  d/dcanopystate_inst__laisha_z_patch rel 2.54e-07 (zero)
+  d/dcanopystate_inst__laisun_patch   rel 6.20e-05
+  d/dcanopystate_inst__laisun_z_patch rel 5.47e-02 (zero)
+  d/dcanopystate_inst__tlai_patch     rel 3.03e-05
+  d/dcanopystate_inst__tsai_patch     rel 2.55e-04  <-- disagree
+  d/dcanopystate_inst__vegwp_patch    rel 4.63e-02  <-- disagree
+  d/dcol_pp__dz                       rel 2.95e-03  <-- disagree
+  d/dcol_pp__z                        rel 6.48e-04  <-- disagree
+  d/dcol_wf__qflx_rootsoi             rel 0.00e+00 (zero)
+  d/dparams_inst__ck                  rel 1.68e-05
+  d/dparams_inst__kmax                rel 2.23e-05
+  d/dparams_inst__krmax               rel 1.42e-05
+  d/dparams_inst__psi50               rel 7.47e-06
+  d/dphotosyns_inst__ac_phs_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__ag_phs_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__aj_phs_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__alphapsnsha_patch rel 0.00e+00 (zero)
+  d/dphotosyns_inst__alphapsnsun_patch rel 0.00e+00 (zero)
+  d/dphotosyns_inst__an_sha_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__an_sun_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__ap_phs_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__bbb_patch        rel 0.00e+00 (zero)
+  d/dphotosyns_inst__cisha_z_patch    rel 3.32e-11
+  d/dphotosyns_inst__cisun_z_patch    rel 2.67e-11
+  d/dphotosyns_inst__cp_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_inst__gb_mol_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__gs_mol_sha_patch rel 0.00e+00 (zero)
+  d/dphotosyns_inst__gs_mol_sun_patch rel 0.00e+00 (zero)
+  d/dphotosyns_inst__kc_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_inst__ko_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_inst__kp_z_phs_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_inst__lmrsha_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__lmrsha_z_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_inst__lmrsun_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__lmrsun_z_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_inst__mbb_patch        rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsha_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsha_wc_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsha_wj_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsha_wp_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsha_z_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsun_patch     rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsun_wc_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsun_wj_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsun_wp_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_inst__psnsun_z_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_inst__qe_patch         rel 0.00e+00 (zero)
+  d/dphotosyns_inst__rh_leaf_patch    rel 0.00e+00 (zero)
+  d/dphotosyns_inst__rssha_patch      rel 0.00e+00 (zero)
+  d/dphotosyns_inst__rssha_z_patch    rel 0.00e+00 (zero)
+  d/dphotosyns_inst__rssun_patch      rel 0.00e+00 (zero)
+  d/dphotosyns_inst__rssun_z_patch    rel 0.00e+00 (zero)
+  d/dphotosyns_inst__theta_cj_patch   rel 0.00e+00 (zero)
+  d/dphotosyns_inst__tpu_z_phs_patch  rel 0.00e+00 (zero)
+  d/dphotosyns_inst__vcmax_z_phs_patch rel 0.00e+00 (zero)
+  d/dsoilstate_inst__bsw_col          rel 0.00e+00 (zero)
+  d/dsoilstate_inst__hk_l_col         rel 3.86e-02  <-- disagree
+  d/dsoilstate_inst__hksat_col        rel 0.00e+00 (zero)
+  d/dsoilstate_inst__k_soil_root_patch rel 0.00e+00 (zero)
+  d/dsoilstate_inst__root_conductance_patch rel 0.00e+00 (zero)
+  d/dsoilstate_inst__rootfr_patch     rel 7.06e-04  <-- disagree
+  d/dsoilstate_inst__smp_l_col        rel 4.12e-04  <-- disagree
+  d/dsoilstate_inst__soil_conductance_patch rel 0.00e+00 (zero)
+  d/dsoilstate_inst__sucsat_col       rel 0.00e+00 (zero)
+  d/dsolarabs_inst__parsha_z_patch    rel 2.05e-04  <-- disagree
+  d/dsolarabs_inst__parsun_z_patch    rel 2.19e-06
+  d/dsurfalb_inst__tlai_z_patch       rel 0.00e+00 (zero)
+  d/dsurfalb_inst__vcmaxcintsha_patch rel 1.79e-02  <-- disagree
+  d/dsurfalb_inst__vcmaxcintsun_patch rel 7.76e-09
+  d/dtop_as__pbot                     rel 2.55e-08
+  d/dtop_as__rhobot                   rel 1.66e-02  <-- disagree
+  d/dveg_es__t_a10                    rel 4.10e-09
+  d/dveg_es__t_veg                    rel 4.05e-10
+  d/dveg_es__thm                      rel 1.53e-06
+  d/dveg_vp__act25                    rel 1.86e-09
+  d/dveg_vp__bbbopt                   rel 1.87e-07
+  d/dveg_vp__c3psn                    rel 0.00e+00 (zero)
+  d/dveg_vp__cpha                     rel 4.59e-08
+  d/dveg_vp__croot_stem               rel 0.00e+00 (zero)
+  d/dveg_vp__flnr                     rel 2.98e-09
+  d/dveg_vp__fnitr                    rel 2.44e-09
+  d/dveg_vp__fnr                      rel 1.80e-09
+  d/dveg_vp__froot_leaf               rel 7.81e-05
+  d/dveg_vp__i_vc                     rel 0.00e+00 (zero)
+  d/dveg_vp__jmaxha                   rel 8.62e-08
+  d/dveg_vp__jmaxhd                   rel 5.62e-09
+  d/dveg_vp__kcha                     rel 1.29e-08
+  d/dveg_vp__koha                     rel 3.80e-08
+  d/dveg_vp__leafcn                   rel 1.02e-09
+  d/dveg_vp__lmrha                    rel 3.26e-07
+  d/dveg_vp__lmrhd                    rel 1.52e-09
+  d/dveg_vp__lmrse                    rel 6.52e-09
+  d/dveg_vp__mbbopt                   rel 5.76e-08
+  d/dveg_vp__qe                       rel 4.69e-10
+  d/dveg_vp__root_density             rel 1.77e-02  <-- disagree
+  d/dveg_vp__root_radius              rel 4.77e-02  <-- disagree
+  d/dveg_vp__s_vc                     rel 0.00e+00 (zero)
+  d/dveg_vp__slatop                   rel 2.58e-09
+  d/dveg_vp__stem_leaf                rel 0.00e+00 (zero)
+  d/dveg_vp__theta_cj                 rel 2.02e-09
+  d/dveg_vp__tpuha                    rel 7.92e-08
+  d/dveg_vp__tpuhd                    rel 1.26e-08
+  d/dveg_vp__vcmaxha                  rel 1.70e-08
+  d/dveg_vp__vcmaxhd                  rel 4.56e-09
+  d/dveg_wf__qflx_tran_veg            rel 0.00e+00 (zero)
+  d/dveg_ws__fdry                     rel 3.19e-05
+  d/dpftvarcon__vcmax_np1             rel 0.00e+00 (zero)
+  d/dpftvarcon__vcmax_np2             rel 0.00e+00 (zero)
+  d/dpftvarcon__vcmax_np3             rel 0.00e+00 (zero)
+  d/dpftvarcon__vcmax_np4             rel 0.00e+00 (zero)
+worst forward-vs-FD relative disagreement over nonzero tangents: 4.77e-02
+== reverse mode (jax.grad of the summed outputs) vs forward mode
+E0906 05:45:50.815931 52947204 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit__photosynthesishydraulicstress_flat_k_impl for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E0906 05:46:42.067756 52947202 slow_operation_alarm.cc:140] The operation took 2m51.261279s
+
+********************************
+[Compiling module jit__photosynthesishydraulicstress_flat_k_impl for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+  grad agrees with jvp to rel 0.00e+00 over 125 inputs
+== d(sum psnsun_z over the 4 active patches) / d(input), per patch [4, 6, 14, 15]
+  esat_tv                          +0.0006413, -0.0003174, -1.488e-05, -0.000291
+  eair                             -0.0008848, +0.0004575, +1.849e-05, +0.0003784
+  oair                             -8.489e-05, -0.0001784, +0, -0.0002122
+  cair                             +0.2437, +0.188, +0.006468, +0.2248
+  rb                               -0.003112, -0.002136, -0.0003936, -0.004158
+  dayl_factor                      +6.052, +7.371, +9.933, +8.343
+  qsatl                            -588.3, -4.931, -0.009698, -0.04049
+  qaf                              +588.3, +4.931, +0.009698, +0.04049
+  canopystate_inst__elai_patch     +0.1317, +0.003074, +4.03e-06, +6.015e-06
+  canopystate_inst__esai_patch     -0.806, -0.01101, -1.497e-05, -0.0001067
+  canopystate_inst__htop_patch     -0.1682, -0.003429, -3.895e-05, -0.0004051
+  canopystate_inst__laisha_patch   -0.6192, -0.009999, -8.309e-06, -7.85e-05
+  canopystate_inst__laisun_patch   -1.825, -0.02079, -2.581e-05, -0.0001291
+  canopystate_inst__tlai_patch     +0.007436, +0.0001629, +8.559e-06, +3.77e-05
+  canopystate_inst__tsai_patch     +5.622, +0.04874, +2.424e-05, +0.00117
+  canopystate_inst__vegwp_patch    -1.432e-12, -3.108e-15, +2.329e-14, +4.381e-23
+  col_pp__dz                       -0.004586 (sum)
+  col_pp__z                        -0.1356 (sum)
+  params_inst__ck                  +0.3743 (sum)
+  params_inst__kmax                +2.458e+08 (sum)
+  params_inst__krmax               +7.417e+06 (sum)
+  params_inst__psi50               -2.484e-05 (sum)
+  photosyns_inst__psnsun_z_patch   +0, +0, +0, +0
+  soilstate_inst__hk_l_col         +228.9 (sum)
+  soilstate_inst__rootfr_patch     +0.467, +0.006711, +0.00031, +0.000918
+  soilstate_inst__smp_l_col        +3.167e-05 (sum)
+  solarabs_inst__parsha_z_patch    -0.1599, -0.0006558, -4.775e-07, -2.548e-06
+  solarabs_inst__parsun_z_patch    +0.0002786, +0.0006525, +0.107, +0.001343
+  surfalb_inst__vcmaxcintsha_patch -0.5014, -0.01502, +2.068e-06, -6.108e-05
+  surfalb_inst__vcmaxcintsun_patch +6.869, +7.372, +10.42, +9.659
+  top_as__pbot                     -8.927e-05 (sum)
+  top_as__rhobot                   -4.417 (sum)
+  veg_es__t_a10                    +0.05702, +0.07789, +0, +0.1409
+  veg_es__t_veg                    -0.04814, -0.1639, +0.3149, -0.3191
+  veg_es__thm                      -0.01659, -0.0003956, -6.861e-05, -0.0007265
+  veg_vp__act25                    +7.696 (sum)
+  veg_vp__bbbopt                   -1.789e-05 (sum)
+  veg_vp__cpha                     -5.419e-05 (sum)
+  veg_vp__flnr                     +403.8 (sum)
+  veg_vp__fnitr                    +27.7 (sum)
+  veg_vp__fnr                      +3.869 (sum)
+  veg_vp__froot_leaf               +0.05783 (sum)
+  veg_vp__jmaxha                   +2.251e-05 (sum)
+  veg_vp__jmaxhd                   +0.0001264 (sum)
+  veg_vp__kcha                     -0.000131 (sum)
+  veg_vp__koha                     +4.486e-05 (sum)
+  veg_vp__leafcn                   -1.073 (sum)
+  veg_vp__lmrha                    +4.224e-06 (sum)
+  veg_vp__lmrhd                    +4.359e-05 (sum)
+  veg_vp__lmrse                    -0.01345 (sum)
+  veg_vp__mbbopt                   +0.09751 (sum)
+  veg_vp__qe                       +278.4 (sum)
+  veg_vp__root_density             -1.041e-09 (sum)
+  veg_vp__root_radius              -2.226 (sum)
+  veg_vp__slatop                   -1188 (sum)
+  veg_vp__theta_cj                 +52.2 (sum)
+  veg_vp__tpuha                    +3.387e-06 (sum)
+  veg_vp__tpuhd                    +1.883e-05 (sum)
+  veg_vp__vcmaxha                  +0.0001578 (sum)
+  veg_vp__vcmaxhd                  +0.0008644 (sum)
+  veg_ws__fdry                     -6.468, -0.07287, -0.0001015, -0.0004267
