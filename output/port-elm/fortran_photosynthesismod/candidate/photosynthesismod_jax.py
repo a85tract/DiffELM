@@ -45,6 +45,7 @@ import vegetationpropertiestype_numpy as _veg
 import vegetationtype_numpy as _vege
 import waterfluxtype_numpy as _wat
 import quadraticmod_jax as _qua_jax
+import simplemathmod_jax as _sim_jax
 
 _SIGNATURES = {'allocparams': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTO_PARAMS_TYPE))', 'intent': 'UNKNOWN', 'optional': False}], 'result': None, 'result_dtype': None}, 'readparams': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTO_PARAMS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'ncid', 'dtype': 'UNKNOWN(TYPE(FILE_DESC_T))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'photosynthesis': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'esat_tv', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'eair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'rb', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'btran', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'dayl_factor', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'atm2lnd_vars', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'surfalb_vars', 'dtype': 'UNKNOWN(TYPE(SURFALB_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'solarabs_vars', 'dtype': 'UNKNOWN(TYPE(SOLARABS_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'canopystate_vars', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'photosyns_vars', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'phase', 'dtype': 'str', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'photosynthesistotal': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'atm2lnd_vars', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'cnstate_vars', 'dtype': 'UNKNOWN(TYPE(CNSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'canopystate_vars', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_vars', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'fractionation': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'cnstate_vars', 'dtype': 'UNKNOWN(TYPE(CNSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'solarabs_vars', 'dtype': 'UNKNOWN(TYPE(SOLARABS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'surfalb_vars', 'dtype': 'UNKNOWN(TYPE(SURFALB_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_vars', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'phase', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'hybrid': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'x0', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'iv', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 't', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'je', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'rh_can', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'iter', 'dtype': 'int32', 'intent': 'OUT', 'optional': False}, {'name': 'atm2lnd_vars', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_vars', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'brent': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'x1', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'x2', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'f1', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'f2', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'tol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'ip', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'iv', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'ic', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'it', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'je', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'rh_can', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'atm2lnd_vars', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_vars', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'ft': {'kind': 'function', 'public': False, 'args': [{'name': 'tl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'ha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'ans', 'result_dtype': 'float64'}, 'fth': {'kind': 'function', 'public': False, 'args': [{'name': 'tl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'hd', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'se', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'scalefactor', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'ans', 'result_dtype': 'float64'}, 'fth25': {'kind': 'function', 'public': False, 'args': [{'name': 'hd', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'se', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'ans', 'result_dtype': 'float64'}, 'ci_func': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'ci', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'fval', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'iv', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 't', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'je', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'rh_can', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'atm2lnd_vars', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_vars', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'photosynthesishydraulicstress': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'esat_tv', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'eair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'rb', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'bsun', 'dtype': 'float64', 'intent': 'OUT', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}], 'buffer': True}, {'name': 'bsha', 'dtype': 'float64', 'intent': 'OUT', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}], 'buffer': True}, {'name': 'btran', 'dtype': 'float64', 'intent': 'OUT', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}], 'buffer': True}, {'name': 'dayl_factor', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': 'bounds % begp', 'ub': None}]}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'surfalb_inst', 'dtype': 'UNKNOWN(TYPE(SURFALB_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'solarabs_inst', 'dtype': 'UNKNOWN(TYPE(SOLARABS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'photosyns_inst', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'hybrid_phs': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'x0sun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'x0sha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'iv', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 't', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'bsun', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'bsha', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'jesun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'jesha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'rh_can', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol_sun', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'gs_mol_sha', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'iter1', 'dtype': 'int32', 'intent': 'OUT', 'optional': False}, {'name': 'iter2', 'dtype': 'int32', 'intent': 'OUT', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_inst', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'brent_phs': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'xsun', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'x1sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'x2sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'f1sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'f2sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'xsha', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'x1sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'x2sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'f1sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'f2sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'tol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'ip', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'iv', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'ic', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'it', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'jesun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'jesha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'rh_can', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol_sun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'gs_mol_sha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'bsun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'bsha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_inst', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'ci_func_phs': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'nvegwcs'}]}, {'name': 'cisun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'cisha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'fvalsun', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'fvalsha', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'iv', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 't', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'bsun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'bsha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'bflag', 'dtype': 'bool', 'intent': 'IN', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs0sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs0sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol_sun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'gs_mol_sha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'jesun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'jesha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'lmr_z_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'par_z_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'rh_can', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'photosyns_inst', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'calcstress': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 't', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'nvegwcs'}]}, {'name': 'bsun', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'bsha', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'spaca': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'nvegwcs'}]}, {'name': 'inva', 'dtype': 'float64', 'intent': 'OUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'nvegwcs'}, {'lb': '1', 'ub': 'nvegwcs'}], 'buffer': True}, {'name': 'qflx_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qflx_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'flag', 'dtype': 'bool', 'intent': 'OUT', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'spacf': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'nvegwcs'}]}, {'name': 'f', 'dtype': 'float64', 'intent': 'OUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'nvegwcs'}], 'buffer': True}, {'name': 'qflx_sun', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qflx_sha', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'getvegwp': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 't', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'OUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'nvegwcs'}], 'buffer': True}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol_sun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'gs_mol_sha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'soilflux', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'soilstate_inst', 'dtype': 'UNKNOWN(TYPE(SOILSTATE_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'getqflx': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 't', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'gb_mol', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'gs_mol_sun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'gs_mol_sha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'qflx_sun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'qflx_sha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'havegs', 'dtype': 'bool', 'intent': 'IN', 'optional': False}, {'name': 'atm2lnd_inst', 'dtype': 'UNKNOWN(TYPE(ATM2LND_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'canopystate_inst', 'dtype': 'UNKNOWN(TYPE(CANOPYSTATE_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'plc': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'level', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'plc_method', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': 'plc', 'result_dtype': 'float64'}, 'd1plc': {'kind': 'function', 'public': False, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'level', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'plc_method', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': 'd1plc', 'result_dtype': 'float64'}}
 _SIGNATURES.update({'photosynthesis_flat': {'kind': 'subroutine', 'args': [{'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'esat_tv', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'eair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'rb', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'btran', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'dayl_factor', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'phase', 'dtype': 'str', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'bounds__begp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'bounds__endp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'canopystate_vars__laisha_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'canopystate_vars__laisun_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'paramsshareinst__q10_mr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'photosyns_vars__ac_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__ag_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__aj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__alphapsnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__alphapsnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__an_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__ap_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__bbb_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__c3flag_patch', 'dtype': 'bool', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__cisha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__cisun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__cp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__gb_mol_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__gs_mol_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__kc_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__ko_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__kp_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__lmrsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__lmrsha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__lmrsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__lmrsun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__mbb_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_wc_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_wj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_wp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__psnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_wc_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_wj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_wp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__qe_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__rh_leaf_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__rssha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__rssha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__rssun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__rssun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__theta_cj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__tpu_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__vcmax25_top_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__vcmax_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'solarabs_vars__parsha_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'solarabs_vars__parsun_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'surfalb_vars__nrad_patch', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'surfalb_vars__tlai_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'surfalb_vars__vcmaxcintsha_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'surfalb_vars__vcmaxcintsun_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__pbot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_es__t_a10', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_es__t_veg', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_es__thm', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ns__leafn', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ns__leafn_storage', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ns__leafn_xfer', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__active', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__column', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__itype', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__topounit', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ps__leafp', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ps__leafp_storage', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ps__leafp_xfer', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_vp__act25', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__bbbopt', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__c3psn', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__cpha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__flnr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__fnitr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__fnr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__i_vc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__jmaxha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__jmaxhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__kcha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__koha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__leafcn', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__lmrha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__lmrhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__lmrse', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__mbbopt', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__qe', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__s_vc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__slatop', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__theta_cj', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__tpuha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__tpuhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__vcmaxha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__vcmaxhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'allocationmod__nu_com_leaf_physiology', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varcon__rgas', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__carbon_only', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__carbonnitrogen_only', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__carbonphosphorus_only', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__use_c13', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__use_cn', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__mxpft', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__numpft', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__jmax_np1', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__jmax_np2', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__jmax_np3', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__noveg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__vcmax_np1', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}, {'name': 'pftvarcon__vcmax_np2', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}, {'name': 'pftvarcon__vcmax_np3', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}, {'name': 'pftvarcon__vcmax_np4', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}], 'result': None, 'result_dtype': None}, 'photosynthesistotal_flat': {'kind': 'subroutine', 'args': [{'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'canopystate_vars__laisha_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_vars__laisun_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'cnstate_vars__rc14_atm_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__alphapsnsha_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__alphapsnsun_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__c13_psnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__c13_psnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__c14_psnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__c14_psnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__fpsn_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__fpsn_wc_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__fpsn_wj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__fpsn_wp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_wc_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_wj_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsha_wp_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_wc_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_wj_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__psnsun_wp_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__rc13_canair_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__rc13_psnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__rc13_psnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__pc13o2bot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__pco2bot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__po2bot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__gridcell', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__topounit', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'elm_varctl__use_c13', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__use_c14', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__use_cn', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__use_fates', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}], 'result': None, 'result_dtype': None}, 'fractionation_flat': {'kind': 'subroutine', 'args': [{'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'phase', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'bounds__begp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'bounds__endp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'cnstate_vars__downreg_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__alphapsnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__alphapsnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__an_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_vars__gb_mol_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_vars__gs_mol_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'solarabs_vars__parsha_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'solarabs_vars__parsun_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'surfalb_vars__nrad_patch', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__pbot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__pco2bot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__column', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__gridcell', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__itype', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__topounit', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_vp__c3psn', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'elm_varpar__numpft', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}], 'result': None, 'result_dtype': None}, 'photosynthesishydraulicstress_flat': {'kind': 'subroutine', 'args': [{'name': 'fn', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'filterp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'fn'}]}, {'name': 'esat_tv', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'eair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'oair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'cair', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'rb', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'bsun', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'bsha', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'btran', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'dayl_factor', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'qsatl', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'qaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'bounds__begp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'bounds__endp', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'canopystate_inst__elai_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_inst__esai_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_inst__htop_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_inst__laisha_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_inst__laisha_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'canopystate_inst__laisun_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_inst__laisun_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'canopystate_inst__tlai_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_inst__tsai_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'canopystate_inst__vegwp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '4'}]}, {'name': 'col_pp__dz', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - ((-elm_varpar__nlevsno+1)) + 1'}]}, {'name': 'col_pp__z', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - ((-elm_varpar__nlevsno+1)) + 1'}]}, {'name': 'col_wf__qflx_rootsoi', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - (1) + 1'}]}, {'name': 'params_inst__ck', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft_nc)) - (0) + 1'}, {'lb': '1', 'ub': '4'}]}, {'name': 'params_inst__kmax', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft_nc)) - (0) + 1'}, {'lb': '1', 'ub': '4'}]}, {'name': 'params_inst__krmax', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft)) - (0) + 1'}]}, {'name': 'params_inst__psi50', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft_nc)) - (0) + 1'}, {'lb': '1', 'ub': '4'}]}, {'name': 'paramsshareinst__q10_mr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'photosyns_inst__ac_phs_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '2'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__ag_phs_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '2'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__aj_phs_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '2'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__alphapsnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__alphapsnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__an_sha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__an_sun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__ap_phs_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '2'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__bbb_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__c3flag_patch', 'dtype': 'bool', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__cisha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__cisun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__cp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__gb_mol_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__gs_mol_sha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__gs_mol_sun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__kc_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__ko_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__kp_z_phs_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '2'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__lmrsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__lmrsha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__lmrsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__lmrsun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__mbb_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsha_wc_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsha_wj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsha_wp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__psnsun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsun_wc_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsun_wj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsun_wp_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__psnsun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__qe_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__rh_leaf_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__rssha_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__rssha_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__rssun_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__rssun_z_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__theta_cj_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'photosyns_inst__tpu_z_phs_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '2'}, {'lb': '1', 'ub': '1'}]}, {'name': 'photosyns_inst__vcmax_z_phs_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '2'}, {'lb': '1', 'ub': '1'}]}, {'name': 'soilstate_inst__bsw_col', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - (1) + 1'}]}, {'name': 'soilstate_inst__hk_l_col', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - (1) + 1'}]}, {'name': 'soilstate_inst__hksat_col', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - (1) + 1'}]}, {'name': 'soilstate_inst__k_soil_root_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevsoi)) - (1) + 1'}]}, {'name': 'soilstate_inst__root_conductance_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevsoi)) - (1) + 1'}]}, {'name': 'soilstate_inst__rootfr_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - (1) + 1'}]}, {'name': 'soilstate_inst__smp_l_col', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - (1) + 1'}]}, {'name': 'soilstate_inst__soil_conductance_patch', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevsoi)) - (1) + 1'}]}, {'name': 'soilstate_inst__sucsat_col', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '((elm_varpar__nlevgrnd)) - (1) + 1'}]}, {'name': 'solarabs_inst__parsha_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'solarabs_inst__parsun_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'surfalb_inst__nrad_patch', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'surfalb_inst__tlai_z_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}, {'lb': '1', 'ub': '1'}]}, {'name': 'surfalb_inst__vcmaxcintsha_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'surfalb_inst__vcmaxcintsun_patch', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__pbot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'top_as__rhobot', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_es__t_a10', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_es__t_veg', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_es__thm', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ns__leafn', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ns__leafn_storage', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ns__leafn_xfer', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__active', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__column', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__itype', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_pp__topounit', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ps__leafp', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ps__leafp_storage', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ps__leafp_xfer', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_vp__act25', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__bbbopt', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__c3psn', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__cpha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__croot_stem', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__flnr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__fnitr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__fnr', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__froot_leaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__i_vc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__jmaxha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__jmaxhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__kcha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__koha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__leafcn', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__lmrha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__lmrhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__lmrse', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__mbbopt', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__qe', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__root_density', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__root_radius', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__s_vc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__slatop', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__stem_leaf', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__theta_cj', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__tpuha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__tpuhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__vcmaxha', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_vp__vcmaxhd', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__numpft)) - (0) + 1'}]}, {'name': 'veg_wf__qflx_tran_veg', 'dtype': 'float64', 'intent': 'INOUT', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'veg_ws__fdry', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'allocationmod__nu_com_leaf_physiology', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varcon__rgas', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varcon__rpi', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__carbon_only', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__carbonnitrogen_only', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__carbonphosphorus_only', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__use_c13', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varctl__use_cn', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__mxpft', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__mxpft_nc', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__nlevgrnd', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__nlevsno', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__nlevsoi', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'elm_varpar__numpft', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__jmax_np1', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__jmax_np2', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__jmax_np3', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__noveg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'pftvarcon__vcmax_np1', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}, {'name': 'pftvarcon__vcmax_np2', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}, {'name': 'pftvarcon__vcmax_np3', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}, {'name': 'pftvarcon__vcmax_np4', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': '((elm_varpar__mxpft) - (0) + 1)'}]}], 'result': None, 'result_dtype': None}})
@@ -95,7 +96,7 @@ def fth25(hd, se, elm_varcon__rgas):
     return _fth25_k(hd, se, elm_varcon__rgas)
 
 
-def _plc_k_impl(x, p, c, level, plc_method, veg_pp__itype, params_inst):
+def _plc_k_impl(x, p, c, level, plc_method, params_inst__ck, params_inst__psi50, veg_pp__itype):
     """L3879-L3913 function (machine-translated)."""
     plc = jnp.float64(0.0)
     vegetation_weibull = jnp.int32(0)
@@ -110,7 +111,7 @@ def _plc_k_impl(x, p, c, level, plc_method, veg_pp__itype, params_inst):
 
         def _false_1(_c):
             plc, = _c
-            plc = F_2P ** (-(x / params_inst.psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst.ck[veg_pp__itype[p - 1] - 0, level - 1])
+            plc = F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1])
             return (plc,)
         plc, = lax.cond(x >= 0.0, _true_1, _false_1, (plc,))
 
@@ -136,12 +137,12 @@ def _plc_k_impl(x, p, c, level, plc_method, veg_pp__itype, params_inst):
 _plc_k = jax.jit(_plc_k_impl, static_argnums=(1, 2, 3, 4))
 
 
-def plc(x, p, c, level, plc_method, veg_pp__itype):
+def plc(x, p, c, level, plc_method, params_inst__ck, params_inst__psi50, veg_pp__itype):
     """Host wrapper: state read from the validated numpy module."""
-    return _plc_k(x, p, c, level, plc_method, veg_pp__itype, _host.params_inst)
+    return _plc_k(x, p, c, level, plc_method, params_inst__ck, params_inst__psi50, veg_pp__itype)
 
 
-def _d1plc_k_impl(x, p, c, level, plc_method, veg_pp__itype, params_inst):
+def _d1plc_k_impl(x, p, c, level, plc_method, params_inst__ck, params_inst__psi50, veg_pp__itype):
     """L3917-L3952 function (machine-translated)."""
     d1plc = jnp.float64(0.0)
     vegetation_weibull = jnp.int32(0)
@@ -156,7 +157,7 @@ def _d1plc_k_impl(x, p, c, level, plc_method, veg_pp__itype, params_inst):
 
         def _false_1(_c):
             d1plc, = _c
-            d1plc = -(params_inst.ck[veg_pp__itype[p - 1] - 0, level - 1] * _f_cfold('log', F_2P) * F_2P ** (-(x / params_inst.psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst.ck[veg_pp__itype[p - 1] - 0, level - 1]) * (x / params_inst.psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst.ck[veg_pp__itype[p - 1] - 0, level - 1] / x)
+            d1plc = -(params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] * _f_cfold('log', F_2P) * F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1]) * (x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] / x)
             return (d1plc,)
         d1plc, = lax.cond(x >= 0.0, _true_1, _false_1, (d1plc,))
         return (d1plc,)
@@ -172,9 +173,9 @@ def _d1plc_k_impl(x, p, c, level, plc_method, veg_pp__itype, params_inst):
 _d1plc_k = jax.jit(_d1plc_k_impl, static_argnums=(1, 2, 3, 4))
 
 
-def d1plc(x, p, c, level, plc_method, veg_pp__itype):
+def d1plc(x, p, c, level, plc_method, params_inst__ck, params_inst__psi50, veg_pp__itype):
     """Host wrapper: state read from the validated numpy module."""
-    return _d1plc_k(x, p, c, level, plc_method, veg_pp__itype, _host.params_inst)
+    return _d1plc_k(x, p, c, level, plc_method, params_inst__ck, params_inst__psi50, veg_pp__itype)
 
 
 def _photosynthesis_flat_k_impl(fn, filterp, esat_tv, eair, oair, cair, rb, btran, dayl_factor, phase, np_, bounds__begp, bounds__endp, canopystate_vars__laisha_z_patch, canopystate_vars__laisun_z_patch, paramsshareinst__q10_mr, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cisha_z_patch, photosyns_vars__cisun_z_patch, photosyns_vars__cp_patch, photosyns_vars__gb_mol_patch, photosyns_vars__gs_mol_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__lmrsha_patch, photosyns_vars__lmrsha_z_patch, photosyns_vars__lmrsun_patch, photosyns_vars__lmrsun_z_patch, photosyns_vars__mbb_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__psnsha_z_patch, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsun_z_patch, photosyns_vars__qe_patch, photosyns_vars__rh_leaf_patch, photosyns_vars__rssha_patch, photosyns_vars__rssha_z_patch, photosyns_vars__rssun_patch, photosyns_vars__rssun_z_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax25_top_patch, photosyns_vars__vcmax_z_patch, solarabs_vars__parsha_z_patch, solarabs_vars__parsun_z_patch, surfalb_vars__nrad_patch, surfalb_vars__tlai_z_patch, surfalb_vars__vcmaxcintsha_patch, surfalb_vars__vcmaxcintsun_patch, top_as__pbot, veg_es__t_a10, veg_es__t_veg, veg_es__thm, veg_ns__leafn, veg_ns__leafn_storage, veg_ns__leafn_xfer, veg_pp__active, veg_pp__column, veg_pp__itype, veg_pp__topounit, veg_ps__leafp, veg_ps__leafp_storage, veg_ps__leafp_xfer, veg_vp__act25, veg_vp__bbbopt, veg_vp__c3psn, veg_vp__cpha, veg_vp__flnr, veg_vp__fnitr, veg_vp__fnr, veg_vp__i_vc, veg_vp__jmaxha, veg_vp__jmaxhd, veg_vp__kcha, veg_vp__koha, veg_vp__leafcn, veg_vp__lmrha, veg_vp__lmrhd, veg_vp__lmrse, veg_vp__mbbopt, veg_vp__qe, veg_vp__s_vc, veg_vp__slatop, veg_vp__theta_cj, veg_vp__tpuha, veg_vp__tpuhd, veg_vp__vcmaxha, veg_vp__vcmaxhd, allocationmod__nu_com_leaf_physiology, elm_varcon__rgas, elm_varctl__carbon_only, elm_varctl__carbonnitrogen_only, elm_varctl__carbonphosphorus_only, elm_varctl__use_c13, elm_varctl__use_cn, elm_varpar__mxpft, elm_varpar__numpft, pftvarcon__jmax_np1, pftvarcon__jmax_np2, pftvarcon__jmax_np3, pftvarcon__noveg, pftvarcon__vcmax_np1, pftvarcon__vcmax_np2, pftvarcon__vcmax_np3, pftvarcon__vcmax_np4):
@@ -1274,6 +1275,7 @@ def fractionation_flat(fn, filterp, phase, np_, bounds__begp, bounds__endp, cnst
 
 
 def _hybrid_flat_k_impl(x0, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot):
+    _done_1 = False
     _ret = False
     'L1144-L1259 subroutine (machine-translated).'
     gs_mol = jnp.float64(0.0)
@@ -1305,246 +1307,156 @@ def _hybrid_flat_k_impl(x0, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, r
         return (_ret,)
     _ret, = lax.cond(f0 == 0.0, _true_1, _false_1, (_ret,))
 
-    def _true_2(_c):
-        minx, = _c
-        minx = x0
-        return (minx,)
-
-    def _false_2(_c):
-        minx, = _c
-        return (minx,)
-    minx, = lax.cond(jnp.logical_not(_ret), _true_2, _false_2, (minx,))
-
     def _true_3(_c):
-        minf, = _c
+        minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _c
+        minx = x0
         minf = f0
-        return (minf,)
-
-    def _false_3(_c):
-        minf, = _c
-        return (minf,)
-    minf, = lax.cond(jnp.logical_not(_ret), _true_3, _false_3, (minf,))
-
-    def _true_4(_c):
-        x1, = _c
         x1 = x0 * F_0P99
-        return (x1,)
-
-    def _false_4(_c):
-        x1, = _c
-        return (x1,)
-    x1, = lax.cond(jnp.logical_not(_ret), _true_4, _false_4, (x1,))
-
-    def _true_5(_c):
-        f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
         f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(x1, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
-        return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
-    def _false_5(_c):
-        f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
-        return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
-    f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_not(_ret), _true_5, _false_5, (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
-
-    def _true_7(_c):
-        x0, _ret = _c
-
-        def _true_6(_c):
+        def _true_2(_c):
             x0, _ret = _c
             x0 = x1
             _ret = True
             return (x0, _ret)
 
-        def _false_6(_c):
+        def _false_2(_c):
             x0, _ret = _c
             return (x0, _ret)
-        x0, _ret = lax.cond(f1 == 0.0, _true_6, _false_6, (x0, _ret))
-        return (x0, _ret)
+        x0, _ret = lax.cond(f1 == 0.0, _true_2, _false_2, (x0, _ret))
+        return (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret)
 
-    def _false_7(_c):
-        x0, _ret = _c
-        return (x0, _ret)
-    x0, _ret = lax.cond(jnp.logical_not(_ret), _true_7, _false_7, (x0, _ret))
+    def _false_3(_c):
+        minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _c
+        return (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret)
+    minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = lax.cond(jnp.logical_not(_ret), _true_3, _false_3, (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret))
 
-    def _true_9(_c):
-        minx, minf = _c
+    def _true_5(_c):
+        minx, minf, iter = _c
 
-        def _true_8(_c):
+        def _true_4(_c):
             minx, minf = _c
             minx = x1
             minf = f1
             return (minx, minf)
 
-        def _false_8(_c):
+        def _false_4(_c):
             minx, minf = _c
             return (minx, minf)
-        minx, minf = lax.cond(f1 < minf, _true_8, _false_8, (minx, minf))
-        return (minx, minf)
-
-    def _false_9(_c):
-        minx, minf = _c
-        return (minx, minf)
-    minx, minf = lax.cond(jnp.logical_not(_ret), _true_9, _false_9, (minx, minf))
-
-    def _true_10(_c):
-        iter, = _c
+        minx, minf = lax.cond(f1 < minf, _true_4, _false_4, (minx, minf))
         iter = jnp.int32(0)
-        return (iter,)
+        return (minx, minf, iter)
 
-    def _false_10(_c):
-        iter, = _c
-        return (iter,)
-    iter, = lax.cond(jnp.logical_not(_ret), _true_10, _false_10, (iter,))
+    def _false_5(_c):
+        minx, minf, iter = _c
+        return (minx, minf, iter)
+    minx, minf, iter = lax.cond(jnp.logical_not(_ret), _true_5, _false_5, (minx, minf, iter))
     _done_1 = False
 
-    def _body_25(_w1, _c):
+    def _body_15(_w1, _c):
         iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf = _c
 
-        def _true_24(_c):
+        def _true_14(_c):
             iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf = _c
             iter = iter + 1
             dx = -(f1 * (x1 - x0) / (f1 - f0))
             x = x1 + dx
             tol = abs(x) * eps
 
-            def _true_11(_c):
+            def _true_6(_c):
                 x0, _done_1 = _c
                 x0 = x
                 _done_1 = True
                 return (x0, _done_1)
 
-            def _false_11(_c):
+            def _false_6(_c):
                 x0, _done_1 = _c
                 return (x0, _done_1)
-            x0, _done_1 = lax.cond(abs(dx) < tol, _true_11, _false_11, (x0, _done_1))
+            x0, _done_1 = lax.cond(abs(dx) < tol, _true_6, _false_6, (x0, _done_1))
 
-            def _true_12(_c):
-                x0, = _c
+            def _true_9(_c):
+                x0, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf, _done_1 = _c
                 x0 = x1
-                return (x0,)
-
-            def _false_12(_c):
-                x0, = _c
-                return (x0,)
-            x0, = lax.cond(jnp.logical_not(_done_1), _true_12, _false_12, (x0,))
-
-            def _true_13(_c):
-                f0, = _c
                 f0 = f1
-                return (f0,)
-
-            def _false_13(_c):
-                f0, = _c
-                return (f0,)
-            f0, = lax.cond(jnp.logical_not(_done_1), _true_13, _false_13, (f0,))
-
-            def _true_14(_c):
-                x1, = _c
                 x1 = x
-                return (x1,)
-
-            def _false_14(_c):
-                x1, = _c
-                return (x1,)
-            x1, = lax.cond(jnp.logical_not(_done_1), _true_14, _false_14, (x1,))
-
-            def _true_15(_c):
-                f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
                 f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(x1, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
-                return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
-            def _false_15(_c):
-                f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
-                return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
-            f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_not(_done_1), _true_15, _false_15, (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
-
-            def _true_17(_c):
-                minx, minf = _c
-
-                def _true_16(_c):
+                def _true_7(_c):
                     minx, minf = _c
                     minx = x1
                     minf = f1
                     return (minx, minf)
 
-                def _false_16(_c):
+                def _false_7(_c):
                     minx, minf = _c
                     return (minx, minf)
-                minx, minf = lax.cond(f1 < minf, _true_16, _false_16, (minx, minf))
-                return (minx, minf)
+                minx, minf = lax.cond(f1 < minf, _true_7, _false_7, (minx, minf))
 
-            def _false_17(_c):
-                minx, minf = _c
-                return (minx, minf)
-            minx, minf = lax.cond(jnp.logical_not(_done_1), _true_17, _false_17, (minx, minf))
-
-            def _true_19(_c):
-                x0, _done_1 = _c
-
-                def _true_18(_c):
+                def _true_8(_c):
                     x0, _done_1 = _c
                     x0 = x1
                     _done_1 = True
                     return (x0, _done_1)
 
-                def _false_18(_c):
+                def _false_8(_c):
                     x0, _done_1 = _c
                     return (x0, _done_1)
-                x0, _done_1 = lax.cond(abs(f1) <= eps1, _true_18, _false_18, (x0, _done_1))
-                return (x0, _done_1)
+                x0, _done_1 = lax.cond(abs(f1) <= eps1, _true_8, _false_8, (x0, _done_1))
+                return (x0, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf, _done_1)
 
-            def _false_19(_c):
-                x0, _done_1 = _c
-                return (x0, _done_1)
-            x0, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_19, _false_19, (x0, _done_1))
+            def _false_9(_c):
+                x0, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf, _done_1 = _c
+                return (x0, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf, _done_1)
+            x0, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_9, _false_9, (x0, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf, _done_1))
 
-            def _true_21(_c):
+            def _true_11(_c):
                 x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = _c
 
-                def _true_20(_c):
+                def _true_10(_c):
                     x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = _c
                     x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _brent_flat_k_impl(x0, x1, f0, f1, tol, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, gs_mol, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
                     x0 = x
                     _done_1 = True
                     return (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1)
 
-                def _false_20(_c):
+                def _false_10(_c):
                     x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = _c
                     return (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1)
-                x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = lax.cond(f1 * f0 < 0.0, _true_20, _false_20, (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1))
+                x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = lax.cond(f1 * f0 < 0.0, _true_10, _false_10, (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1))
                 return (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1)
 
-            def _false_21(_c):
+            def _false_11(_c):
                 x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = _c
                 return (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1)
-            x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_21, _false_21, (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1))
+            x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_11, _false_11, (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _done_1))
 
-            def _true_23(_c):
+            def _true_13(_c):
                 f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
 
-                def _true_22(_c):
+                def _true_12(_c):
                     f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
                     f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(minx, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
                     _done_1 = True
                     return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
 
-                def _false_22(_c):
+                def _false_12(_c):
                     f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
                     return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
-                f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(iter > itmax, _true_22, _false_22, (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
+                f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(iter > itmax, _true_12, _false_12, (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
                 return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
 
-            def _false_23(_c):
+            def _false_13(_c):
                 f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
                 return (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
-            f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_23, _false_23, (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
+            f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_13, _false_13, (f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
             return (iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf)
 
-        def _false_24(_c):
+        def _false_14(_c):
             iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf = _c
             return (iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf)
-        iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf = lax.cond(jnp.logical_and(jnp.logical_not(_done_1), jnp.logical_not(_ret)), _true_24, _false_24, (iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf))
+        iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf = lax.cond(jnp.logical_and(jnp.logical_not(_done_1), jnp.logical_not(_ret)), _true_14, _false_14, (iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf))
         return (iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf)
-    iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf = lax.fori_loop(0, 41, _body_25, (iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf))
+    iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf = lax.fori_loop(0, 41, _body_15, (iter, dx, x, tol, x0, _done_1, f0, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, minx, minf))
     return (x0, gs_mol, iter, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
 
@@ -1561,6 +1473,7 @@ def hybrid_flat(x0, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, n
 
 
 def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, gs_mol, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot):
+    _done_1 = False
     _ret = False
     'L1262-L1374 subroutine (machine-translated).'
     x = jnp.float64(0.0)
@@ -1590,10 +1503,10 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
     iter = jnp.int32(0)
     _done_1 = False
 
-    def _body_24(_w1, _c):
+    def _body_13(_w1, _c):
         _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
 
-        def _true_23(_c):
+        def _true_12(_c):
             _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
 
             def _true_1(_c):
@@ -1606,20 +1519,11 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
                 return (_done_1,)
             _done_1, = lax.cond(iter == itmax, _true_1, _false_1, (_done_1,))
 
-            def _true_2(_c):
-                iter, = _c
+            def _true_11(_c):
+                iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
                 iter = iter + 1
-                return (iter,)
 
-            def _false_2(_c):
-                iter, = _c
-                return (iter,)
-            iter, = lax.cond(jnp.logical_not(_done_1), _true_2, _false_2, (iter,))
-
-            def _true_4(_c):
-                c, fc, d, e = _c
-
-                def _true_3(_c):
+                def _true_2(_c):
                     c, fc, d, e = _c
                     c = a
                     fc = fa
@@ -1627,21 +1531,12 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
                     e = d
                     return (c, fc, d, e)
 
-                def _false_3(_c):
+                def _false_2(_c):
                     c, fc, d, e = _c
                     return (c, fc, d, e)
-                c, fc, d, e = lax.cond(jnp.logical_or(jnp.logical_and(fb > 0.0, fc > 0.0), jnp.logical_and(fb < 0.0, fc < 0.0)), _true_3, _false_3, (c, fc, d, e))
-                return (c, fc, d, e)
+                c, fc, d, e = lax.cond(jnp.logical_or(jnp.logical_and(fb > 0.0, fc > 0.0), jnp.logical_and(fb < 0.0, fc < 0.0)), _true_2, _false_2, (c, fc, d, e))
 
-            def _false_4(_c):
-                c, fc, d, e = _c
-                return (c, fc, d, e)
-            c, fc, d, e = lax.cond(jnp.logical_not(_done_1), _true_4, _false_4, (c, fc, d, e))
-
-            def _true_6(_c):
-                a, b, c, fa, fb, fc = _c
-
-                def _true_5(_c):
+                def _true_3(_c):
                     a, b, c, fa, fb, fc = _c
                     a = b
                     b = c
@@ -1651,203 +1546,122 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
                     fc = fa
                     return (a, b, c, fa, fb, fc)
 
-                def _false_5(_c):
+                def _false_3(_c):
                     a, b, c, fa, fb, fc = _c
                     return (a, b, c, fa, fb, fc)
-                a, b, c, fa, fb, fc = lax.cond(abs(fc) < abs(fb), _true_5, _false_5, (a, b, c, fa, fb, fc))
-                return (a, b, c, fa, fb, fc)
-
-            def _false_6(_c):
-                a, b, c, fa, fb, fc = _c
-                return (a, b, c, fa, fb, fc)
-            a, b, c, fa, fb, fc = lax.cond(jnp.logical_not(_done_1), _true_6, _false_6, (a, b, c, fa, fb, fc))
-
-            def _true_7(_c):
-                tol1, = _c
+                a, b, c, fa, fb, fc = lax.cond(abs(fc) < abs(fb), _true_3, _false_3, (a, b, c, fa, fb, fc))
                 tol1 = F_2P * eps * abs(b) + 0.5 * tol
-                return (tol1,)
-
-            def _false_7(_c):
-                tol1, = _c
-                return (tol1,)
-            tol1, = lax.cond(jnp.logical_not(_done_1), _true_7, _false_7, (tol1,))
-
-            def _true_8(_c):
-                xm, = _c
                 xm = 0.5 * (c - b)
-                return (xm,)
 
-            def _false_8(_c):
-                xm, = _c
-                return (xm,)
-            xm, = lax.cond(jnp.logical_not(_done_1), _true_8, _false_8, (xm,))
-
-            def _true_10(_c):
-                x, _ret = _c
-
-                def _true_9(_c):
+                def _true_4(_c):
                     x, _ret = _c
                     x = b
                     _ret = True
                     return (x, _ret)
 
-                def _false_9(_c):
+                def _false_4(_c):
                     x, _ret = _c
                     return (x, _ret)
-                x, _ret = lax.cond(jnp.logical_or(abs(xm) <= tol1, fb == 0.0), _true_9, _false_9, (x, _ret))
-                return (x, _ret)
+                x, _ret = lax.cond(jnp.logical_or(abs(xm) <= tol1, fb == 0.0), _true_4, _false_4, (x, _ret))
 
-            def _false_10(_c):
-                x, _ret = _c
-                return (x, _ret)
-            x, _ret = lax.cond(jnp.logical_not(_done_1), _true_10, _false_10, (x, _ret))
-
-            def _true_15(_c):
-                s, p, q, r, e, d = _c
-
-                def _true_14(_c):
+                def _true_8(_c):
                     s, p, q, r, e, d = _c
                     s = fb / fa
 
-                    def _true_11(_c):
+                    def _true_5(_c):
                         p, q, r = _c
                         p = F_2P * xm * s
                         q = 1.0 - s
                         return (p, q, r)
 
-                    def _false_11(_c):
+                    def _false_5(_c):
                         p, q, r = _c
                         q = fa / fc
                         r = fb / fc
                         p = s * (F_2P * xm * q * (q - r) - (b - a) * (r - 1.0))
                         q = (q - 1.0) * (r - 1.0) * (s - 1.0)
                         return (p, q, r)
-                    p, q, r = lax.cond(a == c, _true_11, _false_11, (p, q, r))
+                    p, q, r = lax.cond(a == c, _true_5, _false_5, (p, q, r))
 
-                    def _true_12(_c):
+                    def _true_6(_c):
                         q, = _c
                         q = -q
                         return (q,)
 
-                    def _false_12(_c):
+                    def _false_6(_c):
                         q, = _c
                         return (q,)
-                    q, = lax.cond(p > 0.0, _true_12, _false_12, (q,))
+                    q, = lax.cond(p > 0.0, _true_6, _false_6, (q,))
                     p = abs(p)
 
-                    def _true_13(_c):
+                    def _true_7(_c):
                         e, d = _c
                         e = d
                         d = p / q
                         return (e, d)
 
-                    def _false_13(_c):
+                    def _false_7(_c):
                         e, d = _c
                         d = xm
                         e = d
                         return (e, d)
-                    e, d = lax.cond(F_2P * p < _f_min(F_3P * xm * q - abs(tol1 * q), abs(e * q)), _true_13, _false_13, (e, d))
+                    e, d = lax.cond(F_2P * p < _f_min(F_3P * xm * q - abs(tol1 * q), abs(e * q)), _true_7, _false_7, (e, d))
                     return (s, p, q, r, e, d)
 
-                def _false_14(_c):
+                def _false_8(_c):
                     s, p, q, r, e, d = _c
                     d = xm
                     e = d
                     return (s, p, q, r, e, d)
-                s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e) >= tol1, abs(fa) > abs(fb)), _true_14, _false_14, (s, p, q, r, e, d))
-                return (s, p, q, r, e, d)
-
-            def _false_15(_c):
-                s, p, q, r, e, d = _c
-                return (s, p, q, r, e, d)
-            s, p, q, r, e, d = lax.cond(jnp.logical_not(_done_1), _true_15, _false_15, (s, p, q, r, e, d))
-
-            def _true_16(_c):
-                a, = _c
+                s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e) >= tol1, abs(fa) > abs(fb)), _true_8, _false_8, (s, p, q, r, e, d))
                 a = b
-                return (a,)
-
-            def _false_16(_c):
-                a, = _c
-                return (a,)
-            a, = lax.cond(jnp.logical_not(_done_1), _true_16, _false_16, (a,))
-
-            def _true_17(_c):
-                fa, = _c
                 fa = fb
-                return (fa,)
 
-            def _false_17(_c):
-                fa, = _c
-                return (fa,)
-            fa, = lax.cond(jnp.logical_not(_done_1), _true_17, _false_17, (fa,))
-
-            def _true_19(_c):
-                b, = _c
-
-                def _true_18(_c):
+                def _true_9(_c):
                     b, = _c
                     b = b + d
                     return (b,)
 
-                def _false_18(_c):
+                def _false_9(_c):
                     b, = _c
                     b = b + _f_sign(tol1, xm)
                     return (b,)
-                b, = lax.cond(abs(d) > tol1, _true_18, _false_18, (b,))
-                return (b,)
-
-            def _false_19(_c):
-                b, = _c
-                return (b,)
-            b, = lax.cond(jnp.logical_not(_done_1), _true_19, _false_19, (b,))
-
-            def _true_20(_c):
-                fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
+                b, = lax.cond(abs(d) > tol1, _true_9, _false_9, (b,))
                 fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(b, ip, iv, ic, it, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
-                return (fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
-            def _false_20(_c):
-                fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
-                return (fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
-            fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_not(_done_1), _true_20, _false_20, (fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
-
-            def _true_22(_c):
-                _done_1, = _c
-
-                def _true_21(_c):
+                def _true_10(_c):
                     _done_1, = _c
                     _done_1 = True
                     return (_done_1,)
 
-                def _false_21(_c):
+                def _false_10(_c):
                     _done_1, = _c
                     return (_done_1,)
-                _done_1, = lax.cond(fb == 0.0, _true_21, _false_21, (_done_1,))
-                return (_done_1,)
+                _done_1, = lax.cond(fb == 0.0, _true_10, _false_10, (_done_1,))
+                return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
 
-            def _false_22(_c):
-                _done_1, = _c
-                return (_done_1,)
-            _done_1, = lax.cond(jnp.logical_not(_done_1), _true_22, _false_22, (_done_1,))
+            def _false_11(_c):
+                iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
+                return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
+            iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_11, _false_11, (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
             return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
-        def _false_23(_c):
+        def _false_12(_c):
             _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _c
             return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
-        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_not(_done_1), _true_23, _false_23, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
+        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_not(_done_1), _true_12, _false_12, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
         return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
-    _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.fori_loop(0, 21, _body_24, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
+    _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.fori_loop(0, 21, _body_13, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
 
-    def _true_25(_c):
+    def _true_14(_c):
         x, = _c
         x = b
         return (x,)
 
-    def _false_25(_c):
+    def _false_14(_c):
         x, = _c
         return (x,)
-    x, = lax.cond(jnp.logical_not(_ret), _true_25, _false_25, (x,))
+    x, = lax.cond(jnp.logical_not(_ret), _true_14, _false_14, (x,))
     return (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
 
@@ -1920,84 +1734,21 @@ def _ci_func_flat_k_impl(ci, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, 
     fval, _ret = lax.cond(photosyns_vars__an_patch[p - 1, iv - 1] < 0.0, _true_2, _false_2, (fval, _ret))
 
     def _true_3(_c):
-        cs, = _c
+        cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _c
         cs = cair - F_1P4 / gb_mol * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-        return (cs,)
+        cs = _f_max(cs, F_1PEM06)
+        aquad = cs
+        bquad = cs * (gb_mol - photosyns_vars__bbb_patch[p - 1]) - photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cquad = -(gb_mol * (cs * photosyns_vars__bbb_patch[p - 1] + photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
+        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+        gs_mol = _f_max(r1, r2)
+        fval = ci - cair + photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol + F_1P6 * gb_mol) / (gb_mol * gs_mol)
+        return (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval)
 
     def _false_3(_c):
-        cs, = _c
-        return (cs,)
-    cs, = lax.cond(jnp.logical_not(_ret), _true_3, _false_3, (cs,))
-
-    def _true_4(_c):
-        cs, = _c
-        cs = _f_max(cs, F_1PEM06)
-        return (cs,)
-
-    def _false_4(_c):
-        cs, = _c
-        return (cs,)
-    cs, = lax.cond(jnp.logical_not(_ret), _true_4, _false_4, (cs,))
-
-    def _true_5(_c):
-        aquad, = _c
-        aquad = cs
-        return (aquad,)
-
-    def _false_5(_c):
-        aquad, = _c
-        return (aquad,)
-    aquad, = lax.cond(jnp.logical_not(_ret), _true_5, _false_5, (aquad,))
-
-    def _true_6(_c):
-        bquad, = _c
-        bquad = cs * (gb_mol - photosyns_vars__bbb_patch[p - 1]) - photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-        return (bquad,)
-
-    def _false_6(_c):
-        bquad, = _c
-        return (bquad,)
-    bquad, = lax.cond(jnp.logical_not(_ret), _true_6, _false_6, (bquad,))
-
-    def _true_7(_c):
-        cquad, = _c
-        cquad = -(gb_mol * (cs * photosyns_vars__bbb_patch[p - 1] + photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
-        return (cquad,)
-
-    def _false_7(_c):
-        cquad, = _c
-        return (cquad,)
-    cquad, = lax.cond(jnp.logical_not(_ret), _true_7, _false_7, (cquad,))
-
-    def _true_8(_c):
-        r1, r2 = _c
-        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
-        return (r1, r2)
-
-    def _false_8(_c):
-        r1, r2 = _c
-        return (r1, r2)
-    r1, r2 = lax.cond(jnp.logical_not(_ret), _true_8, _false_8, (r1, r2))
-
-    def _true_9(_c):
-        gs_mol, = _c
-        gs_mol = _f_max(r1, r2)
-        return (gs_mol,)
-
-    def _false_9(_c):
-        gs_mol, = _c
-        return (gs_mol,)
-    gs_mol, = lax.cond(jnp.logical_not(_ret), _true_9, _false_9, (gs_mol,))
-
-    def _true_10(_c):
-        fval, = _c
-        fval = ci - cair + photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol + F_1P6 * gb_mol) / (gb_mol * gs_mol)
-        return (fval,)
-
-    def _false_10(_c):
-        fval, = _c
-        return (fval,)
-    fval, = lax.cond(jnp.logical_not(_ret), _true_10, _false_10, (fval,))
+        cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _c
+        return (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval)
+    cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = lax.cond(jnp.logical_not(_ret), _true_3, _false_3, (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval))
     return (fval, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
 
@@ -2011,6 +1762,2310 @@ def ci_func_flat(ci, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, 
         _topounitdatatype.top_as = _host._Record()
     _topounitdatatype.top_as.pbot = jnp.asarray(top_as__pbot)
     return _ci_func_flat_k(ci, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
+
+
+def _photosynthesishydraulicstress_flat_k_impl(fn, filterp, esat_tv, eair, oair, cair, rb, bsun, bsha, btran, dayl_factor, qsatl, qaf, np_, bounds__begp, bounds__endp, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisha_z_patch, canopystate_inst__laisun_patch, canopystate_inst__laisun_z_patch, canopystate_inst__tlai_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__dz, col_pp__z, col_wf__qflx_rootsoi, params_inst__ck, params_inst__kmax, params_inst__krmax, params_inst__psi50, paramsshareinst__q10_mr, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rh_leaf_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__soil_conductance_patch, soilstate_inst__sucsat_col, solarabs_inst__parsha_z_patch, solarabs_inst__parsun_z_patch, surfalb_inst__nrad_patch, surfalb_inst__tlai_z_patch, surfalb_inst__vcmaxcintsha_patch, surfalb_inst__vcmaxcintsun_patch, top_as__pbot, top_as__rhobot, veg_es__t_a10, veg_es__t_veg, veg_es__thm, veg_ns__leafn, veg_ns__leafn_storage, veg_ns__leafn_xfer, veg_pp__active, veg_pp__column, veg_pp__itype, veg_pp__topounit, veg_ps__leafp, veg_ps__leafp_storage, veg_ps__leafp_xfer, veg_vp__act25, veg_vp__bbbopt, veg_vp__c3psn, veg_vp__cpha, veg_vp__croot_stem, veg_vp__flnr, veg_vp__fnitr, veg_vp__fnr, veg_vp__froot_leaf, veg_vp__i_vc, veg_vp__jmaxha, veg_vp__jmaxhd, veg_vp__kcha, veg_vp__koha, veg_vp__leafcn, veg_vp__lmrha, veg_vp__lmrhd, veg_vp__lmrse, veg_vp__mbbopt, veg_vp__qe, veg_vp__root_density, veg_vp__root_radius, veg_vp__s_vc, veg_vp__slatop, veg_vp__stem_leaf, veg_vp__theta_cj, veg_vp__tpuha, veg_vp__tpuhd, veg_vp__vcmaxha, veg_vp__vcmaxhd, veg_wf__qflx_tran_veg, veg_ws__fdry, allocationmod__nu_com_leaf_physiology, elm_varcon__rgas, elm_varcon__rpi, elm_varctl__carbon_only, elm_varctl__carbonnitrogen_only, elm_varctl__carbonphosphorus_only, elm_varctl__use_c13, elm_varctl__use_cn, elm_varpar__mxpft, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi, elm_varpar__numpft, pftvarcon__jmax_np1, pftvarcon__jmax_np2, pftvarcon__jmax_np3, pftvarcon__noveg, pftvarcon__vcmax_np1, pftvarcon__vcmax_np2, pftvarcon__vcmax_np3, pftvarcon__vcmax_np4):
+    """L1580-L2665 subroutine (machine-translated)."""
+    sun = jnp.int32(1)
+    sha = jnp.int32(2)
+    croot_lateral_length = np.float64('0.25')
+    c_to_b = np.float64('2.0')
+    froot_carbon = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    croot_carbon = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    jmax_z = jnp.zeros((bounds__endp - bounds__begp + 1, 2, NLEVCAN), dtype=np.float64)
+    bbbopt = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    mbbopt = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    kn = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    vcmax25top = jnp.float64(0.0)
+    jmax25top = jnp.float64(0.0)
+    tpu25top = jnp.float64(0.0)
+    lmr25top = jnp.float64(0.0)
+    kp25top = jnp.float64(0.0)
+    vcmax25_sun = jnp.float64(0.0)
+    vcmax25_sha = jnp.float64(0.0)
+    jmax25_sun = jnp.float64(0.0)
+    jmax25_sha = jnp.float64(0.0)
+    tpu25_sun = jnp.float64(0.0)
+    tpu25_sha = jnp.float64(0.0)
+    lmr25_sun = jnp.float64(0.0)
+    lmr25_sha = jnp.float64(0.0)
+    kp25_sun = jnp.float64(0.0)
+    kp25_sha = jnp.float64(0.0)
+    kc25 = jnp.float64(0.0)
+    ko25 = jnp.float64(0.0)
+    cp25 = jnp.float64(0.0)
+    vcmaxha = jnp.float64(0.0)
+    jmaxha = jnp.float64(0.0)
+    tpuha = jnp.float64(0.0)
+    lmrha = jnp.float64(0.0)
+    kcha = jnp.float64(0.0)
+    koha = jnp.float64(0.0)
+    cpha = jnp.float64(0.0)
+    vcmaxhd = jnp.float64(0.0)
+    jmaxhd = jnp.float64(0.0)
+    tpuhd = jnp.float64(0.0)
+    lmrhd = jnp.float64(0.0)
+    vcmaxse = jnp.float64(0.0)
+    jmaxse = jnp.float64(0.0)
+    tpuse = jnp.float64(0.0)
+    lmrse = jnp.float64(0.0)
+    vcmaxc = jnp.float64(0.0)
+    jmaxc = jnp.float64(0.0)
+    tpuc = jnp.float64(0.0)
+    lmrc = jnp.float64(0.0)
+    fnps = jnp.float64(0.0)
+    theta_psii = jnp.float64(0.0)
+    theta_ip = jnp.float64(0.0)
+    f = jnp.int32(0)
+    p = jnp.int32(0)
+    c = jnp.int32(0)
+    t = jnp.int32(0)
+    iv = jnp.int32(0)
+    cf = jnp.float64(0.0)
+    rsmax0 = jnp.float64(0.0)
+    gb = jnp.float64(0.0)
+    cs_sun = jnp.float64(0.0)
+    cs_sha = jnp.float64(0.0)
+    gs = jnp.float64(0.0)
+    hs = jnp.float64(0.0)
+    sco = jnp.float64(0.0)
+    ft = jnp.float64(0.0)
+    fth = jnp.float64(0.0)
+    fth25 = jnp.float64(0.0)
+    tl = jnp.float64(0.0)
+    ha = jnp.float64(0.0)
+    hd = jnp.float64(0.0)
+    se = jnp.float64(0.0)
+    scalefactor = jnp.float64(0.0)
+    ciold = jnp.float64(0.0)
+    gs_mol_err = jnp.float64(0.0)
+    je_sun = jnp.float64(0.0)
+    je_sha = jnp.float64(0.0)
+    qabs = jnp.float64(0.0)
+    aquad = jnp.float64(0.0)
+    bquad = jnp.float64(0.0)
+    cquad = jnp.float64(0.0)
+    r1 = jnp.float64(0.0)
+    r2 = jnp.float64(0.0)
+    ceair = jnp.float64(0.0)
+    fnr = jnp.float64(0.0)
+    act25 = jnp.float64(0.0)
+    iter1 = jnp.int32(0)
+    iter2 = jnp.int32(0)
+    nscaler = jnp.float64(0.0)
+    nscaler_sun = jnp.float64(0.0)
+    nscaler_sha = jnp.float64(0.0)
+    ai = jnp.float64(0.0)
+    psn_wc_z_sun = jnp.zeros((bounds__endp - bounds__begp + 1, NLEVCAN), dtype=np.float64)
+    psn_wj_z_sun = jnp.zeros((bounds__endp - bounds__begp + 1, NLEVCAN), dtype=np.float64)
+    psn_wp_z_sun = jnp.zeros((bounds__endp - bounds__begp + 1, NLEVCAN), dtype=np.float64)
+    psn_wc_z_sha = jnp.zeros((bounds__endp - bounds__begp + 1, NLEVCAN), dtype=np.float64)
+    psn_wj_z_sha = jnp.zeros((bounds__endp - bounds__begp + 1, NLEVCAN), dtype=np.float64)
+    psn_wp_z_sha = jnp.zeros((bounds__endp - bounds__begp + 1, NLEVCAN), dtype=np.float64)
+    rh_leaf_sun = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    rh_leaf_sha = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    psncan_sun = jnp.float64(0.0)
+    psncan_wc_sun = jnp.float64(0.0)
+    psncan_wj_sun = jnp.float64(0.0)
+    psncan_wp_sun = jnp.float64(0.0)
+    lmrcan_sun = jnp.float64(0.0)
+    gscan_sun = jnp.float64(0.0)
+    laican_sun = jnp.float64(0.0)
+    psncan_sha = jnp.float64(0.0)
+    psncan_wc_sha = jnp.float64(0.0)
+    psncan_wj_sha = jnp.float64(0.0)
+    psncan_wp_sha = jnp.float64(0.0)
+    lmrcan_sha = jnp.float64(0.0)
+    gscan_sha = jnp.float64(0.0)
+    laican_sha = jnp.float64(0.0)
+    laican = jnp.float64(0.0)
+    rh_can = jnp.float64(0.0)
+    o3coefv_sun = None
+    o3coefg_sun = None
+    o3coefv_sha = None
+    o3coefg_sha = None
+    sum_nscaler = jnp.float64(0.0)
+    total_lai = jnp.float64(0.0)
+    nptreemax = jnp.int32(0)
+    j = jnp.int32(0)
+    rs_resis = jnp.float64(0.0)
+    r_soil = jnp.float64(0.0)
+    root_biomass_density = jnp.float64(0.0)
+    root_cross_sec_area = jnp.float64(0.0)
+    root_length_density = jnp.float64(0.0)
+    froot_average_length = jnp.float64(0.0)
+    croot_average_length = jnp.float64(0.0)
+    soil_conductance = jnp.float64(0.0)
+    root_conductance = jnp.float64(0.0)
+    rai = jnp.zeros((elm_varpar__nlevsoi,), dtype=np.float64)
+    rai_n = jnp.zeros((elm_varpar__nlevsoi,), dtype=np.float64)
+    fs = jnp.zeros((elm_varpar__nlevsoi,), dtype=np.float64)
+    fs_n = jnp.zeros((elm_varpar__nlevsoi,), dtype=np.float64)
+    gsminsun = jnp.float64(0.0)
+    gsminsha = jnp.float64(0.0)
+    gs_slope_sun = jnp.float64(0.0)
+    gs_slope_sha = jnp.float64(0.0)
+    lnc = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    lpc = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
+    grav2 = jnp.zeros((elm_varpar__nlevsoi,), dtype=np.float64)
+
+    def ft(tl, ha):
+        return (bsun, bsha, btran, canopystate_inst__vegwp_patch, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, veg_wf__qflx_tran_veg)
+
+    def fth(tl, hd, se, scalefactor):
+        return (bsun, bsha, btran, canopystate_inst__vegwp_patch, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, veg_wf__qflx_tran_veg)
+
+    def fth25(hd, se):
+        return (bsun, bsha, btran, canopystate_inst__vegwp_patch, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, veg_wf__qflx_tran_veg)
+
+    def _body_5(f, _c):
+        p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = _c
+
+        def _true_4(_c):
+            p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = _c
+            p = filterp[f - 1]
+            c = veg_pp__column[p - 1]
+            froot_carbon = froot_carbon.at[p - bounds__begp].set(canopystate_inst__tlai_patch[p - 1] / veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__froot_leaf[veg_pp__itype[p - 1] - 0])
+            croot_carbon = croot_carbon.at[p - bounds__begp].set(canopystate_inst__tlai_patch[p - 1] / veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__stem_leaf[veg_pp__itype[p - 1] - 0] * veg_vp__croot_stem[veg_pp__itype[p - 1] - 0])
+
+            def _body_3(j, _c):
+                root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = _c
+
+                def _true_2(_c):
+                    root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = _c
+                    root_biomass_density = c_to_b * froot_carbon[p - bounds__begp] * soilstate_inst__rootfr_patch[p - 1, j - 1] / col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
+                    root_biomass_density = _f_max(c_to_b * 1.0, root_biomass_density)
+                    root_cross_sec_area = elm_varcon__rpi * (veg_vp__root_radius[veg_pp__itype[p - 1] - 0] * veg_vp__root_radius[veg_pp__itype[p - 1] - 0])
+                    root_length_density = root_biomass_density / (veg_vp__root_density[veg_pp__itype[p - 1] - 0] * root_cross_sec_area)
+                    rai = rai.at[j - 1].set((canopystate_inst__tsai_patch[p - 1] + canopystate_inst__tlai_patch[p - 1]) * veg_vp__froot_leaf[veg_pp__itype[p - 1] - 0] * soilstate_inst__rootfr_patch[p - 1, j - 1])
+                    croot_average_length = croot_lateral_length
+                    r_soil = _f_sqrt(1.0 / (elm_varcon__rpi * root_length_density))
+                    soil_conductance = _f_min(soilstate_inst__hksat_col[c - 1, j - 1], soilstate_inst__hk_l_col[c - 1, j - 1]) / (F32_1PE3 * r_soil)
+                    fs = fs.at[j - 1].set(_plc_k_impl(soilstate_inst__smp_l_col[c - 1, j - 1], p, c, ROOT, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype))
+                    root_conductance = fs[j - 1] * rai[j - 1] * params_inst__krmax[veg_pp__itype[p - 1] - 0] / (croot_average_length + col_pp__z[c - 1, j - (-elm_varpar__nlevsno + 1)])
+                    soil_conductance = _f_max(soil_conductance, F_1PEM16)
+                    root_conductance = _f_max(root_conductance, F_1PEM16)
+                    soilstate_inst__root_conductance_patch = soilstate_inst__root_conductance_patch.at[p - 1, j - 1].set(root_conductance)
+                    soilstate_inst__soil_conductance_patch = soilstate_inst__soil_conductance_patch.at[p - 1, j - 1].set(soil_conductance)
+                    rs_resis = 1.0 / soil_conductance + 1.0 / root_conductance
+
+                    def _true_1(_c):
+                        soilstate_inst__k_soil_root_patch, = _c
+                        soilstate_inst__k_soil_root_patch = soilstate_inst__k_soil_root_patch.at[p - 1, j - 1].set(1.0 / rs_resis)
+                        return (soilstate_inst__k_soil_root_patch,)
+
+                    def _false_1(_c):
+                        soilstate_inst__k_soil_root_patch, = _c
+                        soilstate_inst__k_soil_root_patch = soilstate_inst__k_soil_root_patch.at[p - 1, j - 1].set(0.0)
+                        return (soilstate_inst__k_soil_root_patch,)
+                    soilstate_inst__k_soil_root_patch, = lax.cond(jnp.logical_and(rai[j - 1] * soilstate_inst__rootfr_patch[p - 1, j - 1] > 0.0, j > 1), _true_1, _false_1, (soilstate_inst__k_soil_root_patch,))
+                    return (root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch)
+
+                def _false_2(_c):
+                    root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = _c
+                    return (root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch)
+                root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = lax.cond(j < elm_varpar__nlevsoi + 1, _true_2, _false_2, (root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch))
+                return (root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch)
+            root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = lax.fori_loop(1, rai.shape[0] + 1, _body_3, (root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch))
+            return (p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch)
+
+        def _false_4(_c):
+            p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = _c
+            return (p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch)
+        p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = lax.cond(f < fn + 1, _true_4, _false_4, (p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch))
+        return (p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch)
+    p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch = lax.fori_loop(1, filterp.shape[0] + 1, _body_5, (p, c, froot_carbon, croot_carbon, root_biomass_density, root_cross_sec_area, root_length_density, rai, croot_average_length, r_soil, soil_conductance, fs, root_conductance, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, rs_resis, soilstate_inst__k_soil_root_patch))
+    fnps = jnp.float64(F_0P15)
+    theta_psii = jnp.float64(F_0P7)
+    theta_ip = jnp.float64(F_0P95)
+
+    def _body_10(f, _c):
+        p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch = _c
+
+        def _true_9(_c):
+            p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch = _c
+            p = filterp[f - 1]
+            c = veg_pp__column[p - 1]
+            t = veg_pp__topounit[p - 1]
+            fnr = veg_vp__fnr[veg_pp__itype[p - 1] - 0]
+            act25 = veg_vp__act25[veg_pp__itype[p - 1] - 0]
+            act25 = act25 * F_1000P0 / F_60P0
+            kcha = veg_vp__kcha[veg_pp__itype[p - 1] - 0]
+            koha = veg_vp__koha[veg_pp__itype[p - 1] - 0]
+            cpha = veg_vp__cpha[veg_pp__itype[p - 1] - 0]
+            vcmaxha = veg_vp__vcmaxha[veg_pp__itype[p - 1] - 0]
+            jmaxha = veg_vp__jmaxha[veg_pp__itype[p - 1] - 0]
+            tpuha = veg_vp__tpuha[veg_pp__itype[p - 1] - 0]
+            lmrha = veg_vp__lmrha[veg_pp__itype[p - 1] - 0]
+            vcmaxhd = veg_vp__vcmaxhd[veg_pp__itype[p - 1] - 0]
+            jmaxhd = veg_vp__jmaxhd[veg_pp__itype[p - 1] - 0]
+            tpuhd = veg_vp__tpuhd[veg_pp__itype[p - 1] - 0]
+            lmrhd = veg_vp__lmrhd[veg_pp__itype[p - 1] - 0]
+            lmrse = veg_vp__lmrse[veg_pp__itype[p - 1] - 0]
+            lmrc = _fth25_k_impl(lmrhd, lmrse, elm_varcon__rgas)
+
+            def _true_7(_c):
+                photosyns_inst__c3flag_patch, = _c
+                photosyns_inst__c3flag_patch = photosyns_inst__c3flag_patch.at[p - 1].set(True)
+                return (photosyns_inst__c3flag_patch,)
+
+            def _false_7(_c):
+                photosyns_inst__c3flag_patch, = _c
+
+                def _true_6(_c):
+                    photosyns_inst__c3flag_patch, = _c
+                    photosyns_inst__c3flag_patch = photosyns_inst__c3flag_patch.at[p - 1].set(False)
+                    return (photosyns_inst__c3flag_patch,)
+
+                def _false_6(_c):
+                    photosyns_inst__c3flag_patch, = _c
+                    return (photosyns_inst__c3flag_patch,)
+                photosyns_inst__c3flag_patch, = lax.cond(_f_nint(veg_vp__c3psn[veg_pp__itype[p - 1] - 0]) == 0, _true_6, _false_6, (photosyns_inst__c3flag_patch,))
+                return (photosyns_inst__c3flag_patch,)
+            photosyns_inst__c3flag_patch, = lax.cond(_f_nint(veg_vp__c3psn[veg_pp__itype[p - 1] - 0]) == 1, _true_7, _false_7, (photosyns_inst__c3flag_patch,))
+
+            def _true_8(_c):
+                photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt = _c
+                photosyns_inst__qe_patch = photosyns_inst__qe_patch.at[p - 1].set(veg_vp__qe[veg_pp__itype[p - 1] - 0])
+                photosyns_inst__theta_cj_patch = photosyns_inst__theta_cj_patch.at[p - 1].set(veg_vp__theta_cj[veg_pp__itype[p - 1] - 0])
+                bbbopt = bbbopt.at[p - bounds__begp].set(veg_vp__bbbopt[veg_pp__itype[p - 1] - 0])
+                mbbopt = mbbopt.at[p - bounds__begp].set(veg_vp__mbbopt[veg_pp__itype[p - 1] - 0])
+                return (photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt)
+
+            def _false_8(_c):
+                photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt = _c
+                photosyns_inst__qe_patch = photosyns_inst__qe_patch.at[p - 1].set(veg_vp__qe[veg_pp__itype[p - 1] - 0])
+                photosyns_inst__theta_cj_patch = photosyns_inst__theta_cj_patch.at[p - 1].set(veg_vp__theta_cj[veg_pp__itype[p - 1] - 0])
+                bbbopt = bbbopt.at[p - bounds__begp].set(veg_vp__bbbopt[veg_pp__itype[p - 1] - 0])
+                mbbopt = mbbopt.at[p - bounds__begp].set(veg_vp__mbbopt[veg_pp__itype[p - 1] - 0])
+                return (photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt)
+            photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_8, _false_8, (photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt))
+            photosyns_inst__bbb_patch = photosyns_inst__bbb_patch.at[p - 1].set(bbbopt[p - bounds__begp])
+            photosyns_inst__mbb_patch = photosyns_inst__mbb_patch.at[p - 1].set(mbbopt[p - bounds__begp])
+            kc25 = F_404P9 / F_1PE06 * top_as__pbot[t - 1]
+            ko25 = F_278P4 / F_1PE03 * top_as__pbot[t - 1]
+            sco = jnp.float64(0.5 * F_0P209 / (F_42P75 / F_1PE06))
+            cp25 = 0.5 * oair[p - bounds__begp] / sco
+            photosyns_inst__kc_patch = photosyns_inst__kc_patch.at[p - 1].set(kc25 * _ft_k_impl(veg_es__t_veg[p - 1], kcha, elm_varcon__rgas))
+            photosyns_inst__ko_patch = photosyns_inst__ko_patch.at[p - 1].set(ko25 * _ft_k_impl(veg_es__t_veg[p - 1], koha, elm_varcon__rgas))
+            photosyns_inst__cp_patch = photosyns_inst__cp_patch.at[p - 1].set(cp25 * _ft_k_impl(veg_es__t_veg[p - 1], cpha, elm_varcon__rgas))
+            return (p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch)
+
+        def _false_9(_c):
+            p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch = _c
+            return (p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch)
+        p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch = lax.cond(f < fn + 1, _true_9, _false_9, (p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch))
+        return (p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch)
+    p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch = lax.fori_loop(1, filterp.shape[0] + 1, _body_10, (p, c, t, fnr, act25, kcha, koha, cpha, vcmaxha, jmaxha, tpuha, lmrha, vcmaxhd, jmaxhd, tpuhd, lmrhd, lmrse, lmrc, photosyns_inst__c3flag_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, bbbopt, mbbopt, photosyns_inst__bbb_patch, photosyns_inst__mbb_patch, kc25, ko25, sco, cp25, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__cp_patch))
+
+    def _body_36(f, _c):
+        p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+
+        def _true_35(_c):
+            p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+            p = filterp[f - 1]
+
+            def _true_24(_c):
+                lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+                lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
+                vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
+
+                def _true_12(_c):
+                    vcmax25top, = _c
+                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                    return (vcmax25top,)
+
+                def _false_12(_c):
+                    vcmax25top, = _c
+
+                    def _true_11(_c):
+                        vcmax25top, = _c
+                        vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                        return (vcmax25top,)
+
+                    def _false_11(_c):
+                        vcmax25top, = _c
+                        return (vcmax25top,)
+                    vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_11, _false_11, (vcmax25top,))
+                    return (vcmax25top,)
+                vcmax25top, = lax.cond(jnp.logical_not(elm_varctl__use_cn), _true_12, _false_12, (vcmax25top,))
+                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+
+            def _false_24(_c):
+                lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+
+                def _true_23(_c):
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+                    lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
+                    vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
+                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+
+                def _false_23(_c):
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+
+                    def _true_22(_c):
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
+                        sum_nscaler = jnp.float64(0.0)
+                        laican = jnp.float64(0.0)
+                        total_lai = jnp.float64(0.0)
+
+                        def _body_15(iv, _c):
+                            laican, total_lai, nscaler, sum_nscaler = _c
+
+                            def _true_14(_c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+
+                                def _true_13(_c):
+                                    laican, = _c
+                                    laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                    return (laican,)
+
+                                def _false_13(_c):
+                                    laican, = _c
+                                    laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
+                                    return (laican,)
+                                laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
+                                total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                if NLEVCAN == 1:
+                                    nscaler = jnp.float64(1.0)
+                                elif NLEVCAN > 1:
+                                    nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
+                                sum_nscaler = sum_nscaler + nscaler
+                                return (laican, total_lai, nscaler, sum_nscaler)
+
+                            def _false_14(_c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+                                return (laican, total_lai, nscaler, sum_nscaler)
+                            laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
+                            return (laican, total_lai, nscaler, sum_nscaler)
+                        laican, total_lai, nscaler, sum_nscaler = lax.fori_loop(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
+
+                        def _true_16(_c):
+                            lnc, = _c
+                            lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
+                            lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
+                            return (lnc,)
+
+                        def _false_16(_c):
+                            lnc, = _c
+                            lnc = lnc.at[p - bounds__begp].set(0.0)
+                            return (lnc,)
+                        lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
+                        vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
+                        jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                        return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
+
+                    def _false_22(_c):
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
+
+                        def _true_21(_c):
+                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
+                            sum_nscaler = jnp.float64(0.0)
+                            laican = jnp.float64(0.0)
+                            total_lai = jnp.float64(0.0)
+
+                            def _body_19(iv, _c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+
+                                def _true_18(_c):
+                                    laican, total_lai, nscaler, sum_nscaler = _c
+
+                                    def _true_17(_c):
+                                        laican, = _c
+                                        laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                        return (laican,)
+
+                                    def _false_17(_c):
+                                        laican, = _c
+                                        laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
+                                        return (laican,)
+                                    laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
+                                    total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                    if NLEVCAN == 1:
+                                        nscaler = jnp.float64(1.0)
+                                    elif NLEVCAN > 1:
+                                        nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
+                                    sum_nscaler = sum_nscaler + nscaler
+                                    return (laican, total_lai, nscaler, sum_nscaler)
+
+                                def _false_18(_c):
+                                    laican, total_lai, nscaler, sum_nscaler = _c
+                                    return (laican, total_lai, nscaler, sum_nscaler)
+                                laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
+                                return (laican, total_lai, nscaler, sum_nscaler)
+                            laican, total_lai, nscaler, sum_nscaler = lax.fori_loop(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
+
+                            def _true_20(_c):
+                                lnc, lpc, vcmax25top, jmax25top = _c
+                                lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
+                                lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
+                                lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
+                                lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
+                                vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
+                                jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
+                                vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
+                                jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
+                                return (lnc, lpc, vcmax25top, jmax25top)
+
+                            def _false_20(_c):
+                                lnc, lpc, vcmax25top, jmax25top = _c
+                                lnc = lnc.at[p - bounds__begp].set(0.0)
+                                lpc = lpc.at[p - bounds__begp].set(0.0)
+                                vcmax25top = jnp.float64(0.0)
+                                jmax25top = jnp.float64(0.0)
+                                return (lnc, lpc, vcmax25top, jmax25top)
+                            lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
+                            return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
+
+                        def _false_21(_c):
+                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
+                            lnc = lnc.at[p - bounds__begp].set(0.0)
+                            vcmax25top = jnp.float64(0.0)
+                            jmax25top = jnp.float64(0.0)
+                            return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
+                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
+                        return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
+                    sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_22, _false_22, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+                lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_or(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only), _true_23, _false_23, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+            lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_not(allocationmod__nu_com_leaf_physiology), _true_24, _false_24, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+            tpu25top = F_0P167 * vcmax25top
+            kp25top = F_20000P * vcmax25top
+
+            def _true_25(_c):
+                kn, = _c
+                kn = kn.at[p - bounds__begp].set(0.0)
+                return (kn,)
+
+            def _false_25(_c):
+                kn, = _c
+                kn = kn.at[p - bounds__begp].set(jnp.exp(F_0P00963 * vcmax25top / dayl_factor[p - bounds__begp] - F_2P43))
+                return (kn,)
+            kn, = lax.cond(dayl_factor[p - bounds__begp] == 0.0, _true_25, _false_25, (kn,))
+
+            def _true_27(_c):
+                lmr25top, = _c
+                lmr25top = F_2P525EM6 * paramsshareinst__q10_mr ** ((F_25P - F_20P) / F_10P)
+                lmr25top = lmr25top * lnc[p - bounds__begp] / F_12PEM06
+                return (lmr25top,)
+
+            def _false_27(_c):
+                lmr25top, = _c
+
+                def _true_26(_c):
+                    lmr25top, = _c
+                    lmr25top = vcmax25top * F_0P015
+                    return (lmr25top,)
+
+                def _false_26(_c):
+                    lmr25top, = _c
+                    lmr25top = vcmax25top * F_0P025
+                    return (lmr25top,)
+                lmr25top, = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_26, _false_26, (lmr25top,))
+                return (lmr25top,)
+            lmr25top, = lax.cond(elm_varctl__use_cn, _true_27, _false_27, (lmr25top,))
+            laican = jnp.float64(0.0)
+
+            def _body_34(iv, _c):
+                laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+
+                def _true_33(_c):
+                    laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+
+                    def _true_28(_c):
+                        laican, = _c
+                        laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                        return (laican,)
+
+                    def _false_28(_c):
+                        laican, = _c
+                        laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
+                        return (laican,)
+                    laican, = lax.cond(iv == 1, _true_28, _false_28, (laican,))
+                    if NLEVCAN == 1:
+                        nscaler_sun = surfalb_inst__vcmaxcintsun_patch[p - 1]
+                        nscaler_sha = surfalb_inst__vcmaxcintsha_patch[p - 1]
+                    elif NLEVCAN > 1:
+                        nscaler_sun = jnp.exp(-(kn[p - bounds__begp] * laican))
+                        nscaler_sha = jnp.exp(-(kn[p - bounds__begp] * laican))
+                    lmr25_sun = lmr25top * nscaler_sun
+                    lmr25_sha = lmr25top * nscaler_sha
+
+                    def _true_29(_c):
+                        photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch = _c
+                        photosyns_inst__lmrsun_z_patch = photosyns_inst__lmrsun_z_patch.at[p - 1, iv - 1].set(lmr25_sun * _ft_k_impl(veg_es__t_veg[p - 1], lmrha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], lmrhd, lmrse, lmrc, elm_varcon__rgas))
+                        photosyns_inst__lmrsha_z_patch = photosyns_inst__lmrsha_z_patch.at[p - 1, iv - 1].set(lmr25_sha * _ft_k_impl(veg_es__t_veg[p - 1], lmrha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], lmrhd, lmrse, lmrc, elm_varcon__rgas))
+                        return (photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch)
+
+                    def _false_29(_c):
+                        photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch = _c
+                        photosyns_inst__lmrsun_z_patch = photosyns_inst__lmrsun_z_patch.at[p - 1, iv - 1].set(lmr25_sun * F_2P ** ((veg_es__t_veg[p - 1] - (TFRZ + F_25P)) / F_10P))
+                        photosyns_inst__lmrsun_z_patch = photosyns_inst__lmrsun_z_patch.at[p - 1, iv - 1].set(photosyns_inst__lmrsun_z_patch[p - 1, iv - 1] / (1.0 + jnp.exp(F_1P3 * (veg_es__t_veg[p - 1] - (TFRZ + F_55P)))))
+                        photosyns_inst__lmrsha_z_patch = photosyns_inst__lmrsha_z_patch.at[p - 1, iv - 1].set(lmr25_sha * F_2P ** ((veg_es__t_veg[p - 1] - (TFRZ + F_25P)) / F_10P))
+                        photosyns_inst__lmrsha_z_patch = photosyns_inst__lmrsha_z_patch.at[p - 1, iv - 1].set(photosyns_inst__lmrsha_z_patch[p - 1, iv - 1] / (1.0 + jnp.exp(F_1P3 * (veg_es__t_veg[p - 1] - (TFRZ + F_55P)))))
+                        return (photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch)
+                    photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_29, _false_29, (photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch))
+
+                    def _true_32(_c):
+                        photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+                        photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(0.0)
+                        jmax_z = jmax_z.at[p - bounds__begp, sun - 1, iv - 1].set(0.0)
+                        photosyns_inst__tpu_z_phs_patch = photosyns_inst__tpu_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(0.0)
+                        photosyns_inst__kp_z_phs_patch = photosyns_inst__kp_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(0.0)
+                        photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+                        jmax_z = jmax_z.at[p - bounds__begp, sha - 1, iv - 1].set(0.0)
+                        photosyns_inst__tpu_z_phs_patch = photosyns_inst__tpu_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+                        photosyns_inst__kp_z_phs_patch = photosyns_inst__kp_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+
+                        def _true_30(_c):
+                            photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _c
+                            photosyns_inst__alphapsnsun_patch = photosyns_inst__alphapsnsun_patch.at[p - 1].set(1.0)
+                            photosyns_inst__alphapsnsha_patch = photosyns_inst__alphapsnsha_patch.at[p - 1].set(1.0)
+                            return (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch)
+
+                        def _false_30(_c):
+                            photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _c
+                            return (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch)
+                        photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = lax.cond(elm_varctl__use_c13, _true_30, _false_30, (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch))
+                        return (photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+
+                    def _false_32(_c):
+                        photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+                        vcmax25_sun = vcmax25top * nscaler_sun
+                        jmax25_sun = jmax25top * nscaler_sun
+                        tpu25_sun = tpu25top * nscaler_sun
+                        vcmax25_sha = vcmax25top * nscaler_sha
+                        jmax25_sha = jmax25top * nscaler_sha
+                        tpu25_sha = tpu25top * nscaler_sha
+                        kp25_sun = kp25top * nscaler_sun
+                        kp25_sha = kp25top * nscaler_sha
+                        vcmaxse = F_668P39 - F_1P07 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)
+                        jmaxse = F_659P70 - F_0P75 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)
+                        tpuse = vcmaxse
+                        vcmaxc = _fth25_k_impl(vcmaxhd, vcmaxse, elm_varcon__rgas)
+                        jmaxc = _fth25_k_impl(jmaxhd, jmaxse, elm_varcon__rgas)
+                        tpuc = _fth25_k_impl(tpuhd, tpuse, elm_varcon__rgas)
+                        photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(vcmax25_sun * _ft_k_impl(veg_es__t_veg[p - 1], vcmaxha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], vcmaxhd, vcmaxse, vcmaxc, elm_varcon__rgas))
+                        jmax_z = jmax_z.at[p - bounds__begp, sun - 1, iv - 1].set(jmax25_sun * _ft_k_impl(veg_es__t_veg[p - 1], jmaxha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], jmaxhd, jmaxse, jmaxc, elm_varcon__rgas))
+                        photosyns_inst__tpu_z_phs_patch = photosyns_inst__tpu_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(tpu25_sun * _ft_k_impl(veg_es__t_veg[p - 1], tpuha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], tpuhd, tpuse, tpuc, elm_varcon__rgas))
+                        photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(vcmax25_sha * _ft_k_impl(veg_es__t_veg[p - 1], vcmaxha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], vcmaxhd, vcmaxse, vcmaxc, elm_varcon__rgas))
+                        jmax_z = jmax_z.at[p - bounds__begp, sha - 1, iv - 1].set(jmax25_sha * _ft_k_impl(veg_es__t_veg[p - 1], jmaxha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], jmaxhd, jmaxse, jmaxc, elm_varcon__rgas))
+                        photosyns_inst__tpu_z_phs_patch = photosyns_inst__tpu_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(tpu25_sha * _ft_k_impl(veg_es__t_veg[p - 1], tpuha, elm_varcon__rgas) * _fth_k_impl(veg_es__t_veg[p - 1], tpuhd, tpuse, tpuc, elm_varcon__rgas))
+
+                        def _true_31(_c):
+                            photosyns_inst__vcmax_z_phs_patch, = _c
+                            photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(vcmax25_sun * F_2P ** ((veg_es__t_veg[p - 1] - (TFRZ + F_25P)) / F_10P))
+                            photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(photosyns_inst__vcmax_z_phs_patch[p - 1, sun - 1, iv - 1] / (1.0 + jnp.exp(F_0P2 * (TFRZ + F_15P - veg_es__t_veg[p - 1]))))
+                            photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(photosyns_inst__vcmax_z_phs_patch[p - 1, sun - 1, iv - 1] / (1.0 + jnp.exp(F_0P3 * (veg_es__t_veg[p - 1] - (TFRZ + F_40P)))))
+                            photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(vcmax25_sha * F_2P ** ((veg_es__t_veg[p - 1] - (TFRZ + F_25P)) / F_10P))
+                            photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(photosyns_inst__vcmax_z_phs_patch[p - 1, sha - 1, iv - 1] / (1.0 + jnp.exp(F_0P2 * (TFRZ + F_15P - veg_es__t_veg[p - 1]))))
+                            photosyns_inst__vcmax_z_phs_patch = photosyns_inst__vcmax_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(photosyns_inst__vcmax_z_phs_patch[p - 1, sha - 1, iv - 1] / (1.0 + jnp.exp(F_0P3 * (veg_es__t_veg[p - 1] - (TFRZ + F_40P)))))
+                            return (photosyns_inst__vcmax_z_phs_patch,)
+
+                        def _false_31(_c):
+                            photosyns_inst__vcmax_z_phs_patch, = _c
+                            return (photosyns_inst__vcmax_z_phs_patch,)
+                        photosyns_inst__vcmax_z_phs_patch, = lax.cond(jnp.logical_not(photosyns_inst__c3flag_patch[p - 1]), _true_31, _false_31, (photosyns_inst__vcmax_z_phs_patch,))
+                        photosyns_inst__kp_z_phs_patch = photosyns_inst__kp_z_phs_patch.at[p - 1, sun - 1, iv - 1].set(kp25_sun * F_2P ** ((veg_es__t_veg[p - 1] - (TFRZ + F_25P)) / F_10P))
+                        photosyns_inst__kp_z_phs_patch = photosyns_inst__kp_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(kp25_sha * F_2P ** ((veg_es__t_veg[p - 1] - (TFRZ + F_25P)) / F_10P))
+                        return (photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+                    photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = lax.cond(solarabs_inst__parsun_z_patch[p - 1, iv - 1] <= 0.0, _true_32, _false_32, (photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc))
+                    return (laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+
+                def _false_33(_c):
+                    laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+                    return (laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+                laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_33, _false_33, (laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc))
+                return (laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+            laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = lax.fori_loop(1, photosyns_inst__lmrsun_z_patch.shape[1] + 1, _body_34, (laican, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc))
+            return (p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+
+        def _false_35(_c):
+            p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
+            return (p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+        p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = lax.cond(f < fn + 1, _true_35, _false_35, (p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc))
+        return (p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
+    p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = lax.fori_loop(1, filterp.shape[0] + 1, _body_36, (p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc))
+    rsmax0 = jnp.float64(F_2PE4)
+
+    def _body_50(f, _c):
+        p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+
+        def _true_49(_c):
+            p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+            p = filterp[f - 1]
+            c = veg_pp__column[p - 1]
+            t = veg_pp__topounit[p - 1]
+            cf = top_as__pbot[t - 1] / (elm_varcon__rgas * F_1PEM3 * veg_es__thm[p - 1]) * F_1PE06
+            gb = 1.0 / rb[p - bounds__begp]
+            photosyns_inst__gb_mol_patch = photosyns_inst__gb_mol_patch.at[p - 1].set(gb * cf)
+
+            def _body_48(iv, _c):
+                canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+
+                def _true_47(_c):
+                    canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+
+                    def _true_46(_c):
+                        canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+                        canopystate_inst__vegwp_patch = canopystate_inst__vegwp_patch.at[p - 1, 0].set(1.0)
+                        gsminsun = photosyns_inst__bbb_patch[p - 1]
+                        gsminsha = photosyns_inst__bbb_patch[p - 1]
+                        _t1, _t2, _t3, veg_wf__qflx_tran_veg = _calcstress_flat_k_impl(p, c, t, canopystate_inst__vegwp_patch[p - 1, :], photosyns_inst__gb_mol_patch[p - 1], photosyns_inst__bbb_patch[p - 1], photosyns_inst__bbb_patch[p - 1], qsatl[p - bounds__begp], qaf[p - bounds__begp], np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                        canopystate_inst__vegwp_patch = canopystate_inst__vegwp_patch.at[p - 1, :].set(_t1)
+                        bsun = bsun.at[p - bounds__begp].set(_t2)
+                        bsha = bsha.at[p - bounds__begp].set(_t3)
+                        photosyns_inst__ac_phs_patch = photosyns_inst__ac_phs_patch.at[p - 1, sun - 1, iv - 1].set(0.0)
+                        photosyns_inst__aj_phs_patch = photosyns_inst__aj_phs_patch.at[p - 1, sun - 1, iv - 1].set(0.0)
+                        photosyns_inst__ap_phs_patch = photosyns_inst__ap_phs_patch.at[p - 1, sun - 1, iv - 1].set(0.0)
+                        photosyns_inst__ag_phs_patch = photosyns_inst__ag_phs_patch.at[p - 1, sun - 1, iv - 1].set(0.0)
+                        photosyns_inst__an_sun_patch = photosyns_inst__an_sun_patch.at[p - 1, iv - 1].set(photosyns_inst__ag_phs_patch[p - 1, sun - 1, iv - 1] - bsun[p - bounds__begp] * photosyns_inst__lmrsun_z_patch[p - 1, iv - 1])
+                        photosyns_inst__psnsun_z_patch = photosyns_inst__psnsun_z_patch.at[p - 1, iv - 1].set(0.0)
+                        psn_wc_z_sun = psn_wc_z_sun.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wj_z_sun = psn_wj_z_sun.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wp_z_sun = psn_wp_z_sun.at[p - bounds__begp, iv - 1].set(0.0)
+                        photosyns_inst__rssun_z_patch = photosyns_inst__rssun_z_patch.at[p - 1, iv - 1].set(_f_min(rsmax0, 1.0 / _f_max(bsun[p - bounds__begp] * photosyns_inst__bbb_patch[p - 1], 1.0) * cf))
+                        photosyns_inst__cisun_z_patch = photosyns_inst__cisun_z_patch.at[p - 1, iv - 1].set(0.0)
+                        rh_leaf_sun = rh_leaf_sun.at[p - bounds__begp].set(0.0)
+                        photosyns_inst__ac_phs_patch = photosyns_inst__ac_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+                        photosyns_inst__aj_phs_patch = photosyns_inst__aj_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+                        photosyns_inst__ap_phs_patch = photosyns_inst__ap_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+                        photosyns_inst__ag_phs_patch = photosyns_inst__ag_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+                        photosyns_inst__an_sha_patch = photosyns_inst__an_sha_patch.at[p - 1, iv - 1].set(photosyns_inst__ag_phs_patch[p - 1, sha - 1, iv - 1] - bsha[p - bounds__begp] * photosyns_inst__lmrsha_z_patch[p - 1, iv - 1])
+                        photosyns_inst__psnsha_z_patch = photosyns_inst__psnsha_z_patch.at[p - 1, iv - 1].set(0.0)
+                        psn_wc_z_sha = psn_wc_z_sha.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wj_z_sha = psn_wj_z_sha.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wp_z_sha = psn_wp_z_sha.at[p - bounds__begp, iv - 1].set(0.0)
+                        photosyns_inst__rssha_z_patch = photosyns_inst__rssha_z_patch.at[p - 1, iv - 1].set(_f_min(rsmax0, 1.0 / _f_max(bsha[p - bounds__begp] * photosyns_inst__bbb_patch[p - 1], 1.0) * cf))
+                        photosyns_inst__cisha_z_patch = photosyns_inst__cisha_z_patch.at[p - 1, iv - 1].set(0.0)
+                        rh_leaf_sha = rh_leaf_sha.at[p - bounds__begp].set(0.0)
+                        return (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+
+                    def _false_46(_c):
+                        canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+                        ceair = _f_min(eair[p - bounds__begp], esat_tv[p - bounds__begp])
+                        rh_can = ceair / esat_tv[p - bounds__begp]
+                        qabs = 0.5 * (1.0 - fnps) * solarabs_inst__parsun_z_patch[p - 1, iv - 1] * F_4P6
+                        aquad = theta_psii
+                        bquad = -(qabs + jmax_z[p - bounds__begp, sun - 1, iv - 1])
+                        cquad = qabs * jmax_z[p - bounds__begp, sun - 1, iv - 1]
+                        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+                        je_sun = _f_min(r1, r2)
+                        qabs = 0.5 * (1.0 - fnps) * solarabs_inst__parsha_z_patch[p - 1, iv - 1] * F_4P6
+                        aquad = theta_psii
+                        bquad = -(qabs + jmax_z[p - bounds__begp, sha - 1, iv - 1])
+                        cquad = qabs * jmax_z[p - bounds__begp, sha - 1, iv - 1]
+                        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+                        je_sha = _f_min(r1, r2)
+
+                        def _true_37(_c):
+                            photosyns_inst__cisun_z_patch, photosyns_inst__cisha_z_patch = _c
+                            photosyns_inst__cisun_z_patch = photosyns_inst__cisun_z_patch.at[p - 1, iv - 1].set(F_0P7 * cair[p - bounds__begp])
+                            photosyns_inst__cisha_z_patch = photosyns_inst__cisha_z_patch.at[p - 1, iv - 1].set(F_0P7 * cair[p - bounds__begp])
+                            return (photosyns_inst__cisun_z_patch, photosyns_inst__cisha_z_patch)
+
+                        def _false_37(_c):
+                            photosyns_inst__cisun_z_patch, photosyns_inst__cisha_z_patch = _c
+                            photosyns_inst__cisun_z_patch = photosyns_inst__cisun_z_patch.at[p - 1, iv - 1].set(F_0P4 * cair[p - bounds__begp])
+                            photosyns_inst__cisha_z_patch = photosyns_inst__cisha_z_patch.at[p - 1, iv - 1].set(F_0P4 * cair[p - bounds__begp])
+                            return (photosyns_inst__cisun_z_patch, photosyns_inst__cisha_z_patch)
+                        photosyns_inst__cisun_z_patch, photosyns_inst__cisha_z_patch = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_37, _false_37, (photosyns_inst__cisun_z_patch, photosyns_inst__cisha_z_patch))
+                        _t4, _t5, _t6, _t7, _t8, _t9, iter1, iter2, canopystate_inst__vegwp_patch, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _hybrid_phs_flat_k_impl(photosyns_inst__cisun_z_patch[p - 1, iv - 1], photosyns_inst__cisha_z_patch[p - 1, iv - 1], p, iv, c, t, photosyns_inst__gb_mol_patch[p - 1], je_sun, je_sha, cair[p - bounds__begp], oair[p - bounds__begp], photosyns_inst__lmrsun_z_patch[p - 1, iv - 1], photosyns_inst__lmrsha_z_patch[p - 1, iv - 1], solarabs_inst__parsun_z_patch[p - 1, iv - 1], solarabs_inst__parsha_z_patch[p - 1, iv - 1], rh_can, qsatl[p - bounds__begp], qaf[p - bounds__begp], np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                        photosyns_inst__cisun_z_patch = photosyns_inst__cisun_z_patch.at[p - 1, iv - 1].set(_t4)
+                        photosyns_inst__cisha_z_patch = photosyns_inst__cisha_z_patch.at[p - 1, iv - 1].set(_t5)
+                        bsun = bsun.at[p - bounds__begp].set(_t6)
+                        bsha = bsha.at[p - bounds__begp].set(_t7)
+                        photosyns_inst__gs_mol_sun_patch = photosyns_inst__gs_mol_sun_patch.at[p - 1, iv - 1].set(_t8)
+                        photosyns_inst__gs_mol_sha_patch = photosyns_inst__gs_mol_sha_patch.at[p - 1, iv - 1].set(_t9)
+                        gsminsun = photosyns_inst__bbb_patch[p - 1]
+                        gsminsha = photosyns_inst__bbb_patch[p - 1]
+                        gs_slope_sun = photosyns_inst__mbb_patch[p - 1]
+                        gs_slope_sha = photosyns_inst__mbb_patch[p - 1]
+
+                        def _true_38(_c):
+                            photosyns_inst__gs_mol_sun_patch, = _c
+                            photosyns_inst__gs_mol_sun_patch = photosyns_inst__gs_mol_sun_patch.at[p - 1, iv - 1].set(_f_max(bsun[p - bounds__begp] * gsminsun, 1.0))
+                            return (photosyns_inst__gs_mol_sun_patch,)
+
+                        def _false_38(_c):
+                            photosyns_inst__gs_mol_sun_patch, = _c
+                            return (photosyns_inst__gs_mol_sun_patch,)
+                        photosyns_inst__gs_mol_sun_patch, = lax.cond(photosyns_inst__an_sun_patch[p - 1, iv - 1] < 0.0, _true_38, _false_38, (photosyns_inst__gs_mol_sun_patch,))
+
+                        def _true_39(_c):
+                            photosyns_inst__gs_mol_sha_patch, = _c
+                            photosyns_inst__gs_mol_sha_patch = photosyns_inst__gs_mol_sha_patch.at[p - 1, iv - 1].set(_f_max(bsha[p - bounds__begp] * gsminsha, 1.0))
+                            return (photosyns_inst__gs_mol_sha_patch,)
+
+                        def _false_39(_c):
+                            photosyns_inst__gs_mol_sha_patch, = _c
+                            return (photosyns_inst__gs_mol_sha_patch,)
+                        photosyns_inst__gs_mol_sha_patch, = lax.cond(photosyns_inst__an_sha_patch[p - 1, iv - 1] < 0.0, _true_39, _false_39, (photosyns_inst__gs_mol_sha_patch,))
+                        cs_sun = cair[p - bounds__begp] - F_1P4 / photosyns_inst__gb_mol_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+                        cs_sun = _f_max(cs_sun, F_1PEM06)
+                        photosyns_inst__cisun_z_patch = photosyns_inst__cisun_z_patch.at[p - 1, iv - 1].set(cair[p - bounds__begp] - photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * photosyns_inst__gs_mol_sun_patch[p - 1, iv - 1] + F_1P6 * photosyns_inst__gb_mol_patch[p - 1]) / (photosyns_inst__gb_mol_patch[p - 1] * photosyns_inst__gs_mol_sun_patch[p - 1, iv - 1]))
+                        cs_sha = cair[p - bounds__begp] - F_1P4 / photosyns_inst__gb_mol_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+                        cs_sha = _f_max(cs_sha, F_1PEM06)
+                        photosyns_inst__cisha_z_patch = photosyns_inst__cisha_z_patch.at[p - 1, iv - 1].set(cair[p - bounds__begp] - photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * photosyns_inst__gs_mol_sha_patch[p - 1, iv - 1] + F_1P6 * photosyns_inst__gb_mol_patch[p - 1]) / (photosyns_inst__gb_mol_patch[p - 1] * photosyns_inst__gs_mol_sha_patch[p - 1, iv - 1]))
+                        gs = photosyns_inst__gs_mol_sun_patch[p - 1, iv - 1] / cf
+                        photosyns_inst__rssun_z_patch = photosyns_inst__rssun_z_patch.at[p - 1, iv - 1].set(_f_min(1.0 / gs, rsmax0))
+                        gs = photosyns_inst__gs_mol_sha_patch[p - 1, iv - 1] / cf
+                        photosyns_inst__rssha_z_patch = photosyns_inst__rssha_z_patch.at[p - 1, iv - 1].set(_f_min(1.0 / gs, rsmax0))
+                        photosyns_inst__psnsun_z_patch = photosyns_inst__psnsun_z_patch.at[p - 1, iv - 1].set(photosyns_inst__ag_phs_patch[p - 1, sun - 1, iv - 1])
+                        psn_wc_z_sun = psn_wc_z_sun.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wj_z_sun = psn_wj_z_sun.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wp_z_sun = psn_wp_z_sun.at[p - bounds__begp, iv - 1].set(0.0)
+
+                        def _true_42(_c):
+                            psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun = _c
+                            psn_wc_z_sun = psn_wc_z_sun.at[p - bounds__begp, iv - 1].set(photosyns_inst__psnsun_z_patch[p - 1, iv - 1])
+                            return (psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun)
+
+                        def _false_42(_c):
+                            psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun = _c
+
+                            def _true_41(_c):
+                                psn_wj_z_sun, psn_wp_z_sun = _c
+                                psn_wj_z_sun = psn_wj_z_sun.at[p - bounds__begp, iv - 1].set(photosyns_inst__psnsun_z_patch[p - 1, iv - 1])
+                                return (psn_wj_z_sun, psn_wp_z_sun)
+
+                            def _false_41(_c):
+                                psn_wj_z_sun, psn_wp_z_sun = _c
+
+                                def _true_40(_c):
+                                    psn_wp_z_sun, = _c
+                                    psn_wp_z_sun = psn_wp_z_sun.at[p - bounds__begp, iv - 1].set(photosyns_inst__psnsun_z_patch[p - 1, iv - 1])
+                                    return (psn_wp_z_sun,)
+
+                                def _false_40(_c):
+                                    psn_wp_z_sun, = _c
+                                    return (psn_wp_z_sun,)
+                                psn_wp_z_sun, = lax.cond(jnp.logical_and(photosyns_inst__ap_phs_patch[p - 1, sun - 1, iv - 1] < photosyns_inst__ac_phs_patch[p - 1, sun - 1, iv - 1], photosyns_inst__ap_phs_patch[p - 1, sun - 1, iv - 1] < photosyns_inst__aj_phs_patch[p - 1, sun - 1, iv - 1]), _true_40, _false_40, (psn_wp_z_sun,))
+                                return (psn_wj_z_sun, psn_wp_z_sun)
+                            psn_wj_z_sun, psn_wp_z_sun = lax.cond(jnp.logical_and(photosyns_inst__aj_phs_patch[p - 1, sun - 1, iv - 1] < photosyns_inst__ac_phs_patch[p - 1, sun - 1, iv - 1], photosyns_inst__aj_phs_patch[p - 1, sun - 1, iv - 1] <= photosyns_inst__ap_phs_patch[p - 1, sun - 1, iv - 1]), _true_41, _false_41, (psn_wj_z_sun, psn_wp_z_sun))
+                            return (psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun)
+                        psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun = lax.cond(jnp.logical_and(photosyns_inst__ac_phs_patch[p - 1, sun - 1, iv - 1] <= photosyns_inst__aj_phs_patch[p - 1, sun - 1, iv - 1], photosyns_inst__ac_phs_patch[p - 1, sun - 1, iv - 1] <= photosyns_inst__ap_phs_patch[p - 1, sun - 1, iv - 1]), _true_42, _false_42, (psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun))
+                        photosyns_inst__psnsha_z_patch = photosyns_inst__psnsha_z_patch.at[p - 1, iv - 1].set(photosyns_inst__ag_phs_patch[p - 1, sha - 1, iv - 1])
+                        psn_wc_z_sha = psn_wc_z_sha.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wj_z_sha = psn_wj_z_sha.at[p - bounds__begp, iv - 1].set(0.0)
+                        psn_wp_z_sha = psn_wp_z_sha.at[p - bounds__begp, iv - 1].set(0.0)
+
+                        def _true_45(_c):
+                            psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha = _c
+                            psn_wc_z_sha = psn_wc_z_sha.at[p - bounds__begp, iv - 1].set(photosyns_inst__psnsha_z_patch[p - 1, iv - 1])
+                            return (psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha)
+
+                        def _false_45(_c):
+                            psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha = _c
+
+                            def _true_44(_c):
+                                psn_wj_z_sha, psn_wp_z_sha = _c
+                                psn_wj_z_sha = psn_wj_z_sha.at[p - bounds__begp, iv - 1].set(photosyns_inst__psnsha_z_patch[p - 1, iv - 1])
+                                return (psn_wj_z_sha, psn_wp_z_sha)
+
+                            def _false_44(_c):
+                                psn_wj_z_sha, psn_wp_z_sha = _c
+
+                                def _true_43(_c):
+                                    psn_wp_z_sha, = _c
+                                    psn_wp_z_sha = psn_wp_z_sha.at[p - bounds__begp, iv - 1].set(photosyns_inst__psnsha_z_patch[p - 1, iv - 1])
+                                    return (psn_wp_z_sha,)
+
+                                def _false_43(_c):
+                                    psn_wp_z_sha, = _c
+                                    return (psn_wp_z_sha,)
+                                psn_wp_z_sha, = lax.cond(jnp.logical_and(photosyns_inst__ap_phs_patch[p - 1, sha - 1, iv - 1] < photosyns_inst__ac_phs_patch[p - 1, sha - 1, iv - 1], photosyns_inst__ap_phs_patch[p - 1, sha - 1, iv - 1] < photosyns_inst__aj_phs_patch[p - 1, sha - 1, iv - 1]), _true_43, _false_43, (psn_wp_z_sha,))
+                                return (psn_wj_z_sha, psn_wp_z_sha)
+                            psn_wj_z_sha, psn_wp_z_sha = lax.cond(jnp.logical_and(photosyns_inst__aj_phs_patch[p - 1, sha - 1, iv - 1] < photosyns_inst__ac_phs_patch[p - 1, sha - 1, iv - 1], photosyns_inst__aj_phs_patch[p - 1, sha - 1, iv - 1] <= photosyns_inst__ap_phs_patch[p - 1, sha - 1, iv - 1]), _true_44, _false_44, (psn_wj_z_sha, psn_wp_z_sha))
+                            return (psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha)
+                        psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha = lax.cond(jnp.logical_and(photosyns_inst__ac_phs_patch[p - 1, sha - 1, iv - 1] <= photosyns_inst__aj_phs_patch[p - 1, sha - 1, iv - 1], photosyns_inst__ac_phs_patch[p - 1, sha - 1, iv - 1] <= photosyns_inst__ap_phs_patch[p - 1, sha - 1, iv - 1]), _true_45, _false_45, (psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha))
+                        hs = (photosyns_inst__gb_mol_patch[p - 1] * ceair + photosyns_inst__gs_mol_sun_patch[p - 1, iv - 1] * esat_tv[p - bounds__begp]) / ((photosyns_inst__gb_mol_patch[p - 1] + photosyns_inst__gs_mol_sun_patch[p - 1, iv - 1]) * esat_tv[p - bounds__begp])
+                        rh_leaf_sun = rh_leaf_sun.at[p - bounds__begp].set(hs)
+                        gs_mol_err = photosyns_inst__mbb_patch[p - 1] * _f_max(photosyns_inst__an_sun_patch[p - 1, iv - 1], 0.0) * hs / cs_sun * top_as__pbot[t - 1] + _f_max(bsun[p - bounds__begp] * photosyns_inst__bbb_patch[p - 1], 1.0)
+                        hs = (photosyns_inst__gb_mol_patch[p - 1] * ceair + photosyns_inst__gs_mol_sha_patch[p - 1, iv - 1] * esat_tv[p - bounds__begp]) / ((photosyns_inst__gb_mol_patch[p - 1] + photosyns_inst__gs_mol_sha_patch[p - 1, iv - 1]) * esat_tv[p - bounds__begp])
+                        rh_leaf_sha = rh_leaf_sha.at[p - bounds__begp].set(hs)
+                        gs_mol_err = photosyns_inst__mbb_patch[p - 1] * _f_max(photosyns_inst__an_sha_patch[p - 1, iv - 1], 0.0) * hs / cs_sha * top_as__pbot[t - 1] + _f_max(bsha[p - bounds__begp] * photosyns_inst__bbb_patch[p - 1], 1.0)
+                        return (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+                    canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = lax.cond(solarabs_inst__parsun_z_patch[p - 1, iv - 1] <= 0.0, _true_46, _false_46, (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err))
+                    return (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+
+                def _false_47(_c):
+                    canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+                    return (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+                canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_47, _false_47, (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err))
+                return (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+            canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = lax.fori_loop(1, solarabs_inst__parsun_z_patch.shape[1] + 1, _body_48, (canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err))
+            return (p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+
+        def _false_49(_c):
+            p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = _c
+            return (p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+        p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = lax.cond(f < fn + 1, _true_49, _false_49, (p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err))
+        return (p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err)
+    p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err = lax.fori_loop(1, filterp.shape[0] + 1, _body_50, (p, c, t, cf, gb, photosyns_inst__gb_mol_patch, canopystate_inst__vegwp_patch, gsminsun, gsminsha, veg_wf__qflx_tran_veg, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__an_sun_patch, photosyns_inst__psnsun_z_patch, psn_wc_z_sun, psn_wj_z_sun, psn_wp_z_sun, photosyns_inst__rssun_z_patch, photosyns_inst__cisun_z_patch, rh_leaf_sun, photosyns_inst__an_sha_patch, photosyns_inst__psnsha_z_patch, psn_wc_z_sha, psn_wj_z_sha, psn_wp_z_sha, photosyns_inst__rssha_z_patch, photosyns_inst__cisha_z_patch, rh_leaf_sha, ceair, rh_can, qabs, aquad, bquad, cquad, r1, r2, je_sun, je_sha, iter1, iter2, photosyns_inst__gs_mol_sun_patch, photosyns_inst__gs_mol_sha_patch, gs_slope_sun, gs_slope_sha, cs_sun, cs_sha, gs, hs, gs_mol_err))
+    grav2 = grav2.at[0:elm_varpar__nlevsoi].set(col_pp__z[c - 1, 1 - (-elm_varpar__nlevsno + 1):elm_varpar__nlevsoi - (-elm_varpar__nlevsno + 1) + 1] * F_1000P)
+
+    def _body_59(f, _c):
+        p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran = _c
+
+        def _true_58(_c):
+            p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran = _c
+            p = filterp[f - 1]
+            psncan_sun = jnp.float64(0.0)
+            psncan_wc_sun = jnp.float64(0.0)
+            psncan_wj_sun = jnp.float64(0.0)
+            psncan_wp_sun = jnp.float64(0.0)
+            lmrcan_sun = jnp.float64(0.0)
+            gscan_sun = jnp.float64(0.0)
+            laican_sun = jnp.float64(0.0)
+
+            def _body_52(iv, _c):
+                psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun = _c
+
+                def _true_51(_c):
+                    psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun = _c
+                    psncan_sun = psncan_sun + photosyns_inst__psnsun_z_patch[p - 1, iv - 1] * canopystate_inst__laisun_z_patch[p - 1, iv - 1]
+                    psncan_wc_sun = psncan_wc_sun + psn_wc_z_sun[p - bounds__begp, iv - 1] * canopystate_inst__laisun_z_patch[p - 1, iv - 1]
+                    psncan_wj_sun = psncan_wj_sun + psn_wj_z_sun[p - bounds__begp, iv - 1] * canopystate_inst__laisun_z_patch[p - 1, iv - 1]
+                    psncan_wp_sun = psncan_wp_sun + psn_wp_z_sun[p - bounds__begp, iv - 1] * canopystate_inst__laisun_z_patch[p - 1, iv - 1]
+                    lmrcan_sun = lmrcan_sun + photosyns_inst__lmrsun_z_patch[p - 1, iv - 1] * canopystate_inst__laisun_z_patch[p - 1, iv - 1]
+                    gscan_sun = gscan_sun + canopystate_inst__laisun_z_patch[p - 1, iv - 1] / (rb[p - bounds__begp] + photosyns_inst__rssun_z_patch[p - 1, iv - 1])
+                    laican_sun = laican_sun + canopystate_inst__laisun_z_patch[p - 1, iv - 1]
+                    return (psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun)
+
+                def _false_51(_c):
+                    psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun = _c
+                    return (psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun)
+                psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_51, _false_51, (psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun))
+                return (psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun)
+            psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun = lax.fori_loop(1, canopystate_inst__laisun_z_patch.shape[1] + 1, _body_52, (psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun))
+
+            def _true_53(_c):
+                photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch = _c
+                photosyns_inst__psnsun_patch = photosyns_inst__psnsun_patch.at[p - 1].set(psncan_sun / laican_sun)
+                photosyns_inst__psnsun_wc_patch = photosyns_inst__psnsun_wc_patch.at[p - 1].set(psncan_wc_sun / laican_sun)
+                photosyns_inst__psnsun_wj_patch = photosyns_inst__psnsun_wj_patch.at[p - 1].set(psncan_wj_sun / laican_sun)
+                photosyns_inst__psnsun_wp_patch = photosyns_inst__psnsun_wp_patch.at[p - 1].set(psncan_wp_sun / laican_sun)
+                photosyns_inst__lmrsun_patch = photosyns_inst__lmrsun_patch.at[p - 1].set(lmrcan_sun / laican_sun)
+                photosyns_inst__rssun_patch = photosyns_inst__rssun_patch.at[p - 1].set(laican_sun / gscan_sun - rb[p - bounds__begp])
+                return (photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch)
+
+            def _false_53(_c):
+                photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch = _c
+                photosyns_inst__psnsun_patch = photosyns_inst__psnsun_patch.at[p - 1].set(0.0)
+                photosyns_inst__psnsun_wc_patch = photosyns_inst__psnsun_wc_patch.at[p - 1].set(0.0)
+                photosyns_inst__psnsun_wj_patch = photosyns_inst__psnsun_wj_patch.at[p - 1].set(0.0)
+                photosyns_inst__psnsun_wp_patch = photosyns_inst__psnsun_wp_patch.at[p - 1].set(0.0)
+                photosyns_inst__lmrsun_patch = photosyns_inst__lmrsun_patch.at[p - 1].set(0.0)
+                photosyns_inst__rssun_patch = photosyns_inst__rssun_patch.at[p - 1].set(0.0)
+                return (photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch)
+            photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch = lax.cond(laican_sun > 0.0, _true_53, _false_53, (photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch))
+            psncan_sha = jnp.float64(0.0)
+            psncan_wc_sha = jnp.float64(0.0)
+            psncan_wj_sha = jnp.float64(0.0)
+            psncan_wp_sha = jnp.float64(0.0)
+            lmrcan_sha = jnp.float64(0.0)
+            gscan_sha = jnp.float64(0.0)
+            laican_sha = jnp.float64(0.0)
+
+            def _body_55(iv, _c):
+                psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha = _c
+
+                def _true_54(_c):
+                    psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha = _c
+                    psncan_sha = psncan_sha + photosyns_inst__psnsha_z_patch[p - 1, iv - 1] * canopystate_inst__laisha_z_patch[p - 1, iv - 1]
+                    psncan_wc_sha = psncan_wc_sha + psn_wc_z_sha[p - bounds__begp, iv - 1] * canopystate_inst__laisha_z_patch[p - 1, iv - 1]
+                    psncan_wj_sha = psncan_wj_sha + psn_wj_z_sha[p - bounds__begp, iv - 1] * canopystate_inst__laisha_z_patch[p - 1, iv - 1]
+                    psncan_wp_sha = psncan_wp_sha + psn_wp_z_sha[p - bounds__begp, iv - 1] * canopystate_inst__laisha_z_patch[p - 1, iv - 1]
+                    lmrcan_sha = lmrcan_sha + photosyns_inst__lmrsha_z_patch[p - 1, iv - 1] * canopystate_inst__laisha_z_patch[p - 1, iv - 1]
+                    gscan_sha = gscan_sha + canopystate_inst__laisha_z_patch[p - 1, iv - 1] / (rb[p - bounds__begp] + photosyns_inst__rssha_z_patch[p - 1, iv - 1])
+                    laican_sha = laican_sha + canopystate_inst__laisha_z_patch[p - 1, iv - 1]
+                    return (psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha)
+
+                def _false_54(_c):
+                    psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha = _c
+                    return (psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha)
+                psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_54, _false_54, (psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha))
+                return (psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha)
+            psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha = lax.fori_loop(1, canopystate_inst__laisha_z_patch.shape[1] + 1, _body_55, (psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha))
+
+            def _true_56(_c):
+                photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch = _c
+                photosyns_inst__psnsha_patch = photosyns_inst__psnsha_patch.at[p - 1].set(psncan_sha / laican_sha)
+                photosyns_inst__psnsha_wc_patch = photosyns_inst__psnsha_wc_patch.at[p - 1].set(psncan_wc_sha / laican_sha)
+                photosyns_inst__psnsha_wj_patch = photosyns_inst__psnsha_wj_patch.at[p - 1].set(psncan_wj_sha / laican_sha)
+                photosyns_inst__psnsha_wp_patch = photosyns_inst__psnsha_wp_patch.at[p - 1].set(psncan_wp_sha / laican_sha)
+                photosyns_inst__lmrsha_patch = photosyns_inst__lmrsha_patch.at[p - 1].set(lmrcan_sha / laican_sha)
+                photosyns_inst__rssha_patch = photosyns_inst__rssha_patch.at[p - 1].set(laican_sha / gscan_sha - rb[p - bounds__begp])
+                return (photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch)
+
+            def _false_56(_c):
+                photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch = _c
+                photosyns_inst__psnsha_patch = photosyns_inst__psnsha_patch.at[p - 1].set(0.0)
+                photosyns_inst__psnsha_wc_patch = photosyns_inst__psnsha_wc_patch.at[p - 1].set(0.0)
+                photosyns_inst__psnsha_wj_patch = photosyns_inst__psnsha_wj_patch.at[p - 1].set(0.0)
+                photosyns_inst__psnsha_wp_patch = photosyns_inst__psnsha_wp_patch.at[p - 1].set(0.0)
+                photosyns_inst__lmrsha_patch = photosyns_inst__lmrsha_patch.at[p - 1].set(0.0)
+                photosyns_inst__rssha_patch = photosyns_inst__rssha_patch.at[p - 1].set(0.0)
+                return (photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch)
+            photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch = lax.cond(laican_sha > 0.0, _true_56, _false_56, (photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch))
+
+            def _true_57(_c):
+                btran, = _c
+                btran = btran.at[p - bounds__begp].set(bsun[p - bounds__begp] * (laican_sun / (laican_sun + laican_sha)) + bsha[p - bounds__begp] * (laican_sha / (laican_sun + laican_sha)))
+                return (btran,)
+
+            def _false_57(_c):
+                btran, = _c
+                btran = btran.at[p - bounds__begp].set(bsun[p - bounds__begp])
+                return (btran,)
+            btran, = lax.cond(laican_sha + laican_sun > 0.0, _true_57, _false_57, (btran,))
+            return (p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran)
+
+        def _false_58(_c):
+            p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran = _c
+            return (p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran)
+        p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran = lax.cond(f < fn + 1, _true_58, _false_58, (p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran))
+        return (p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran)
+    p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran = lax.fori_loop(1, filterp.shape[0] + 1, _body_59, (p, psncan_sun, psncan_wc_sun, psncan_wj_sun, psncan_wp_sun, lmrcan_sun, gscan_sun, laican_sun, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__lmrsun_patch, photosyns_inst__rssun_patch, psncan_sha, psncan_wc_sha, psncan_wj_sha, psncan_wp_sha, lmrcan_sha, gscan_sha, laican_sha, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__lmrsha_patch, photosyns_inst__rssha_patch, btran))
+    return (bsun, bsha, btran, canopystate_inst__vegwp_patch, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__soil_conductance_patch, veg_wf__qflx_tran_veg)
+
+
+_photosynthesishydraulicstress_flat_k = jax.jit(_photosynthesishydraulicstress_flat_k_impl, static_argnums=(0, 13, 14, 15, 33, 140, 141, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156))
+
+
+def photosynthesishydraulicstress_flat(fn, filterp, esat_tv, eair, oair, cair, rb, bsun, bsha, btran, dayl_factor, qsatl, qaf, np_, bounds__begp, bounds__endp, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisha_z_patch, canopystate_inst__laisun_patch, canopystate_inst__laisun_z_patch, canopystate_inst__tlai_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__dz, col_pp__z, col_wf__qflx_rootsoi, params_inst__ck, params_inst__kmax, params_inst__krmax, params_inst__psi50, paramsshareinst__q10_mr, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rh_leaf_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__soil_conductance_patch, soilstate_inst__sucsat_col, solarabs_inst__parsha_z_patch, solarabs_inst__parsun_z_patch, surfalb_inst__nrad_patch, surfalb_inst__tlai_z_patch, surfalb_inst__vcmaxcintsha_patch, surfalb_inst__vcmaxcintsun_patch, top_as__pbot, top_as__rhobot, veg_es__t_a10, veg_es__t_veg, veg_es__thm, veg_ns__leafn, veg_ns__leafn_storage, veg_ns__leafn_xfer, veg_pp__active, veg_pp__column, veg_pp__itype, veg_pp__topounit, veg_ps__leafp, veg_ps__leafp_storage, veg_ps__leafp_xfer, veg_vp__act25, veg_vp__bbbopt, veg_vp__c3psn, veg_vp__cpha, veg_vp__croot_stem, veg_vp__flnr, veg_vp__fnitr, veg_vp__fnr, veg_vp__froot_leaf, veg_vp__i_vc, veg_vp__jmaxha, veg_vp__jmaxhd, veg_vp__kcha, veg_vp__koha, veg_vp__leafcn, veg_vp__lmrha, veg_vp__lmrhd, veg_vp__lmrse, veg_vp__mbbopt, veg_vp__qe, veg_vp__root_density, veg_vp__root_radius, veg_vp__s_vc, veg_vp__slatop, veg_vp__stem_leaf, veg_vp__theta_cj, veg_vp__tpuha, veg_vp__tpuhd, veg_vp__vcmaxha, veg_vp__vcmaxhd, veg_wf__qflx_tran_veg, veg_ws__fdry, allocationmod__nu_com_leaf_physiology, elm_varcon__rgas, elm_varcon__rpi, elm_varctl__carbon_only, elm_varctl__carbonnitrogen_only, elm_varctl__carbonphosphorus_only, elm_varctl__use_c13, elm_varctl__use_cn, elm_varpar__mxpft, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi, elm_varpar__numpft, pftvarcon__jmax_np1, pftvarcon__jmax_np2, pftvarcon__jmax_np3, pftvarcon__noveg, pftvarcon__vcmax_np1, pftvarcon__vcmax_np2, pftvarcon__vcmax_np3, pftvarcon__vcmax_np4):
+    """Host wrapper: state read from the validated numpy module."""
+    import columntype_numpy as _columntype
+    if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
+        _columntype.col_pp = _host._Record()
+    _columntype.col_pp.dz = jnp.asarray(col_pp__dz)
+    _columntype.col_pp.z = jnp.asarray(col_pp__z)
+    import columndatatype_numpy as _columndatatype
+    if not hasattr(getattr(_columndatatype, 'col_wf', None), '__dict__'):
+        _columndatatype.col_wf = _host._Record()
+    _columndatatype.col_wf.qflx_rootsoi = jnp.asarray(col_wf__qflx_rootsoi)
+    import photosynthesismod_numpy as _photosynthesismod
+    if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
+        _photosynthesismod.params_inst = _host._Record()
+    _photosynthesismod.params_inst.ck = jnp.asarray(params_inst__ck)
+    _photosynthesismod.params_inst.kmax = jnp.asarray(params_inst__kmax)
+    _photosynthesismod.params_inst.krmax = jnp.asarray(params_inst__krmax)
+    _photosynthesismod.params_inst.psi50 = jnp.asarray(params_inst__psi50)
+    import sharedparamsmod_numpy as _sharedparamsmod
+    if not hasattr(getattr(_sharedparamsmod, 'paramsshareinst', None), '__dict__'):
+        _sharedparamsmod.paramsshareinst = _host._Record()
+    _sharedparamsmod.paramsshareinst.q10_mr = jnp.asarray(paramsshareinst__q10_mr)
+    import topounitdatatype_numpy as _topounitdatatype
+    if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
+        _topounitdatatype.top_as = _host._Record()
+    _topounitdatatype.top_as.pbot = jnp.asarray(top_as__pbot)
+    _topounitdatatype.top_as.rhobot = jnp.asarray(top_as__rhobot)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
+        _vegetationdatatype.veg_es = _host._Record()
+    _vegetationdatatype.veg_es.t_a10 = jnp.asarray(veg_es__t_a10)
+    _vegetationdatatype.veg_es.t_veg = jnp.asarray(veg_es__t_veg)
+    _vegetationdatatype.veg_es.thm = jnp.asarray(veg_es__thm)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ns', None), '__dict__'):
+        _vegetationdatatype.veg_ns = _host._Record()
+    _vegetationdatatype.veg_ns.leafn = jnp.asarray(veg_ns__leafn)
+    _vegetationdatatype.veg_ns.leafn_storage = jnp.asarray(veg_ns__leafn_storage)
+    _vegetationdatatype.veg_ns.leafn_xfer = jnp.asarray(veg_ns__leafn_xfer)
+    import vegetationtype_numpy as _vegetationtype
+    if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
+        _vegetationtype.veg_pp = _host._Record()
+    _vegetationtype.veg_pp.active = jnp.asarray(veg_pp__active)
+    _vegetationtype.veg_pp.column = jnp.asarray(veg_pp__column)
+    _vegetationtype.veg_pp.itype = jnp.asarray(veg_pp__itype)
+    _vegetationtype.veg_pp.topounit = jnp.asarray(veg_pp__topounit)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ps', None), '__dict__'):
+        _vegetationdatatype.veg_ps = _host._Record()
+    _vegetationdatatype.veg_ps.leafp = jnp.asarray(veg_ps__leafp)
+    _vegetationdatatype.veg_ps.leafp_storage = jnp.asarray(veg_ps__leafp_storage)
+    _vegetationdatatype.veg_ps.leafp_xfer = jnp.asarray(veg_ps__leafp_xfer)
+    import vegetationpropertiestype_numpy as _vegetationpropertiestype
+    if not hasattr(getattr(_vegetationpropertiestype, 'veg_vp', None), '__dict__'):
+        _vegetationpropertiestype.veg_vp = _host._Record()
+    _vegetationpropertiestype.veg_vp.act25 = jnp.asarray(veg_vp__act25)
+    _vegetationpropertiestype.veg_vp.bbbopt = jnp.asarray(veg_vp__bbbopt)
+    _vegetationpropertiestype.veg_vp.c3psn = jnp.asarray(veg_vp__c3psn)
+    _vegetationpropertiestype.veg_vp.cpha = jnp.asarray(veg_vp__cpha)
+    _vegetationpropertiestype.veg_vp.croot_stem = jnp.asarray(veg_vp__croot_stem)
+    _vegetationpropertiestype.veg_vp.flnr = jnp.asarray(veg_vp__flnr)
+    _vegetationpropertiestype.veg_vp.fnitr = jnp.asarray(veg_vp__fnitr)
+    _vegetationpropertiestype.veg_vp.fnr = jnp.asarray(veg_vp__fnr)
+    _vegetationpropertiestype.veg_vp.froot_leaf = jnp.asarray(veg_vp__froot_leaf)
+    _vegetationpropertiestype.veg_vp.i_vc = jnp.asarray(veg_vp__i_vc)
+    _vegetationpropertiestype.veg_vp.jmaxha = jnp.asarray(veg_vp__jmaxha)
+    _vegetationpropertiestype.veg_vp.jmaxhd = jnp.asarray(veg_vp__jmaxhd)
+    _vegetationpropertiestype.veg_vp.kcha = jnp.asarray(veg_vp__kcha)
+    _vegetationpropertiestype.veg_vp.koha = jnp.asarray(veg_vp__koha)
+    _vegetationpropertiestype.veg_vp.leafcn = jnp.asarray(veg_vp__leafcn)
+    _vegetationpropertiestype.veg_vp.lmrha = jnp.asarray(veg_vp__lmrha)
+    _vegetationpropertiestype.veg_vp.lmrhd = jnp.asarray(veg_vp__lmrhd)
+    _vegetationpropertiestype.veg_vp.lmrse = jnp.asarray(veg_vp__lmrse)
+    _vegetationpropertiestype.veg_vp.mbbopt = jnp.asarray(veg_vp__mbbopt)
+    _vegetationpropertiestype.veg_vp.qe = jnp.asarray(veg_vp__qe)
+    _vegetationpropertiestype.veg_vp.root_density = jnp.asarray(veg_vp__root_density)
+    _vegetationpropertiestype.veg_vp.root_radius = jnp.asarray(veg_vp__root_radius)
+    _vegetationpropertiestype.veg_vp.s_vc = jnp.asarray(veg_vp__s_vc)
+    _vegetationpropertiestype.veg_vp.slatop = jnp.asarray(veg_vp__slatop)
+    _vegetationpropertiestype.veg_vp.stem_leaf = jnp.asarray(veg_vp__stem_leaf)
+    _vegetationpropertiestype.veg_vp.theta_cj = jnp.asarray(veg_vp__theta_cj)
+    _vegetationpropertiestype.veg_vp.tpuha = jnp.asarray(veg_vp__tpuha)
+    _vegetationpropertiestype.veg_vp.tpuhd = jnp.asarray(veg_vp__tpuhd)
+    _vegetationpropertiestype.veg_vp.vcmaxha = jnp.asarray(veg_vp__vcmaxha)
+    _vegetationpropertiestype.veg_vp.vcmaxhd = jnp.asarray(veg_vp__vcmaxhd)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_wf', None), '__dict__'):
+        _vegetationdatatype.veg_wf = _host._Record()
+    _vegetationdatatype.veg_wf.qflx_tran_veg = jnp.asarray(veg_wf__qflx_tran_veg)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ws', None), '__dict__'):
+        _vegetationdatatype.veg_ws = _host._Record()
+    _vegetationdatatype.veg_ws.fdry = jnp.asarray(veg_ws__fdry)
+    import allocationmod_numpy as _allocationmod
+    _allocationmod.nu_com_leaf_physiology = jnp.asarray(allocationmod__nu_com_leaf_physiology)
+    import elm_varcon_numpy as _elm_varcon
+    _elm_varcon.rgas = jnp.asarray(elm_varcon__rgas)
+    import elm_varcon_numpy as _elm_varcon
+    _elm_varcon.rpi = jnp.asarray(elm_varcon__rpi)
+    import elm_varctl_numpy as _elm_varctl
+    _elm_varctl.carbon_only = jnp.asarray(elm_varctl__carbon_only)
+    import elm_varctl_numpy as _elm_varctl
+    _elm_varctl.carbonnitrogen_only = jnp.asarray(elm_varctl__carbonnitrogen_only)
+    import elm_varctl_numpy as _elm_varctl
+    _elm_varctl.carbonphosphorus_only = jnp.asarray(elm_varctl__carbonphosphorus_only)
+    import elm_varctl_numpy as _elm_varctl
+    _elm_varctl.use_c13 = jnp.asarray(elm_varctl__use_c13)
+    import elm_varctl_numpy as _elm_varctl
+    _elm_varctl.use_cn = jnp.asarray(elm_varctl__use_cn)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft = jnp.asarray(elm_varpar__mxpft)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft_nc = jnp.asarray(elm_varpar__mxpft_nc)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevgrnd = jnp.asarray(elm_varpar__nlevgrnd)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsno = jnp.asarray(elm_varpar__nlevsno)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.numpft = jnp.asarray(elm_varpar__numpft)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.jmax_np1 = jnp.asarray(pftvarcon__jmax_np1)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.jmax_np2 = jnp.asarray(pftvarcon__jmax_np2)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.jmax_np3 = jnp.asarray(pftvarcon__jmax_np3)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.noveg = jnp.asarray(pftvarcon__noveg)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.vcmax_np1 = jnp.asarray(pftvarcon__vcmax_np1)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.vcmax_np2 = jnp.asarray(pftvarcon__vcmax_np2)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.vcmax_np3 = jnp.asarray(pftvarcon__vcmax_np3)
+    import pftvarcon_numpy as _pftvarcon
+    _pftvarcon.vcmax_np4 = jnp.asarray(pftvarcon__vcmax_np4)
+    return _photosynthesishydraulicstress_flat_k(fn, filterp, esat_tv, eair, oair, cair, rb, bsun, bsha, btran, dayl_factor, qsatl, qaf, np_, bounds__begp, bounds__endp, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisha_z_patch, canopystate_inst__laisun_patch, canopystate_inst__laisun_z_patch, canopystate_inst__tlai_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__dz, col_pp__z, col_wf__qflx_rootsoi, params_inst__ck, params_inst__kmax, params_inst__krmax, params_inst__psi50, paramsshareinst__q10_mr, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rh_leaf_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__soil_conductance_patch, soilstate_inst__sucsat_col, solarabs_inst__parsha_z_patch, solarabs_inst__parsun_z_patch, surfalb_inst__nrad_patch, surfalb_inst__tlai_z_patch, surfalb_inst__vcmaxcintsha_patch, surfalb_inst__vcmaxcintsun_patch, top_as__pbot, top_as__rhobot, veg_es__t_a10, veg_es__t_veg, veg_es__thm, veg_ns__leafn, veg_ns__leafn_storage, veg_ns__leafn_xfer, veg_pp__active, veg_pp__column, veg_pp__itype, veg_pp__topounit, veg_ps__leafp, veg_ps__leafp_storage, veg_ps__leafp_xfer, veg_vp__act25, veg_vp__bbbopt, veg_vp__c3psn, veg_vp__cpha, veg_vp__croot_stem, veg_vp__flnr, veg_vp__fnitr, veg_vp__fnr, veg_vp__froot_leaf, veg_vp__i_vc, veg_vp__jmaxha, veg_vp__jmaxhd, veg_vp__kcha, veg_vp__koha, veg_vp__leafcn, veg_vp__lmrha, veg_vp__lmrhd, veg_vp__lmrse, veg_vp__mbbopt, veg_vp__qe, veg_vp__root_density, veg_vp__root_radius, veg_vp__s_vc, veg_vp__slatop, veg_vp__stem_leaf, veg_vp__theta_cj, veg_vp__tpuha, veg_vp__tpuhd, veg_vp__vcmaxha, veg_vp__vcmaxhd, veg_wf__qflx_tran_veg, veg_ws__fdry, allocationmod__nu_com_leaf_physiology, elm_varcon__rgas, elm_varcon__rpi, elm_varctl__carbon_only, elm_varctl__carbonnitrogen_only, elm_varctl__carbonphosphorus_only, elm_varctl__use_c13, elm_varctl__use_cn, elm_varpar__mxpft, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi, elm_varpar__numpft, pftvarcon__jmax_np1, pftvarcon__jmax_np2, pftvarcon__jmax_np3, pftvarcon__noveg, pftvarcon__vcmax_np1, pftvarcon__vcmax_np2, pftvarcon__vcmax_np3, pftvarcon__vcmax_np4)
+
+
+def _hybrid_phs_flat_k_impl(x0sun, x0sha, p, iv, c, t, gb_mol, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    _done_1 = False
+    _done_2 = False
+    'L2669-L2900 subroutine (machine-translated).'
+    bsun = jnp.float64(0.0)
+    bsha = jnp.float64(0.0)
+    gs_mol_sun = jnp.float64(0.0)
+    gs_mol_sha = jnp.float64(0.0)
+    iter1 = jnp.int32(0)
+    iter2 = jnp.int32(0)
+    toldb = np.float64('1.E-2')
+    eps = np.float64('1.E-2')
+    eps1 = np.float64('1.E-4')
+    itmax = jnp.int32(3)
+    x = jnp.zeros((NVEGWCS,), dtype=np.float64)
+    gs0sun = jnp.float64(0.0)
+    gs0sha = jnp.float64(0.0)
+    havegs = False
+    soilflux = jnp.float64(0.0)
+    x1sun = jnp.float64(0.0)
+    f0sun = jnp.float64(0.0)
+    f1sun = jnp.float64(0.0)
+    xsun = jnp.float64(0.0)
+    dxsun = jnp.float64(0.0)
+    x1sha = jnp.float64(0.0)
+    f0sha = jnp.float64(0.0)
+    f1sha = jnp.float64(0.0)
+    xsha = jnp.float64(0.0)
+    dxsha = jnp.float64(0.0)
+    b0sun = jnp.float64(0.0)
+    b0sha = jnp.float64(0.0)
+    dbsun = jnp.float64(0.0)
+    dbsha = jnp.float64(0.0)
+    bflag = False
+    tolsun = jnp.float64(0.0)
+    tolsha = jnp.float64(0.0)
+    minf = jnp.float64(0.0)
+    minxsun = jnp.float64(0.0)
+    minxsha = jnp.float64(0.0)
+    x1sun = x0sun
+    x1sha = x0sha
+    bflag = False
+    b0sun = jnp.float64(-1.0)
+    b0sha = jnp.float64(-1.0)
+    bsun = jnp.float64(1.0)
+    bsha = jnp.float64(1.0)
+    iter1 = jnp.int32(0)
+    _done_2 = False
+
+    def _body_24(_w2, _c):
+        x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2 = _c
+
+        def _true_23(_c):
+            x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2 = _c
+            x = x.at[...].set(canopystate_inst__vegwp_patch[p - 1, :])
+            iter1 = iter1 + 1
+            iter2 = jnp.int32(0)
+            x0sun = _f_max(F_0P1, x1sun)
+            x1sun = F_0P99 * x1sun
+            x0sha = _f_max(F_0P1, x1sha)
+            x1sha = F_0P99 * x1sha
+            tolsun = abs(x1sun) * eps
+            tolsha = abs(x1sha) * eps
+            x, _t1, _t2, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, x0sun, x0sha, p, iv, c, t, bsun, bsha, bflag, gb_mol, gs0sun, gs0sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+            f0sun = _t1
+            f0sha = _t2
+            dbsun = b0sun - bsun
+            dbsha = b0sha - bsha
+            b0sun = bsun
+            b0sha = bsha
+            bflag = False
+            x, _t3, _t4, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, x1sun, x1sha, p, iv, c, t, bsun, bsha, bflag, gb_mol, gs0sun, gs0sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+            f1sun = _t3
+            f1sha = _t4
+            _done_1 = False
+
+            def _body_17(_w1, _c):
+                x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha = _c
+
+                def _true_16(_c):
+                    x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha = _c
+
+                    def _true_1(_c):
+                        x1sun, x1sha, _done_1 = _c
+                        x1sun = x0sun
+                        x1sha = x0sha
+                        _done_1 = True
+                        return (x1sun, x1sha, _done_1)
+
+                    def _false_1(_c):
+                        x1sun, x1sha, _done_1 = _c
+                        return (x1sun, x1sha, _done_1)
+                    x1sun, x1sha, _done_1 = lax.cond(jnp.logical_and(abs(f0sun) < eps1, abs(f0sha) < eps1), _true_1, _false_1, (x1sun, x1sha, _done_1))
+
+                    def _true_3(_c):
+                        _done_1, = _c
+
+                        def _true_2(_c):
+                            _done_1, = _c
+                            _done_1 = True
+                            return (_done_1,)
+
+                        def _false_2(_c):
+                            _done_1, = _c
+                            return (_done_1,)
+                        _done_1, = lax.cond(jnp.logical_and(abs(f1sun) < eps1, abs(f1sha) < eps1), _true_2, _false_2, (_done_1,))
+                        return (_done_1,)
+
+                    def _false_3(_c):
+                        _done_1, = _c
+                        return (_done_1,)
+                    _done_1, = lax.cond(jnp.logical_not(_done_1), _true_3, _false_3, (_done_1,))
+
+                    def _true_7(_c):
+                        iter2, dxsun, dxsha, x0sun, x1sun, x0sha, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = _c
+                        iter2 = iter2 + 1
+
+                        def _true_4(_c):
+                            dxsun, = _c
+                            dxsun = 0.5 * (x1sun + x0sun) - x1sun
+                            return (dxsun,)
+
+                        def _false_4(_c):
+                            dxsun, = _c
+                            dxsun = -(f1sun * (x1sun - x0sun) / (f1sun - f0sun))
+                            return (dxsun,)
+                        dxsun, = lax.cond(f1sun - f0sun == 0.0, _true_4, _false_4, (dxsun,))
+
+                        def _true_5(_c):
+                            dxsha, = _c
+                            dxsha = 0.5 * (x1sha + x0sha) - x1sha
+                            return (dxsha,)
+
+                        def _false_5(_c):
+                            dxsha, = _c
+                            dxsha = -(f1sha * (x1sha - x0sha) / (f1sha - f0sha))
+                            return (dxsha,)
+                        dxsha, = lax.cond(f1sha - f0sha == 0.0, _true_5, _false_5, (dxsha,))
+                        x0sun = x1sun
+                        x1sun = x1sun + dxsun
+                        x0sha = x1sha
+                        x1sha = x1sha + dxsha
+                        x, _t5, _t6, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, x1sun, x1sha, p, iv, c, t, bsun, bsha, bflag, gb_mol, gs0sun, gs0sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                        f1sun = _t5
+                        f1sha = _t6
+
+                        def _true_6(_c):
+                            x0sun, x0sha, _done_1 = _c
+                            x0sun = x1sun
+                            x0sha = x1sha
+                            _done_1 = True
+                            return (x0sun, x0sha, _done_1)
+
+                        def _false_6(_c):
+                            x0sun, x0sha, _done_1 = _c
+                            return (x0sun, x0sha, _done_1)
+                        x0sun, x0sha, _done_1 = lax.cond(jnp.logical_and(abs(dxsun) < tolsun, abs(dxsha) < tolsha), _true_6, _false_6, (x0sun, x0sha, _done_1))
+                        return (iter2, dxsun, dxsha, x0sun, x1sun, x0sha, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1)
+
+                    def _false_7(_c):
+                        iter2, dxsun, dxsha, x0sun, x1sun, x0sha, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = _c
+                        return (iter2, dxsun, dxsha, x0sun, x1sun, x0sha, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1)
+                    iter2, dxsun, dxsha, x0sun, x1sun, x0sha, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_7, _false_7, (iter2, dxsun, dxsha, x0sun, x1sun, x0sha, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1))
+
+                    def _true_11(_c):
+                        minf, minxsun, minxsha, _done_1 = _c
+
+                        def _true_9(_c):
+                            minf, minxsun, minxsha = _c
+                            minf = abs(f1sun + f1sha)
+                            minxsun = x1sun
+                            minxsha = x1sha
+                            return (minf, minxsun, minxsha)
+
+                        def _false_9(_c):
+                            minf, minxsun, minxsha = _c
+
+                            def _true_8(_c):
+                                minf, minxsun, minxsha = _c
+                                minf = abs(f1sun + f1sha)
+                                minxsun = x1sun
+                                minxsha = x1sha
+                                return (minf, minxsun, minxsha)
+
+                            def _false_8(_c):
+                                minf, minxsun, minxsha = _c
+                                return (minf, minxsun, minxsha)
+                            minf, minxsun, minxsha = lax.cond(abs(f1sun + f1sha) < minf, _true_8, _false_8, (minf, minxsun, minxsha))
+                            return (minf, minxsun, minxsha)
+                        minf, minxsun, minxsha = lax.cond(iter2 == 1, _true_9, _false_9, (minf, minxsun, minxsha))
+
+                        def _true_10(_c):
+                            _done_1, = _c
+                            _done_1 = True
+                            return (_done_1,)
+
+                        def _false_10(_c):
+                            _done_1, = _c
+                            return (_done_1,)
+                        _done_1, = lax.cond(jnp.logical_and(abs(f1sun) < eps1, abs(f1sha) < eps1), _true_10, _false_10, (_done_1,))
+                        return (minf, minxsun, minxsha, _done_1)
+
+                    def _false_11(_c):
+                        minf, minxsun, minxsha, _done_1 = _c
+                        return (minf, minxsun, minxsha, _done_1)
+                    minf, minxsun, minxsha, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_11, _false_11, (minf, minxsun, minxsha, _done_1))
+
+                    def _true_13(_c):
+                        xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1 = _c
+
+                        def _true_12(_c):
+                            xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1 = _c
+                            xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _brent_phs_flat_k_impl(x0sun, x1sun, f0sun, f1sun, x0sha, x1sha, f0sha, f1sha, tolsun, p, iv, c, t, gb_mol, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, gs_mol_sun, gs_mol_sha, bsun, bsha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                            x0sun = xsun
+                            x0sha = xsha
+                            _done_1 = True
+                            return (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1)
+
+                        def _false_12(_c):
+                            xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1 = _c
+                            return (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1)
+                        xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1 = lax.cond(jnp.logical_and(f1sun * f0sun < 0.0, f1sha * f0sha < 0.0), _true_12, _false_12, (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1))
+                        return (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1)
+
+                    def _false_13(_c):
+                        xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1 = _c
+                        return (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1)
+                    xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_13, _false_13, (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, x0sun, x0sha, _done_1))
+
+                    def _true_15(_c):
+                        x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = _c
+
+                        def _true_14(_c):
+                            x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = _c
+                            x1sun = minxsun
+                            x1sha = minxsha
+                            x, _t7, _t8, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, x1sun, x1sha, p, iv, c, t, bsun, bsha, bflag, gb_mol, gs0sun, gs0sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                            f1sun = _t7
+                            f1sha = _t8
+                            _done_1 = True
+                            return (x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1)
+
+                        def _false_14(_c):
+                            x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = _c
+                            return (x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1)
+                        x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = lax.cond(iter2 > itmax, _true_14, _false_14, (x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1))
+                        return (x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1)
+
+                    def _false_15(_c):
+                        x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = _c
+                        return (x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1)
+                    x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_15, _false_15, (x1sun, x1sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, _done_1))
+                    return (x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha)
+
+                def _false_16(_c):
+                    x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha = _c
+                    return (x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha)
+                x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha = lax.cond(jnp.logical_not(_done_1), _true_16, _false_16, (x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha))
+                return (x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha)
+            x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha = lax.fori_loop(0, 4, _body_17, (x1sun, x1sha, _done_1, iter2, dxsun, dxsha, x0sun, x0sha, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f1sun, f1sha, minf, minxsun, minxsha, xsun, xsha))
+
+            def _true_18(_c):
+                gs0sun, = _c
+                gs0sun = gs_mol_sun / bsun
+                return (gs0sun,)
+
+            def _false_18(_c):
+                gs0sun, = _c
+                return (gs0sun,)
+            gs0sun, = lax.cond(bsun > F_0P01, _true_18, _false_18, (gs0sun,))
+
+            def _true_19(_c):
+                gs0sha, = _c
+                gs0sha = gs_mol_sha / bsha
+                return (gs0sha,)
+
+            def _false_19(_c):
+                gs0sha, = _c
+                return (gs0sha,)
+            gs0sha, = lax.cond(bsha > F_0P01, _true_19, _false_19, (gs0sha,))
+            bflag = True
+
+            def _true_20(_c):
+                _done_2, = _c
+                _done_2 = True
+                return (_done_2,)
+
+            def _false_20(_c):
+                _done_2, = _c
+                return (_done_2,)
+            _done_2, = lax.cond(jnp.logical_and(abs(dbsun) < toldb, abs(dbsha) < toldb), _true_20, _false_20, (_done_2,))
+
+            def _true_22(_c):
+                _done_2, = _c
+
+                def _true_21(_c):
+                    _done_2, = _c
+                    _done_2 = True
+                    return (_done_2,)
+
+                def _false_21(_c):
+                    _done_2, = _c
+                    return (_done_2,)
+                _done_2, = lax.cond(iter1 > itmax, _true_21, _false_21, (_done_2,))
+                return (_done_2,)
+
+            def _false_22(_c):
+                _done_2, = _c
+                return (_done_2,)
+            _done_2, = lax.cond(jnp.logical_not(_done_2), _true_22, _false_22, (_done_2,))
+            return (x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2)
+
+        def _false_23(_c):
+            x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2 = _c
+            return (x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2)
+        x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2 = lax.cond(jnp.logical_not(_done_2), _true_23, _false_23, (x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2))
+        return (x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2)
+    x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2 = lax.fori_loop(0, 4, _body_24, (x, iter1, iter2, x0sun, x1sun, x0sha, x1sha, tolsun, tolsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, f0sun, f0sha, dbsun, dbsha, b0sun, b0sha, bflag, f1sun, f1sha, _done_1, dxsun, dxsha, minf, minxsun, minxsha, xsun, xsha, gs0sun, gs0sha, _done_2))
+    x0sun = x1sun
+    x0sha = x1sha
+    x, gs_mol_sun, gs_mol_sha, _t9 = _getvegwp_flat_k_impl(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+    soilflux = _t9
+    canopystate_inst__vegwp_patch = canopystate_inst__vegwp_patch.at[p - 1, :].set(x)
+
+    def _true_25(_c):
+        soilflux, = _c
+        soilflux = jnp.float64(0.0)
+        return (soilflux,)
+
+    def _false_25(_c):
+        soilflux, = _c
+        return (soilflux,)
+    soilflux, = lax.cond(soilflux < 0.0, _true_25, _false_25, (soilflux,))
+    veg_wf__qflx_tran_veg = veg_wf__qflx_tran_veg.at[p - 1].set(soilflux)
+    return (x0sun, x0sha, bsun, bsha, gs_mol_sun, gs_mol_sha, iter1, iter2, canopystate_inst__vegwp_patch, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
+
+
+_hybrid_phs_flat_k = jax.jit(_hybrid_phs_flat_k_impl, static_argnums=(2, 3, 4, 5, 18, 60, 61, 62, 63, 64))
+
+
+def hybrid_phs_flat(x0sun, x0sha, p, iv, c, t, gb_mol, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """Host wrapper: state read from the validated numpy module."""
+    import columntype_numpy as _columntype
+    if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
+        _columntype.col_pp = _host._Record()
+    _columntype.col_pp.z = jnp.asarray(col_pp__z)
+    import photosynthesismod_numpy as _photosynthesismod
+    if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
+        _photosynthesismod.params_inst = _host._Record()
+    _photosynthesismod.params_inst.ck = jnp.asarray(params_inst__ck)
+    _photosynthesismod.params_inst.kmax = jnp.asarray(params_inst__kmax)
+    _photosynthesismod.params_inst.psi50 = jnp.asarray(params_inst__psi50)
+    import topounitdatatype_numpy as _topounitdatatype
+    if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
+        _topounitdatatype.top_as = _host._Record()
+    _topounitdatatype.top_as.pbot = jnp.asarray(top_as__pbot)
+    _topounitdatatype.top_as.rhobot = jnp.asarray(top_as__rhobot)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
+        _vegetationdatatype.veg_es = _host._Record()
+    _vegetationdatatype.veg_es.thm = jnp.asarray(veg_es__thm)
+    import vegetationtype_numpy as _vegetationtype
+    if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
+        _vegetationtype.veg_pp = _host._Record()
+    _vegetationtype.veg_pp.itype = jnp.asarray(veg_pp__itype)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_wf', None), '__dict__'):
+        _vegetationdatatype.veg_wf = _host._Record()
+    _vegetationdatatype.veg_wf.qflx_tran_veg = jnp.asarray(veg_wf__qflx_tran_veg)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ws', None), '__dict__'):
+        _vegetationdatatype.veg_ws = _host._Record()
+    _vegetationdatatype.veg_ws.fdry = jnp.asarray(veg_ws__fdry)
+    import elm_varcon_numpy as _elm_varcon
+    _elm_varcon.rgas = jnp.asarray(elm_varcon__rgas)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft_nc = jnp.asarray(elm_varpar__mxpft_nc)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevgrnd = jnp.asarray(elm_varpar__nlevgrnd)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsno = jnp.asarray(elm_varpar__nlevsno)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
+    return _hybrid_phs_flat_k(x0sun, x0sha, p, iv, c, t, gb_mol, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+
+
+def _brent_phs_flat_k_impl(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sha, tol, ip, iv, ic, it, gb_mol, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, gs_mol_sun, gs_mol_sha, bsun, bsha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    _done_1 = False
+    _ret = False
+    'L2904-L3049 subroutine (machine-translated).'
+    xsun = jnp.float64(0.0)
+    xsha = jnp.float64(0.0)
+    nphs = 2
+    itmax = jnp.int32(20)
+    eps = np.float64('1.E-4')
+    bflag = False
+    phase = jnp.int32(0)
+    iter = jnp.int32(0)
+    a = jnp.zeros((nphs,), dtype=np.float64)
+    b = jnp.zeros((nphs,), dtype=np.float64)
+    c = jnp.zeros((nphs,), dtype=np.float64)
+    d = jnp.zeros((nphs,), dtype=np.float64)
+    e = jnp.zeros((nphs,), dtype=np.float64)
+    fa = jnp.zeros((nphs,), dtype=np.float64)
+    fb = jnp.zeros((nphs,), dtype=np.float64)
+    fc = jnp.zeros((nphs,), dtype=np.float64)
+    p = jnp.zeros((nphs,), dtype=np.float64)
+    q = jnp.zeros((nphs,), dtype=np.float64)
+    r = jnp.zeros((nphs,), dtype=np.float64)
+    s = jnp.zeros((nphs,), dtype=np.float64)
+    tol1 = jnp.zeros((nphs,), dtype=np.float64)
+    xm = jnp.zeros((nphs,), dtype=np.float64)
+    x = jnp.zeros((NVEGWCS,), dtype=np.float64)
+    a = a.at[:].set(jnp.array([x1sun, x1sha]))
+    b = b.at[:].set(jnp.array([x2sun, x2sha]))
+    fa = fa.at[:].set(jnp.array([f1sun, f1sha]))
+    fb = fb.at[:].set(jnp.array([f2sun, f2sha]))
+    c = c.at[...].set(b)
+    fc = fc.at[...].set(fb)
+    iter = jnp.int32(0)
+    _done_1 = False
+
+    def _body_18(_w1, _c):
+        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _c
+
+        def _true_17(_c):
+            _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _c
+
+            def _true_1(_c):
+                _done_1, = _c
+                _done_1 = True
+                return (_done_1,)
+
+            def _false_1(_c):
+                _done_1, = _c
+                return (_done_1,)
+            _done_1, = lax.cond(iter == itmax, _true_1, _false_1, (_done_1,))
+
+            def _true_16(_c):
+                iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1 = _c
+                iter = iter + 1
+
+                def _body_5(phase, _c):
+                    c, fc, d, e, a, b, fa, fb = _c
+
+                    def _true_4(_c):
+                        c, fc, d, e, a, b, fa, fb = _c
+
+                        def _true_2(_c):
+                            c, fc, d, e = _c
+                            c = c.at[phase - 1].set(a[phase - 1])
+                            fc = fc.at[phase - 1].set(fa[phase - 1])
+                            d = d.at[phase - 1].set(b[phase - 1] - a[phase - 1])
+                            e = e.at[phase - 1].set(d[phase - 1])
+                            return (c, fc, d, e)
+
+                        def _false_2(_c):
+                            c, fc, d, e = _c
+                            return (c, fc, d, e)
+                        c, fc, d, e = lax.cond(jnp.logical_or(jnp.logical_and(fb[phase - 1] > 0.0, fc[phase - 1] > 0.0), jnp.logical_and(fb[phase - 1] < 0.0, fc[phase - 1] < 0.0)), _true_2, _false_2, (c, fc, d, e))
+
+                        def _true_3(_c):
+                            a, b, c, fa, fb, fc = _c
+                            a = a.at[phase - 1].set(b[phase - 1])
+                            b = b.at[phase - 1].set(c[phase - 1])
+                            c = c.at[phase - 1].set(a[phase - 1])
+                            fa = fa.at[phase - 1].set(fb[phase - 1])
+                            fb = fb.at[phase - 1].set(fc[phase - 1])
+                            fc = fc.at[phase - 1].set(fa[phase - 1])
+                            return (a, b, c, fa, fb, fc)
+
+                        def _false_3(_c):
+                            a, b, c, fa, fb, fc = _c
+                            return (a, b, c, fa, fb, fc)
+                        a, b, c, fa, fb, fc = lax.cond(abs(fc[phase - 1]) < abs(fb[phase - 1]), _true_3, _false_3, (a, b, c, fa, fb, fc))
+                        return (c, fc, d, e, a, b, fa, fb)
+
+                    def _false_4(_c):
+                        c, fc, d, e, a, b, fa, fb = _c
+                        return (c, fc, d, e, a, b, fa, fb)
+                    c, fc, d, e, a, b, fa, fb = lax.cond(phase < nphs + 1, _true_4, _false_4, (c, fc, d, e, a, b, fa, fb))
+                    return (c, fc, d, e, a, b, fa, fb)
+                c, fc, d, e, a, b, fa, fb = lax.fori_loop(1, c.shape[0] + 1, _body_5, (c, fc, d, e, a, b, fa, fb))
+                tol1 = tol1.at[...].set(F_2P * eps * jnp.abs(b) + 0.5 * tol)
+                xm = xm.at[...].set(0.5 * (c - b))
+
+                def _true_7(_c):
+                    xsun, xsha, _ret = _c
+
+                    def _true_6(_c):
+                        xsun, xsha, _ret = _c
+                        xsun = b[SUN - 1]
+                        xsha = b[SHA - 1]
+                        _ret = True
+                        return (xsun, xsha, _ret)
+
+                    def _false_6(_c):
+                        xsun, xsha, _ret = _c
+                        return (xsun, xsha, _ret)
+                    xsun, xsha, _ret = lax.cond(jnp.logical_or(abs(xm[SHA - 1]) <= tol1[SHA - 1], fb[SHA - 1] == 0.0), _true_6, _false_6, (xsun, xsha, _ret))
+                    return (xsun, xsha, _ret)
+
+                def _false_7(_c):
+                    xsun, xsha, _ret = _c
+                    return (xsun, xsha, _ret)
+                xsun, xsha, _ret = lax.cond(jnp.logical_or(abs(xm[SUN - 1]) <= tol1[SUN - 1], fb[SUN - 1] == 0.0), _true_7, _false_7, (xsun, xsha, _ret))
+
+                def _body_14(phase, _c):
+                    s, p, q, r, e, d, a, fa, b = _c
+
+                    def _true_13(_c):
+                        s, p, q, r, e, d, a, fa, b = _c
+
+                        def _true_11(_c):
+                            s, p, q, r, e, d = _c
+                            s = s.at[phase - 1].set(fb[phase - 1] / fa[phase - 1])
+
+                            def _true_8(_c):
+                                p, q, r = _c
+                                p = p.at[phase - 1].set(F_2P * xm[phase - 1] * s[phase - 1])
+                                q = q.at[phase - 1].set(1.0 - s[phase - 1])
+                                return (p, q, r)
+
+                            def _false_8(_c):
+                                p, q, r = _c
+                                q = q.at[phase - 1].set(fa[phase - 1] / fc[phase - 1])
+                                r = r.at[phase - 1].set(fb[phase - 1] / fc[phase - 1])
+                                p = p.at[phase - 1].set(s[phase - 1] * (F_2P * xm[phase - 1] * q[phase - 1] * (q[phase - 1] - r[phase - 1]) - (b[phase - 1] - a[phase - 1]) * (r[phase - 1] - 1.0)))
+                                q = q.at[phase - 1].set((q[phase - 1] - 1.0) * (r[phase - 1] - 1.0) * (s[phase - 1] - 1.0))
+                                return (p, q, r)
+                            p, q, r = lax.cond(a[phase - 1] == c[phase - 1], _true_8, _false_8, (p, q, r))
+
+                            def _true_9(_c):
+                                q, = _c
+                                q = q.at[phase - 1].set(-q[phase - 1])
+                                return (q,)
+
+                            def _false_9(_c):
+                                q, = _c
+                                return (q,)
+                            q, = lax.cond(p[phase - 1] > 0.0, _true_9, _false_9, (q,))
+                            p = p.at[phase - 1].set(abs(p[phase - 1]))
+
+                            def _true_10(_c):
+                                e, d = _c
+                                e = e.at[phase - 1].set(d[phase - 1])
+                                d = d.at[phase - 1].set(p[phase - 1] / q[phase - 1])
+                                return (e, d)
+
+                            def _false_10(_c):
+                                e, d = _c
+                                d = d.at[phase - 1].set(xm[phase - 1])
+                                e = e.at[phase - 1].set(d[phase - 1])
+                                return (e, d)
+                            e, d = lax.cond(F_2P * p[phase - 1] < _f_min(F_3P * xm[phase - 1] * q[phase - 1] - abs(tol1[phase - 1] * q[phase - 1]), abs(e[phase - 1] * q[phase - 1])), _true_10, _false_10, (e, d))
+                            return (s, p, q, r, e, d)
+
+                        def _false_11(_c):
+                            s, p, q, r, e, d = _c
+                            d = d.at[phase - 1].set(xm[phase - 1])
+                            e = e.at[phase - 1].set(d[phase - 1])
+                            return (s, p, q, r, e, d)
+                        s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e[phase - 1]) >= tol1[phase - 1], abs(fa[phase - 1]) > abs(fb[phase - 1])), _true_11, _false_11, (s, p, q, r, e, d))
+                        a = a.at[phase - 1].set(b[phase - 1])
+                        fa = fa.at[phase - 1].set(fb[phase - 1])
+
+                        def _true_12(_c):
+                            b, = _c
+                            b = b.at[phase - 1].set(b[phase - 1] + d[phase - 1])
+                            return (b,)
+
+                        def _false_12(_c):
+                            b, = _c
+                            b = b.at[phase - 1].set(b[phase - 1] + _f_sign(tol1[phase - 1], xm[phase - 1]))
+                            return (b,)
+                        b, = lax.cond(abs(d[phase - 1]) > tol1[phase - 1], _true_12, _false_12, (b,))
+                        return (s, p, q, r, e, d, a, fa, b)
+
+                    def _false_13(_c):
+                        s, p, q, r, e, d, a, fa, b = _c
+                        return (s, p, q, r, e, d, a, fa, b)
+                    s, p, q, r, e, d, a, fa, b = lax.cond(phase < nphs + 1, _true_13, _false_13, (s, p, q, r, e, d, a, fa, b))
+                    return (s, p, q, r, e, d, a, fa, b)
+                s, p, q, r, e, d, a, fa, b = lax.fori_loop(1, a.shape[0] + 1, _body_14, (s, p, q, r, e, d, a, fa, b))
+                x, _t1, _t2, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, b[SUN - 1], b[SHA - 1], ip, iv, ic, it, bsun, bsha, bflag, gb_mol, gs_mol_sun, gs_mol_sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                fb = fb.at[SUN - 1].set(_t1)
+                fb = fb.at[SHA - 1].set(_t2)
+
+                def _true_15(_c):
+                    _done_1, = _c
+                    _done_1 = True
+                    return (_done_1,)
+
+                def _false_15(_c):
+                    _done_1, = _c
+                    return (_done_1,)
+                _done_1, = lax.cond(jnp.logical_and(fb[SUN - 1] == 0.0, fb[SHA - 1] == 0.0), _true_15, _false_15, (_done_1,))
+                return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1)
+
+            def _false_16(_c):
+                iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1 = _c
+                return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1)
+            iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_16, _false_16, (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1))
+            return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
+
+        def _false_17(_c):
+            _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _c
+            return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
+        _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = lax.cond(jnp.logical_not(_done_1), _true_17, _false_17, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
+        return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
+    _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = lax.fori_loop(0, 21, _body_18, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
+
+    def _true_19(_c):
+        xsun, xsha = _c
+        xsun = b[SUN - 1]
+        xsha = b[SHA - 1]
+        return (xsun, xsha)
+
+    def _false_19(_c):
+        xsun, xsha = _c
+        return (xsun, xsha)
+    xsun, xsha = lax.cond(jnp.logical_not(_ret), _true_19, _false_19, (xsun, xsha))
+    return (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
+
+
+_brent_phs_flat_k = jax.jit(_brent_phs_flat_k_impl, static_argnums=(9, 10, 11, 12, 29, 70, 71, 72, 73, 74))
+
+
+def brent_phs_flat(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sha, tol, ip, iv, ic, it, gb_mol, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, gs_mol_sun, gs_mol_sha, bsun, bsha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """Host wrapper: state read from the validated numpy module."""
+    import columntype_numpy as _columntype
+    if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
+        _columntype.col_pp = _host._Record()
+    _columntype.col_pp.z = jnp.asarray(col_pp__z)
+    import photosynthesismod_numpy as _photosynthesismod
+    if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
+        _photosynthesismod.params_inst = _host._Record()
+    _photosynthesismod.params_inst.ck = jnp.asarray(params_inst__ck)
+    _photosynthesismod.params_inst.kmax = jnp.asarray(params_inst__kmax)
+    _photosynthesismod.params_inst.psi50 = jnp.asarray(params_inst__psi50)
+    import topounitdatatype_numpy as _topounitdatatype
+    if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
+        _topounitdatatype.top_as = _host._Record()
+    _topounitdatatype.top_as.pbot = jnp.asarray(top_as__pbot)
+    _topounitdatatype.top_as.rhobot = jnp.asarray(top_as__rhobot)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
+        _vegetationdatatype.veg_es = _host._Record()
+    _vegetationdatatype.veg_es.thm = jnp.asarray(veg_es__thm)
+    import vegetationtype_numpy as _vegetationtype
+    if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
+        _vegetationtype.veg_pp = _host._Record()
+    _vegetationtype.veg_pp.itype = jnp.asarray(veg_pp__itype)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_wf', None), '__dict__'):
+        _vegetationdatatype.veg_wf = _host._Record()
+    _vegetationdatatype.veg_wf.qflx_tran_veg = jnp.asarray(veg_wf__qflx_tran_veg)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ws', None), '__dict__'):
+        _vegetationdatatype.veg_ws = _host._Record()
+    _vegetationdatatype.veg_ws.fdry = jnp.asarray(veg_ws__fdry)
+    import elm_varcon_numpy as _elm_varcon
+    _elm_varcon.rgas = jnp.asarray(elm_varcon__rgas)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft_nc = jnp.asarray(elm_varpar__mxpft_nc)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevgrnd = jnp.asarray(elm_varpar__nlevgrnd)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsno = jnp.asarray(elm_varpar__nlevsno)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
+    return _brent_phs_flat_k(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sha, tol, ip, iv, ic, it, gb_mol, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, gs_mol_sun, gs_mol_sha, bsun, bsha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+
+
+def _ci_func_phs_flat_k_impl(x, cisun, cisha, p, iv, c, t, bsun, bsha, bflag, gb_mol, gs0sun, gs0sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    _ret = False
+    'L3053-L3252 subroutine (machine-translated).'
+    fvalsun = jnp.float64(0.0)
+    fvalsha = jnp.float64(0.0)
+    ai = jnp.float64(0.0)
+    cs_sun = jnp.float64(0.0)
+    cs_sha = jnp.float64(0.0)
+    aquad = jnp.float64(0.0)
+    bquad = jnp.float64(0.0)
+    cquad = jnp.float64(0.0)
+    r1 = jnp.float64(0.0)
+    r2 = jnp.float64(0.0)
+    fnps = jnp.float64(0.0)
+    theta_psii = jnp.float64(0.0)
+    theta_ip = jnp.float64(0.0)
+    term = jnp.float64(0.0)
+    fnps = jnp.float64(F_0P15)
+    theta_psii = jnp.float64(F_0P7)
+    theta_ip = jnp.float64(F_0P95)
+
+    def _true_1(_c):
+        x, veg_wf__qflx_tran_veg, bsun, bsha = _c
+        x, _t1, _t2, veg_wf__qflx_tran_veg = _calcstress_flat_k_impl(p, c, t, x, gb_mol, gs0sun, gs0sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+        bsun = _t1
+        bsha = _t2
+        return (x, veg_wf__qflx_tran_veg, bsun, bsha)
+
+    def _false_1(_c):
+        x, veg_wf__qflx_tran_veg, bsun, bsha = _c
+        return (x, veg_wf__qflx_tran_veg, bsun, bsha)
+    x, veg_wf__qflx_tran_veg, bsun, bsha = lax.cond(bflag, _true_1, _false_1, (x, veg_wf__qflx_tran_veg, bsun, bsha))
+
+    def _true_2(_c):
+        photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch = _c
+        photosyns_inst__ac_phs_patch = photosyns_inst__ac_phs_patch.at[p - 1, SUN - 1, iv - 1].set(bsun * photosyns_inst__vcmax_z_phs_patch[p - 1, SUN - 1, iv - 1] * _f_max(cisun - photosyns_inst__cp_patch[p - 1], 0.0) / (cisun + photosyns_inst__kc_patch[p - 1] * (1.0 + oair / photosyns_inst__ko_patch[p - 1])))
+        photosyns_inst__ac_phs_patch = photosyns_inst__ac_phs_patch.at[p - 1, SHA - 1, iv - 1].set(bsha * photosyns_inst__vcmax_z_phs_patch[p - 1, SHA - 1, iv - 1] * _f_max(cisha - photosyns_inst__cp_patch[p - 1], 0.0) / (cisha + photosyns_inst__kc_patch[p - 1] * (1.0 + oair / photosyns_inst__ko_patch[p - 1])))
+        photosyns_inst__aj_phs_patch = photosyns_inst__aj_phs_patch.at[p - 1, SUN - 1, iv - 1].set(jesun * _f_max(cisun - photosyns_inst__cp_patch[p - 1], 0.0) / (F_4P * cisun + F_8P * photosyns_inst__cp_patch[p - 1]))
+        photosyns_inst__aj_phs_patch = photosyns_inst__aj_phs_patch.at[p - 1, SHA - 1, iv - 1].set(jesha * _f_max(cisha - photosyns_inst__cp_patch[p - 1], 0.0) / (F_4P * cisha + F_8P * photosyns_inst__cp_patch[p - 1]))
+        photosyns_inst__ap_phs_patch = photosyns_inst__ap_phs_patch.at[p - 1, SUN - 1, iv - 1].set(F_3P * photosyns_inst__tpu_z_phs_patch[p - 1, SUN - 1, iv - 1])
+        photosyns_inst__ap_phs_patch = photosyns_inst__ap_phs_patch.at[p - 1, SHA - 1, iv - 1].set(F_3P * photosyns_inst__tpu_z_phs_patch[p - 1, SHA - 1, iv - 1])
+        return (photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch)
+
+    def _false_2(_c):
+        photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch = _c
+        photosyns_inst__ac_phs_patch = photosyns_inst__ac_phs_patch.at[p - 1, SUN - 1, iv - 1].set(bsun * photosyns_inst__vcmax_z_phs_patch[p - 1, SUN - 1, iv - 1])
+        photosyns_inst__ac_phs_patch = photosyns_inst__ac_phs_patch.at[p - 1, SHA - 1, iv - 1].set(bsha * photosyns_inst__vcmax_z_phs_patch[p - 1, SHA - 1, iv - 1])
+        photosyns_inst__aj_phs_patch = photosyns_inst__aj_phs_patch.at[p - 1, SUN - 1, iv - 1].set(photosyns_inst__qe_patch[p - 1] * par_z_sun * F_4P6)
+        photosyns_inst__aj_phs_patch = photosyns_inst__aj_phs_patch.at[p - 1, SHA - 1, iv - 1].set(photosyns_inst__qe_patch[p - 1] * par_z_sha * F_4P6)
+        photosyns_inst__ap_phs_patch = photosyns_inst__ap_phs_patch.at[p - 1, SUN - 1, iv - 1].set(photosyns_inst__kp_z_phs_patch[p - 1, SUN - 1, iv - 1] * _f_max(cisun, 0.0) / top_as__pbot[t - 1])
+        photosyns_inst__ap_phs_patch = photosyns_inst__ap_phs_patch.at[p - 1, SHA - 1, iv - 1].set(photosyns_inst__kp_z_phs_patch[p - 1, SHA - 1, iv - 1] * _f_max(cisha, 0.0) / top_as__pbot[t - 1])
+        return (photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch)
+    photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_2, _false_2, (photosyns_inst__ac_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__ap_phs_patch))
+    aquad = photosyns_inst__theta_cj_patch[p - 1]
+    bquad = -(photosyns_inst__ac_phs_patch[p - 1, SUN - 1, iv - 1] + photosyns_inst__aj_phs_patch[p - 1, SUN - 1, iv - 1])
+    cquad = photosyns_inst__ac_phs_patch[p - 1, SUN - 1, iv - 1] * photosyns_inst__aj_phs_patch[p - 1, SUN - 1, iv - 1]
+    r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+    ai = _f_min(r1, r2)
+    aquad = theta_ip
+    bquad = -(ai + photosyns_inst__ap_phs_patch[p - 1, SUN - 1, iv - 1])
+    cquad = ai * photosyns_inst__ap_phs_patch[p - 1, SUN - 1, iv - 1]
+    r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+    photosyns_inst__ag_phs_patch = photosyns_inst__ag_phs_patch.at[p - 1, SUN - 1, iv - 1].set(_f_max(0.0, _f_min(r1, r2)))
+    aquad = photosyns_inst__theta_cj_patch[p - 1]
+    bquad = -(photosyns_inst__ac_phs_patch[p - 1, SHA - 1, iv - 1] + photosyns_inst__aj_phs_patch[p - 1, SHA - 1, iv - 1])
+    cquad = photosyns_inst__ac_phs_patch[p - 1, SHA - 1, iv - 1] * photosyns_inst__aj_phs_patch[p - 1, SHA - 1, iv - 1]
+    r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+    ai = _f_min(r1, r2)
+    aquad = theta_ip
+    bquad = -(ai + photosyns_inst__ap_phs_patch[p - 1, SHA - 1, iv - 1])
+    cquad = ai * photosyns_inst__ap_phs_patch[p - 1, SHA - 1, iv - 1]
+    r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+    photosyns_inst__ag_phs_patch = photosyns_inst__ag_phs_patch.at[p - 1, SHA - 1, iv - 1].set(_f_max(0.0, _f_min(r1, r2)))
+    photosyns_inst__an_sun_patch = photosyns_inst__an_sun_patch.at[p - 1, iv - 1].set(photosyns_inst__ag_phs_patch[p - 1, SUN - 1, iv - 1] - bsun * lmr_z_sun)
+    photosyns_inst__an_sha_patch = photosyns_inst__an_sha_patch.at[p - 1, iv - 1].set(photosyns_inst__ag_phs_patch[p - 1, SHA - 1, iv - 1] - bsha * lmr_z_sha)
+
+    def _true_3(_c):
+        gs_mol_sun, fvalsun = _c
+        gs_mol_sun = photosyns_inst__bbb_patch[p - 1]
+        gs_mol_sun = _f_max(bsun * gs_mol_sun, 1.0)
+        fvalsun = jnp.float64(0.0)
+        return (gs_mol_sun, fvalsun)
+
+    def _false_3(_c):
+        gs_mol_sun, fvalsun = _c
+        return (gs_mol_sun, fvalsun)
+    gs_mol_sun, fvalsun = lax.cond(photosyns_inst__an_sun_patch[p - 1, iv - 1] < 0.0, _true_3, _false_3, (gs_mol_sun, fvalsun))
+
+    def _true_4(_c):
+        gs_mol_sha, fvalsha = _c
+        gs_mol_sha = photosyns_inst__bbb_patch[p - 1]
+        gs_mol_sha = _f_max(bsha * gs_mol_sha, 1.0)
+        fvalsha = jnp.float64(0.0)
+        return (gs_mol_sha, fvalsha)
+
+    def _false_4(_c):
+        gs_mol_sha, fvalsha = _c
+        return (gs_mol_sha, fvalsha)
+    gs_mol_sha, fvalsha = lax.cond(photosyns_inst__an_sha_patch[p - 1, iv - 1] < 0.0, _true_4, _false_4, (gs_mol_sha, fvalsha))
+
+    def _true_5(_c):
+        _ret, = _c
+        _ret = True
+        return (_ret,)
+
+    def _false_5(_c):
+        _ret, = _c
+        return (_ret,)
+    _ret, = lax.cond(jnp.logical_and(photosyns_inst__an_sun_patch[p - 1, iv - 1] < 0.0, photosyns_inst__an_sha_patch[p - 1, iv - 1] < 0.0), _true_5, _false_5, (_ret,))
+
+    def _true_10(_c):
+        cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _c
+        cs_sun = cair - F_1P4 / gb_mol * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cs_sun = _f_max(cs_sun, F_10PEM06)
+        aquad = cs_sun
+        bquad = cs_sun * (gb_mol - _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cquad = -(gb_mol * (cs_sun * _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
+        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+        gs_mol_sun = _f_max(r1, r2)
+        cs_sha = cair - F_1P4 / gb_mol * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cs_sha = _f_max(cs_sha, F_10PEM06)
+        aquad = cs_sha
+        bquad = cs_sha * (gb_mol - _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cquad = -(gb_mol * (cs_sha * _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
+        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+        gs_mol_sha = _f_max(r1, r2)
+
+        def _true_7(_c):
+            fvalsun, = _c
+
+            def _true_6(_c):
+                fvalsun, = _c
+                fvalsun = cisun - cair + photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sun + F_1P6 * gb_mol) / (gb_mol * gs_mol_sun)
+                return (fvalsun,)
+
+            def _false_6(_c):
+                fvalsun, = _c
+                fvalsun = cisun - cair
+                return (fvalsun,)
+            fvalsun, = lax.cond(gs_mol_sun > 0.0, _true_6, _false_6, (fvalsun,))
+            return (fvalsun,)
+
+        def _false_7(_c):
+            fvalsun, = _c
+            return (fvalsun,)
+        fvalsun, = lax.cond(photosyns_inst__an_sun_patch[p - 1, iv - 1] >= 0.0, _true_7, _false_7, (fvalsun,))
+
+        def _true_9(_c):
+            fvalsha, = _c
+
+            def _true_8(_c):
+                fvalsha, = _c
+                fvalsha = cisha - cair + photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sha + F_1P6 * gb_mol) / (gb_mol * gs_mol_sha)
+                return (fvalsha,)
+
+            def _false_8(_c):
+                fvalsha, = _c
+                fvalsha = cisha - cair
+                return (fvalsha,)
+            fvalsha, = lax.cond(gs_mol_sha > 0.0, _true_8, _false_8, (fvalsha,))
+            return (fvalsha,)
+
+        def _false_9(_c):
+            fvalsha, = _c
+            return (fvalsha,)
+        fvalsha, = lax.cond(photosyns_inst__an_sha_patch[p - 1, iv - 1] >= 0.0, _true_9, _false_9, (fvalsha,))
+        return (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha)
+
+    def _false_10(_c):
+        cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _c
+        return (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha)
+    cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = lax.cond(jnp.logical_not(_ret), _true_10, _false_10, (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha))
+    return (x, fvalsun, fvalsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
+
+
+_ci_func_phs_flat_k = jax.jit(_ci_func_phs_flat_k_impl, static_argnums=(3, 4, 5, 6, 26, 67, 68, 69, 70, 71))
+
+
+def ci_func_phs_flat(x, cisun, cisha, p, iv, c, t, bsun, bsha, bflag, gb_mol, gs0sun, gs0sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """Host wrapper: state read from the validated numpy module."""
+    import columntype_numpy as _columntype
+    if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
+        _columntype.col_pp = _host._Record()
+    _columntype.col_pp.z = jnp.asarray(col_pp__z)
+    import photosynthesismod_numpy as _photosynthesismod
+    if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
+        _photosynthesismod.params_inst = _host._Record()
+    _photosynthesismod.params_inst.ck = jnp.asarray(params_inst__ck)
+    _photosynthesismod.params_inst.kmax = jnp.asarray(params_inst__kmax)
+    _photosynthesismod.params_inst.psi50 = jnp.asarray(params_inst__psi50)
+    import topounitdatatype_numpy as _topounitdatatype
+    if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
+        _topounitdatatype.top_as = _host._Record()
+    _topounitdatatype.top_as.pbot = jnp.asarray(top_as__pbot)
+    _topounitdatatype.top_as.rhobot = jnp.asarray(top_as__rhobot)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
+        _vegetationdatatype.veg_es = _host._Record()
+    _vegetationdatatype.veg_es.thm = jnp.asarray(veg_es__thm)
+    import vegetationtype_numpy as _vegetationtype
+    if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
+        _vegetationtype.veg_pp = _host._Record()
+    _vegetationtype.veg_pp.itype = jnp.asarray(veg_pp__itype)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_wf', None), '__dict__'):
+        _vegetationdatatype.veg_wf = _host._Record()
+    _vegetationdatatype.veg_wf.qflx_tran_veg = jnp.asarray(veg_wf__qflx_tran_veg)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ws', None), '__dict__'):
+        _vegetationdatatype.veg_ws = _host._Record()
+    _vegetationdatatype.veg_ws.fdry = jnp.asarray(veg_ws__fdry)
+    import elm_varcon_numpy as _elm_varcon
+    _elm_varcon.rgas = jnp.asarray(elm_varcon__rgas)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft_nc = jnp.asarray(elm_varpar__mxpft_nc)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevgrnd = jnp.asarray(elm_varpar__nlevgrnd)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsno = jnp.asarray(elm_varpar__nlevsno)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
+    return _ci_func_phs_flat_k(x, cisun, cisha, p, iv, c, t, bsun, bsha, bflag, gb_mol, gs0sun, gs0sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+
+
+def _calcstress_flat_k_impl(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    _done_1 = False
+    'L3256-L3445 subroutine (machine-translated).'
+    bsun = jnp.float64(0.0)
+    bsha = jnp.float64(0.0)
+    itmax = jnp.int32(50)
+    tolf = np.float64('1.E-6')
+    toldx = np.float64('1.E-9')
+    tol_lai = np.float64('.001')
+    wtl = jnp.float64(0.0)
+    a = jnp.zeros((NVEGWCS, NVEGWCS), dtype=np.float64)
+    f = jnp.zeros((NVEGWCS,), dtype=np.float64)
+    dx = jnp.zeros((NVEGWCS,), dtype=np.float64)
+    efpot = jnp.float64(0.0)
+    rppdry_sun = jnp.float64(0.0)
+    rppdry_sha = jnp.float64(0.0)
+    qflx_sun = jnp.float64(0.0)
+    qflx_sha = jnp.float64(0.0)
+    gs0sun = jnp.float64(0.0)
+    gs0sha = jnp.float64(0.0)
+    qsun = jnp.float64(0.0)
+    qsha = jnp.float64(0.0)
+    j = jnp.int32(0)
+    cf = jnp.float64(0.0)
+    iter = jnp.int32(0)
+    flag = False
+    night = False
+    havegs = False
+    soilflux = jnp.float64(0.0)
+    cu_error = jnp.int32(0)
+
+    def _true_1(_c):
+        night, x = _c
+        night = True
+        x = x.at[SUN - 1].set(x[SHA - 1])
+        return (night, x)
+
+    def _false_1(_c):
+        night, x = _c
+        night = False
+        return (night, x)
+    night, x = lax.cond(x[SUN - 1] > 0.0, _true_1, _false_1, (night, x))
+    gs0sun = gs_mol_sun
+    gs0sha = gs_mol_sha
+    havegs = True
+    gs0sun, gs0sha, qflx_sun, qflx_sha = _getqflx_flat_k_impl(p, c, t, gb_mol, gs0sun, gs0sha, qflx_sun, qflx_sha, qsatl, qaf, havegs, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, top_as__pbot, top_as__rhobot, veg_es__thm, veg_ws__fdry, elm_varcon__rgas)
+
+    def _true_12(_c):
+        iter, _done_1, f, flag, a, dx, x = _c
+        iter = jnp.int32(0)
+        _done_1 = False
+
+        def _body_11(_w1, _c):
+            iter, f, flag, _done_1, a, dx, x = _c
+
+            def _true_10(_c):
+                iter, f, flag, _done_1, a, dx, x = _c
+                iter = iter + 1
+                f = _spacf_flat_k_impl(p, c, x, f, qflx_sun, qflx_sha, np_, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__k_soil_root_patch, soilstate_inst__smp_l_col, veg_pp__itype, veg_wf__qflx_tran_veg, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+
+                def _true_2(_c):
+                    flag, _done_1 = _c
+                    flag = False
+                    _done_1 = True
+                    return (flag, _done_1)
+
+                def _false_2(_c):
+                    flag, _done_1 = _c
+                    return (flag, _done_1)
+                flag, _done_1 = lax.cond(_f_sqrt(_f_vsum(f * f)) < tolf * (qflx_sun + qflx_sha), _true_2, _false_2, (flag, _done_1))
+
+                def _true_4(_c):
+                    flag, _done_1 = _c
+
+                    def _true_3(_c):
+                        flag, _done_1 = _c
+                        flag = False
+                        _done_1 = True
+                        return (flag, _done_1)
+
+                    def _false_3(_c):
+                        flag, _done_1 = _c
+                        return (flag, _done_1)
+                    flag, _done_1 = lax.cond(iter > itmax, _true_3, _false_3, (flag, _done_1))
+                    return (flag, _done_1)
+
+                def _false_4(_c):
+                    flag, _done_1 = _c
+                    return (flag, _done_1)
+                flag, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_4, _false_4, (flag, _done_1))
+
+                def _true_6(_c):
+                    a, flag, _done_1 = _c
+                    a, _t1 = _spaca_flat_k_impl(p, c, x, a, qflx_sun, qflx_sha, np_, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__k_soil_root_patch, veg_pp__itype, elm_varpar__mxpft_nc, elm_varpar__nlevsoi)
+                    flag = _t1
+
+                    def _true_5(_c):
+                        _done_1, = _c
+                        _done_1 = True
+                        return (_done_1,)
+
+                    def _false_5(_c):
+                        _done_1, = _c
+                        return (_done_1,)
+                    _done_1, = lax.cond(flag, _true_5, _false_5, (_done_1,))
+                    return (a, flag, _done_1)
+
+                def _false_6(_c):
+                    a, flag, _done_1 = _c
+                    return (a, flag, _done_1)
+                a, flag, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_6, _false_6, (a, flag, _done_1))
+
+                def _true_9(_c):
+                    dx, x, _done_1 = _c
+                    dx = _sim_jax._matvec_acc_k_impl(1, NVEGWCS, dx, a, f)
+
+                    def _true_7(_c):
+                        dx, = _c
+                        dx = dx.at[...].set(F_50000P * dx / jnp.max(jnp.abs(dx)))
+                        return (dx,)
+
+                    def _false_7(_c):
+                        dx, = _c
+                        return (dx,)
+                    dx, = lax.cond(jnp.max(jnp.abs(dx)) > F_50000P, _true_7, _false_7, (dx,))
+                    x = x.at[...].set(x + dx)
+
+                    def _true_8(_c):
+                        _done_1, = _c
+                        _done_1 = True
+                        return (_done_1,)
+
+                    def _false_8(_c):
+                        _done_1, = _c
+                        return (_done_1,)
+                    _done_1, = lax.cond(_f_sqrt(_f_vsum(dx * dx)) < toldx, _true_8, _false_8, (_done_1,))
+                    return (dx, x, _done_1)
+
+                def _false_9(_c):
+                    dx, x, _done_1 = _c
+                    return (dx, x, _done_1)
+                dx, x, _done_1 = lax.cond(jnp.logical_not(_done_1), _true_9, _false_9, (dx, x, _done_1))
+                return (iter, f, flag, _done_1, a, dx, x)
+
+            def _false_10(_c):
+                iter, f, flag, _done_1, a, dx, x = _c
+                return (iter, f, flag, _done_1, a, dx, x)
+            iter, f, flag, _done_1, a, dx, x = lax.cond(jnp.logical_not(_done_1), _true_10, _false_10, (iter, f, flag, _done_1, a, dx, x))
+            return (iter, f, flag, _done_1, a, dx, x)
+        iter, f, flag, _done_1, a, dx, x = lax.fori_loop(0, 51, _body_11, (iter, f, flag, _done_1, a, dx, x))
+        return (iter, _done_1, f, flag, a, dx, x)
+
+    def _false_12(_c):
+        iter, _done_1, f, flag, a, dx, x = _c
+        flag = True
+        return (iter, _done_1, f, flag, a, dx, x)
+    iter, _done_1, f, flag, a, dx, x = lax.cond(jnp.logical_and(jnp.logical_or(canopystate_inst__laisun_patch[p - 1] > tol_lai, canopystate_inst__laisha_patch[p - 1] > tol_lai), jnp.logical_or(qflx_sun > 0.0, qflx_sha > 0.0)), _true_12, _false_12, (iter, _done_1, f, flag, a, dx, x))
+
+    def _true_15(_c):
+        x, gs0sun, gs0sha, soilflux, bsun, bsha, qsun, qsha, havegs = _c
+        x, gs0sun, gs0sha, _t2 = _getvegwp_flat_k_impl(p, c, t, x, gb_mol, gs0sun, gs0sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+        soilflux = _t2
+        bsun = _plc_k_impl(x[SUN - 1], p, c, SUN, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+        bsha = _plc_k_impl(x[SHA - 1], p, c, SHA, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+        return (x, gs0sun, gs0sha, soilflux, bsun, bsha, qsun, qsha, havegs)
+
+    def _false_15(_c):
+        x, gs0sun, gs0sha, soilflux, bsun, bsha, qsun, qsha, havegs = _c
+        qsun = qflx_sun * _plc_k_impl(x[SUN - 1], p, c, SUN, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+        qsha = qflx_sha * _plc_k_impl(x[SHA - 1], p, c, SHA, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+        havegs = False
+        gs0sun, gs0sha, qsun, qsha = _getqflx_flat_k_impl(p, c, t, gb_mol, gs0sun, gs0sha, qsun, qsha, qsatl, qaf, havegs, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, top_as__pbot, top_as__rhobot, veg_es__thm, veg_ws__fdry, elm_varcon__rgas)
+
+        def _true_13(_c):
+            bsun, = _c
+            bsun = gs0sun / gs_mol_sun
+            return (bsun,)
+
+        def _false_13(_c):
+            bsun, = _c
+            bsun = _plc_k_impl(x[SUN - 1], p, c, SUN, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+            return (bsun,)
+        bsun, = lax.cond(qflx_sun > 0.0, _true_13, _false_13, (bsun,))
+
+        def _true_14(_c):
+            bsha, = _c
+            bsha = gs0sha / gs_mol_sha
+            return (bsha,)
+
+        def _false_14(_c):
+            bsha, = _c
+            bsha = _plc_k_impl(x[SHA - 1], p, c, SHA, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+            return (bsha,)
+        bsha, = lax.cond(qflx_sha > 0.0, _true_14, _false_14, (bsha,))
+        return (x, gs0sun, gs0sha, soilflux, bsun, bsha, qsun, qsha, havegs)
+    x, gs0sun, gs0sha, soilflux, bsun, bsha, qsun, qsha, havegs = lax.cond(flag, _true_15, _false_15, (x, gs0sun, gs0sha, soilflux, bsun, bsha, qsun, qsha, havegs))
+
+    def _true_16(_c):
+        bsun, = _c
+        bsun = jnp.float64(0.0)
+        return (bsun,)
+
+    def _false_16(_c):
+        bsun, = _c
+        return (bsun,)
+    bsun, = lax.cond(bsun < F_0P01, _true_16, _false_16, (bsun,))
+
+    def _true_17(_c):
+        bsha, = _c
+        bsha = jnp.float64(0.0)
+        return (bsha,)
+
+    def _false_17(_c):
+        bsha, = _c
+        return (bsha,)
+    bsha, = lax.cond(bsha < F_0P01, _true_17, _false_17, (bsha,))
+
+    def _true_19(_c):
+        gs0sun, gs0sha, x, soilflux, veg_wf__qflx_tran_veg = _c
+        gs0sun = bsun * gs_mol_sun
+        gs0sha = bsha * gs_mol_sha
+        x, gs0sun, gs0sha, _t3 = _getvegwp_flat_k_impl(p, c, t, x, gb_mol, gs0sun, gs0sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+        soilflux = _t3
+
+        def _true_18(_c):
+            soilflux, = _c
+            soilflux = jnp.float64(0.0)
+            return (soilflux,)
+
+        def _false_18(_c):
+            soilflux, = _c
+            return (soilflux,)
+        soilflux, = lax.cond(soilflux < 0.0, _true_18, _false_18, (soilflux,))
+        veg_wf__qflx_tran_veg = veg_wf__qflx_tran_veg.at[p - 1].set(soilflux)
+        return (gs0sun, gs0sha, x, soilflux, veg_wf__qflx_tran_veg)
+
+    def _false_19(_c):
+        gs0sun, gs0sha, x, soilflux, veg_wf__qflx_tran_veg = _c
+        return (gs0sun, gs0sha, x, soilflux, veg_wf__qflx_tran_veg)
+    gs0sun, gs0sha, x, soilflux, veg_wf__qflx_tran_veg = lax.cond(night, _true_19, _false_19, (gs0sun, gs0sha, x, soilflux, veg_wf__qflx_tran_veg))
+    return (x, bsun, bsha, veg_wf__qflx_tran_veg)
+
+
+_calcstress_flat_k = jax.jit(_calcstress_flat_k_impl, static_argnums=(0, 1, 2, 9, 33, 34, 35, 36, 37))
+
+
+def calcstress_flat(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """Host wrapper: state read from the validated numpy module."""
+    import columntype_numpy as _columntype
+    if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
+        _columntype.col_pp = _host._Record()
+    _columntype.col_pp.z = jnp.asarray(col_pp__z)
+    import photosynthesismod_numpy as _photosynthesismod
+    if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
+        _photosynthesismod.params_inst = _host._Record()
+    _photosynthesismod.params_inst.ck = jnp.asarray(params_inst__ck)
+    _photosynthesismod.params_inst.kmax = jnp.asarray(params_inst__kmax)
+    _photosynthesismod.params_inst.psi50 = jnp.asarray(params_inst__psi50)
+    import topounitdatatype_numpy as _topounitdatatype
+    if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
+        _topounitdatatype.top_as = _host._Record()
+    _topounitdatatype.top_as.pbot = jnp.asarray(top_as__pbot)
+    _topounitdatatype.top_as.rhobot = jnp.asarray(top_as__rhobot)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
+        _vegetationdatatype.veg_es = _host._Record()
+    _vegetationdatatype.veg_es.thm = jnp.asarray(veg_es__thm)
+    import vegetationtype_numpy as _vegetationtype
+    if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
+        _vegetationtype.veg_pp = _host._Record()
+    _vegetationtype.veg_pp.itype = jnp.asarray(veg_pp__itype)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_wf', None), '__dict__'):
+        _vegetationdatatype.veg_wf = _host._Record()
+    _vegetationdatatype.veg_wf.qflx_tran_veg = jnp.asarray(veg_wf__qflx_tran_veg)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ws', None), '__dict__'):
+        _vegetationdatatype.veg_ws = _host._Record()
+    _vegetationdatatype.veg_ws.fdry = jnp.asarray(veg_ws__fdry)
+    import elm_varcon_numpy as _elm_varcon
+    _elm_varcon.rgas = jnp.asarray(elm_varcon__rgas)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft_nc = jnp.asarray(elm_varpar__mxpft_nc)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevgrnd = jnp.asarray(elm_varpar__nlevgrnd)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsno = jnp.asarray(elm_varpar__nlevsno)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
+    return _calcstress_flat_k(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
 
 
 def _spaca_flat_k_impl(p, c, x, inva, qflx_sun, qflx_sha, np_, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__k_soil_root_patch, veg_pp__itype, elm_varpar__mxpft_nc, elm_varpar__nlevsoi):
@@ -2036,24 +4091,24 @@ def _spaca_flat_k_impl(p, c, x, inva, qflx_sun, qflx_sha, np_, canopystate_inst_
     a = jnp.full_like(a, 0.0)
     inva = jnp.full_like(inva, 0.0)
     grav1 = canopystate_inst__htop_patch[p - 1] * F_1000P
-    fsto1 = _plc_k_impl(x[SUN - 1], p, c, SUN, VEG, veg_pp__itype, params_inst)
-    fsto2 = _plc_k_impl(x[SHA - 1], p, c, SHA, VEG, veg_pp__itype, params_inst)
-    fx = _plc_k_impl(x[XYL - 1], p, c, XYL, VEG, veg_pp__itype, params_inst)
-    fr = _plc_k_impl(x[ROOT - 1], p, c, ROOT, VEG, veg_pp__itype, params_inst)
-    dfsto1 = _d1plc_k_impl(x[SUN - 1], p, c, SUN, VEG, veg_pp__itype, params_inst)
-    dfsto2 = _d1plc_k_impl(x[SHA - 1], p, c, SHA, VEG, veg_pp__itype, params_inst)
-    dfx = _d1plc_k_impl(x[XYL - 1], p, c, XYL, VEG, veg_pp__itype, params_inst)
-    dfr = _d1plc_k_impl(x[ROOT - 1], p, c, ROOT, VEG, veg_pp__itype, params_inst)
-    a = a.at[0, 0].set(-(canopystate_inst__laisun_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx) - qflx_sun * dfsto1)
-    a = a.at[0, 2].set(canopystate_inst__laisun_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * dfx * (x[XYL - 1] - x[SUN - 1]) + canopystate_inst__laisun_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx)
-    a = a.at[1, 1].set(-(canopystate_inst__laisha_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx) - qflx_sha * dfsto2)
-    a = a.at[1, 2].set(canopystate_inst__laisha_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * dfx * (x[XYL - 1] - x[SHA - 1]) + canopystate_inst__laisha_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx)
-    a = a.at[2, 0].set(canopystate_inst__laisun_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx)
-    a = a.at[2, 1].set(canopystate_inst__laisha_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx)
-    a = a.at[2, 2].set(-(canopystate_inst__laisun_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * dfx * (x[XYL - 1] - x[SUN - 1])) - canopystate_inst__laisun_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx - canopystate_inst__laisha_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * dfx * (x[XYL - 1] - x[SHA - 1]) - canopystate_inst__laisha_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx - canopystate_inst__tsai_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr)
-    a = a.at[2, I_4 - 1].set(canopystate_inst__tsai_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * dfr * (x[ROOT - 1] - x[XYL - 1] - grav1) + canopystate_inst__tsai_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr)
-    a = a.at[I_4 - 1, 2].set(canopystate_inst__tsai_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr)
-    a = a.at[I_4 - 1, I_4 - 1].set(-(canopystate_inst__tsai_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr) - canopystate_inst__tsai_patch[p - 1] * params_inst.kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * dfr * (x[ROOT - 1] - x[XYL - 1] - grav1) - jnp.sum(soilstate_inst__k_soil_root_patch[p - 1, 0:elm_varpar__nlevsoi]))
+    fsto1 = _plc_k_impl(x[SUN - 1], p, c, SUN, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    fsto2 = _plc_k_impl(x[SHA - 1], p, c, SHA, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    fx = _plc_k_impl(x[XYL - 1], p, c, XYL, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    fr = _plc_k_impl(x[ROOT - 1], p, c, ROOT, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    dfsto1 = _d1plc_k_impl(x[SUN - 1], p, c, SUN, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    dfsto2 = _d1plc_k_impl(x[SHA - 1], p, c, SHA, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    dfx = _d1plc_k_impl(x[XYL - 1], p, c, XYL, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    dfr = _d1plc_k_impl(x[ROOT - 1], p, c, ROOT, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    a = a.at[0, 0].set(-(canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx) - qflx_sun * dfsto1)
+    a = a.at[0, 2].set(canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * dfx * (x[XYL - 1] - x[SUN - 1]) + canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx)
+    a = a.at[1, 1].set(-(canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx) - qflx_sha * dfsto2)
+    a = a.at[1, 2].set(canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * dfx * (x[XYL - 1] - x[SHA - 1]) + canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx)
+    a = a.at[2, 0].set(canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx)
+    a = a.at[2, 1].set(canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx)
+    a = a.at[2, 2].set(-(canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * dfx * (x[XYL - 1] - x[SUN - 1])) - canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx - canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * dfx * (x[XYL - 1] - x[SHA - 1]) - canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx - canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr)
+    a = a.at[2, I_4 - 1].set(canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * dfr * (x[ROOT - 1] - x[XYL - 1] - grav1) + canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr)
+    a = a.at[I_4 - 1, 2].set(canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr)
+    a = a.at[I_4 - 1, I_4 - 1].set(-(canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr) - canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * dfr * (x[ROOT - 1] - x[XYL - 1] - grav1) - _f_vsum(soilstate_inst__k_soil_root_patch[p - 1, 0:elm_varpar__nlevsoi]))
 
     def _true_1(_c):
         a, = _c
@@ -2093,184 +4148,31 @@ def _spaca_flat_k_impl(p, c, x, inva, qflx_sun, qflx_sha, np_, canopystate_inst_
     flag, _ret = lax.cond(abs(determ) <= F_1PEM50, _true_3, _false_3, (flag, _ret))
 
     def _true_4(_c):
-        leading, = _c
+        leading, inva = _c
         leading = 1.0 / determ
-        return (leading,)
+        inva = inva.at[0, 0].set(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 2] - leading * a[I_4 - 1, I_4 - 1] * a[2, 1] * a[1, 2] - leading * a[I_4 - 1, 2] * a[1, 1] * a[2, I_4 - 1])
+        inva = inva.at[1, 0].set(leading * a[1, 2] * a[I_4 - 1, I_4 - 1] * a[2, 0])
+        inva = inva.at[2, 0].set(-(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 0]))
+        inva = inva.at[I_4 - 1, 0].set(leading * a[I_4 - 1, 2] * a[1, 1] * a[2, 0])
+        inva = inva.at[0, 1].set(leading * a[0, 2] * a[I_4 - 1, I_4 - 1] * a[2, 1])
+        inva = inva.at[1, 1].set(leading * a[I_4 - 1, I_4 - 1] * a[2, 2] * a[0, 0] - leading * a[I_4 - 1, I_4 - 1] * a[2, 0] * a[0, 2] - leading * a[I_4 - 1, 2] * a[0, 0] * a[2, I_4 - 1])
+        inva = inva.at[2, 1].set(-(leading * a[0, 0] * a[I_4 - 1, I_4 - 1] * a[2, 1]))
+        inva = inva.at[I_4 - 1, 1].set(leading * a[I_4 - 1, 2] * a[0, 0] * a[2, 1])
+        inva = inva.at[0, 2].set(-(leading * a[0, 2] * a[1, 1] * a[I_4 - 1, I_4 - 1]))
+        inva = inva.at[1, 2].set(-(leading * a[1, 2] * a[0, 0] * a[I_4 - 1, I_4 - 1]))
+        inva = inva.at[2, 2].set(leading * a[1, 1] * a[0, 0] * a[I_4 - 1, I_4 - 1])
+        inva = inva.at[I_4 - 1, 2].set(-(leading * a[I_4 - 1, 2] * a[0, 0] * a[1, 1]))
+        inva = inva.at[0, I_4 - 1].set(leading * a[0, 2] * a[2, I_4 - 1] * a[1, 1])
+        inva = inva.at[1, I_4 - 1].set(leading * a[1, 2] * a[2, I_4 - 1] * a[0, 0])
+        inva = inva.at[2, I_4 - 1].set(-(leading * a[2, I_4 - 1] * a[0, 0] * a[1, 1]))
+        inva = inva.at[I_4 - 1, I_4 - 1].set(leading * a[1, 1] * a[2, 2] * a[0, 0] - leading * a[1, 1] * a[2, 0] * a[0, 2] - leading * a[2, 1] * a[1, 2] * a[0, 0])
+        inva = inva.at[...].set(invfactor * inva)
+        return (leading, inva)
 
     def _false_4(_c):
-        leading, = _c
-        return (leading,)
-    leading, = lax.cond(jnp.logical_not(_ret), _true_4, _false_4, (leading,))
-
-    def _true_5(_c):
-        inva, = _c
-        inva = inva.at[0, 0].set(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 2] - leading * a[I_4 - 1, I_4 - 1] * a[2, 1] * a[1, 2] - leading * a[I_4 - 1, 2] * a[1, 1] * a[2, I_4 - 1])
-        return (inva,)
-
-    def _false_5(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_5, _false_5, (inva,))
-
-    def _true_6(_c):
-        inva, = _c
-        inva = inva.at[1, 0].set(leading * a[1, 2] * a[I_4 - 1, I_4 - 1] * a[2, 0])
-        return (inva,)
-
-    def _false_6(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_6, _false_6, (inva,))
-
-    def _true_7(_c):
-        inva, = _c
-        inva = inva.at[2, 0].set(-(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 0]))
-        return (inva,)
-
-    def _false_7(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_7, _false_7, (inva,))
-
-    def _true_8(_c):
-        inva, = _c
-        inva = inva.at[I_4 - 1, 0].set(leading * a[I_4 - 1, 2] * a[1, 1] * a[2, 0])
-        return (inva,)
-
-    def _false_8(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_8, _false_8, (inva,))
-
-    def _true_9(_c):
-        inva, = _c
-        inva = inva.at[0, 1].set(leading * a[0, 2] * a[I_4 - 1, I_4 - 1] * a[2, 1])
-        return (inva,)
-
-    def _false_9(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_9, _false_9, (inva,))
-
-    def _true_10(_c):
-        inva, = _c
-        inva = inva.at[1, 1].set(leading * a[I_4 - 1, I_4 - 1] * a[2, 2] * a[0, 0] - leading * a[I_4 - 1, I_4 - 1] * a[2, 0] * a[0, 2] - leading * a[I_4 - 1, 2] * a[0, 0] * a[2, I_4 - 1])
-        return (inva,)
-
-    def _false_10(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_10, _false_10, (inva,))
-
-    def _true_11(_c):
-        inva, = _c
-        inva = inva.at[2, 1].set(-(leading * a[0, 0] * a[I_4 - 1, I_4 - 1] * a[2, 1]))
-        return (inva,)
-
-    def _false_11(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_11, _false_11, (inva,))
-
-    def _true_12(_c):
-        inva, = _c
-        inva = inva.at[I_4 - 1, 1].set(leading * a[I_4 - 1, 2] * a[0, 0] * a[2, 1])
-        return (inva,)
-
-    def _false_12(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_12, _false_12, (inva,))
-
-    def _true_13(_c):
-        inva, = _c
-        inva = inva.at[0, 2].set(-(leading * a[0, 2] * a[1, 1] * a[I_4 - 1, I_4 - 1]))
-        return (inva,)
-
-    def _false_13(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_13, _false_13, (inva,))
-
-    def _true_14(_c):
-        inva, = _c
-        inva = inva.at[1, 2].set(-(leading * a[1, 2] * a[0, 0] * a[I_4 - 1, I_4 - 1]))
-        return (inva,)
-
-    def _false_14(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_14, _false_14, (inva,))
-
-    def _true_15(_c):
-        inva, = _c
-        inva = inva.at[2, 2].set(leading * a[1, 1] * a[0, 0] * a[I_4 - 1, I_4 - 1])
-        return (inva,)
-
-    def _false_15(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_15, _false_15, (inva,))
-
-    def _true_16(_c):
-        inva, = _c
-        inva = inva.at[I_4 - 1, 2].set(-(leading * a[I_4 - 1, 2] * a[0, 0] * a[1, 1]))
-        return (inva,)
-
-    def _false_16(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_16, _false_16, (inva,))
-
-    def _true_17(_c):
-        inva, = _c
-        inva = inva.at[0, I_4 - 1].set(leading * a[0, 2] * a[2, I_4 - 1] * a[1, 1])
-        return (inva,)
-
-    def _false_17(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_17, _false_17, (inva,))
-
-    def _true_18(_c):
-        inva, = _c
-        inva = inva.at[1, I_4 - 1].set(leading * a[1, 2] * a[2, I_4 - 1] * a[0, 0])
-        return (inva,)
-
-    def _false_18(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_18, _false_18, (inva,))
-
-    def _true_19(_c):
-        inva, = _c
-        inva = inva.at[2, I_4 - 1].set(-(leading * a[2, I_4 - 1] * a[0, 0] * a[1, 1]))
-        return (inva,)
-
-    def _false_19(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_19, _false_19, (inva,))
-
-    def _true_20(_c):
-        inva, = _c
-        inva = inva.at[I_4 - 1, I_4 - 1].set(leading * a[1, 1] * a[2, 2] * a[0, 0] - leading * a[1, 1] * a[2, 0] * a[0, 2] - leading * a[2, 1] * a[1, 2] * a[0, 0])
-        return (inva,)
-
-    def _false_20(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_20, _false_20, (inva,))
-
-    def _true_21(_c):
-        inva, = _c
-        inva = inva.at[...].set(invfactor * inva)
-        return (inva,)
-
-    def _false_21(_c):
-        inva, = _c
-        return (inva,)
-    inva, = lax.cond(jnp.logical_not(_ret), _true_21, _false_21, (inva,))
+        leading, inva = _c
+        return (leading, inva)
+    leading, inva = lax.cond(jnp.logical_not(_ret), _true_4, _false_4, (leading, inva))
     return (inva, flag)
 
 
@@ -2294,6 +4196,210 @@ def spaca_flat(p, c, x, inva, qflx_sun, qflx_sha, np_, canopystate_inst__htop_pa
     import elm_varpar_numpy as _elm_varpar
     _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
     return _spaca_flat_k(p, c, x, inva, qflx_sun, qflx_sha, np_, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__k_soil_root_patch, veg_pp__itype, elm_varpar__mxpft_nc, elm_varpar__nlevsoi)
+
+
+def _spacf_flat_k_impl(p, c, x, f, qflx_sun, qflx_sha, np_, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__k_soil_root_patch, soilstate_inst__smp_l_col, veg_pp__itype, veg_wf__qflx_tran_veg, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """L3609-L3688 subroutine (machine-translated)."""
+    tol_lai = np.float64('.001')
+    wtl = jnp.float64(0.0)
+    fsto1 = jnp.float64(0.0)
+    fsto2 = jnp.float64(0.0)
+    fx = jnp.float64(0.0)
+    fr = jnp.float64(0.0)
+    grav1 = jnp.float64(0.0)
+    grav2 = jnp.zeros((elm_varpar__nlevsoi,), dtype=np.float64)
+    temp = jnp.float64(0.0)
+    j = jnp.int32(0)
+    grav1 = canopystate_inst__htop_patch[p - 1] * F_1000P
+    grav2 = grav2.at[0:elm_varpar__nlevsoi].set(col_pp__z[c - 1, 1 - (-elm_varpar__nlevsno + 1):elm_varpar__nlevsoi - (-elm_varpar__nlevsno + 1) + 1] * F_1000P)
+    fsto1 = _plc_k_impl(x[SUN - 1], p, c, SUN, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    fsto2 = _plc_k_impl(x[SHA - 1], p, c, SHA, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    fx = _plc_k_impl(x[XYL - 1], p, c, XYL, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    fr = _plc_k_impl(x[ROOT - 1], p, c, ROOT, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+    f = f.at[SUN - 1].set(qflx_sun * fsto1 - canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx * (x[XYL - 1] - x[SUN - 1]))
+    f = f.at[SHA - 1].set(qflx_sha * fsto2 - canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx * (x[XYL - 1] - x[SHA - 1]))
+    f = f.at[XYL - 1].set(canopystate_inst__laisun_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SUN - 1] * fx * (x[XYL - 1] - x[SUN - 1]) + canopystate_inst__laisha_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, SHA - 1] * fx * (x[XYL - 1] - x[SHA - 1]) - canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr * (x[ROOT - 1] - x[XYL - 1] - grav1))
+    f = f.at[ROOT - 1].set(canopystate_inst__tsai_patch[p - 1] * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] / canopystate_inst__htop_patch[p - 1] * fr * (x[ROOT - 1] - x[XYL - 1] - grav1) + _f_vsum(soilstate_inst__k_soil_root_patch[p - 1, 0:elm_varpar__nlevsoi] * (x[ROOT - 1] + grav2[0:elm_varpar__nlevsoi])) - _f_vsum(soilstate_inst__k_soil_root_patch[p - 1, 0:elm_varpar__nlevsoi] * soilstate_inst__smp_l_col[c - 1, 0:elm_varpar__nlevsoi]))
+
+    def _true_1(_c):
+        f, = _c
+        f = f.at[SHA - 1].set(x[SHA - 1] - x[XYL - 1])
+        return (f,)
+
+    def _false_1(_c):
+        f, = _c
+        return (f,)
+    f, = lax.cond(canopystate_inst__laisha_patch[p - 1] < tol_lai, _true_1, _false_1, (f,))
+
+    def _true_2(_c):
+        f, = _c
+        f = f.at[SUN - 1].set(x[SUN - 1] - x[XYL - 1])
+        return (f,)
+
+    def _false_2(_c):
+        f, = _c
+        return (f,)
+    f, = lax.cond(canopystate_inst__laisun_patch[p - 1] < tol_lai, _true_2, _false_2, (f,))
+    return f
+
+
+_spacf_flat_k = jax.jit(_spacf_flat_k_impl, static_argnums=(0, 1, 6, 19, 20, 21, 22))
+
+
+def spacf_flat(p, c, x, f, qflx_sun, qflx_sha, np_, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__k_soil_root_patch, soilstate_inst__smp_l_col, veg_pp__itype, veg_wf__qflx_tran_veg, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """Host wrapper: state read from the validated numpy module."""
+    import columntype_numpy as _columntype
+    if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
+        _columntype.col_pp = _host._Record()
+    _columntype.col_pp.z = jnp.asarray(col_pp__z)
+    import photosynthesismod_numpy as _photosynthesismod
+    if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
+        _photosynthesismod.params_inst = _host._Record()
+    _photosynthesismod.params_inst.ck = jnp.asarray(params_inst__ck)
+    _photosynthesismod.params_inst.kmax = jnp.asarray(params_inst__kmax)
+    _photosynthesismod.params_inst.psi50 = jnp.asarray(params_inst__psi50)
+    import vegetationtype_numpy as _vegetationtype
+    if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
+        _vegetationtype.veg_pp = _host._Record()
+    _vegetationtype.veg_pp.itype = jnp.asarray(veg_pp__itype)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_wf', None), '__dict__'):
+        _vegetationdatatype.veg_wf = _host._Record()
+    _vegetationdatatype.veg_wf.qflx_tran_veg = jnp.asarray(veg_wf__qflx_tran_veg)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft_nc = jnp.asarray(elm_varpar__mxpft_nc)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevgrnd = jnp.asarray(elm_varpar__nlevgrnd)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsno = jnp.asarray(elm_varpar__nlevsno)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
+    return _spacf_flat_k(p, c, x, f, qflx_sun, qflx_sha, np_, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__k_soil_root_patch, soilstate_inst__smp_l_col, veg_pp__itype, veg_wf__qflx_tran_veg, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+
+
+def _getvegwp_flat_k_impl(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """L3691-L3789 subroutine (machine-translated)."""
+    soilflux = jnp.float64(0.0)
+    qflx_sun = jnp.float64(0.0)
+    qflx_sha = jnp.float64(0.0)
+    fx = jnp.float64(0.0)
+    fr = jnp.float64(0.0)
+    grav1 = jnp.float64(0.0)
+    grav2 = jnp.zeros((elm_varpar__nlevsoi,), dtype=np.float64)
+    j = jnp.int32(0)
+    havegs = False
+    grav1 = F_1000P * canopystate_inst__htop_patch[p - 1]
+    grav2 = grav2.at[0:elm_varpar__nlevsoi].set(F_1000P * col_pp__z[c - 1, 1 - (-elm_varpar__nlevsno + 1):elm_varpar__nlevsoi - (-elm_varpar__nlevsno + 1) + 1])
+    havegs = True
+    gs_mol_sun, gs_mol_sha, qflx_sun, qflx_sha = _getqflx_flat_k_impl(p, c, t, gb_mol, gs_mol_sun, gs_mol_sha, qflx_sun, qflx_sha, qsatl, qaf, havegs, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, top_as__pbot, top_as__rhobot, veg_es__thm, veg_ws__fdry, elm_varcon__rgas)
+
+    def _true_1(_c):
+        x, = _c
+        x = x.at[ROOT - 1].set(_f_vsum(soilstate_inst__smp_l_col[c - 1, 0:elm_varpar__nlevsoi] - grav2) / elm_varpar__nlevsoi)
+        return (x,)
+
+    def _false_1(_c):
+        x, = _c
+        x = x.at[ROOT - 1].set((_f_vsum(soilstate_inst__k_soil_root_patch[p - 1, 0:elm_varpar__nlevsoi] * (soilstate_inst__smp_l_col[c - 1, 0:elm_varpar__nlevsoi] - grav2)) - qflx_sun - qflx_sha) / _f_vsum(soilstate_inst__k_soil_root_patch[p - 1, 0:elm_varpar__nlevsoi]))
+        return (x,)
+    x, = lax.cond(abs(_f_vsum(soilstate_inst__k_soil_root_patch[p - 1, 0:elm_varpar__nlevsoi])) == 0.0, _true_1, _false_1, (x,))
+    fr = _plc_k_impl(x[ROOT - 1], p, c, ROOT, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+
+    def _true_2(_c):
+        x, = _c
+        x = x.at[XYL - 1].set(x[ROOT - 1] - grav1 - (qflx_sun + qflx_sha) / (fr * params_inst__kmax[veg_pp__itype[p - 1] - 0, ROOT - 1] / canopystate_inst__htop_patch[p - 1] * canopystate_inst__tsai_patch[p - 1]))
+        return (x,)
+
+    def _false_2(_c):
+        x, = _c
+        x = x.at[XYL - 1].set(x[ROOT - 1] - grav1)
+        return (x,)
+    x, = lax.cond(jnp.logical_and(canopystate_inst__tsai_patch[p - 1] > 0.0, fr > 0.0), _true_2, _false_2, (x,))
+    fx = _plc_k_impl(x[XYL - 1], p, c, XYL, VEG, params_inst__ck, params_inst__psi50, veg_pp__itype)
+
+    def _true_3(_c):
+        x, = _c
+        x = x.at[SHA - 1].set(x[XYL - 1] - qflx_sha / (fx * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] * canopystate_inst__laisha_patch[p - 1]))
+        return (x,)
+
+    def _false_3(_c):
+        x, = _c
+        x = x.at[SHA - 1].set(x[XYL - 1])
+        return (x,)
+    x, = lax.cond(jnp.logical_and(canopystate_inst__laisha_patch[p - 1] > 0.0, fx > 0.0), _true_3, _false_3, (x,))
+
+    def _true_4(_c):
+        x, = _c
+        x = x.at[SUN - 1].set(x[XYL - 1] - qflx_sun / (fx * params_inst__kmax[veg_pp__itype[p - 1] - 0, XYL - 1] * canopystate_inst__laisun_patch[p - 1]))
+        return (x,)
+
+    def _false_4(_c):
+        x, = _c
+        x = x.at[SUN - 1].set(x[XYL - 1])
+        return (x,)
+    x, = lax.cond(jnp.logical_and(canopystate_inst__laisun_patch[p - 1] > 0.0, fx > 0.0), _true_4, _false_4, (x,))
+    soilflux = jnp.float64(0.0)
+
+    def _body_6(j, _c):
+        soilflux, = _c
+
+        def _true_5(_c):
+            soilflux, = _c
+            soilflux = soilflux + soilstate_inst__k_soil_root_patch[p - 1, j - 1] * (soilstate_inst__smp_l_col[c - 1, j - 1] - x[ROOT - 1] - grav2[j - 1])
+            return (soilflux,)
+
+        def _false_5(_c):
+            soilflux, = _c
+            return (soilflux,)
+        soilflux, = lax.cond(j < elm_varpar__nlevsoi + 1, _true_5, _false_5, (soilflux,))
+        return (soilflux,)
+    soilflux, = lax.fori_loop(1, soilstate_inst__k_soil_root_patch.shape[1] + 1, _body_6, (soilflux,))
+    return (x, gs_mol_sun, gs_mol_sha, soilflux)
+
+
+_getvegwp_flat_k = jax.jit(_getvegwp_flat_k_impl, static_argnums=(0, 1, 2, 9, 32, 33, 34, 35, 36))
+
+
+def getvegwp_flat(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi):
+    """Host wrapper: state read from the validated numpy module."""
+    import columntype_numpy as _columntype
+    if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
+        _columntype.col_pp = _host._Record()
+    _columntype.col_pp.z = jnp.asarray(col_pp__z)
+    import photosynthesismod_numpy as _photosynthesismod
+    if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
+        _photosynthesismod.params_inst = _host._Record()
+    _photosynthesismod.params_inst.ck = jnp.asarray(params_inst__ck)
+    _photosynthesismod.params_inst.kmax = jnp.asarray(params_inst__kmax)
+    _photosynthesismod.params_inst.psi50 = jnp.asarray(params_inst__psi50)
+    import topounitdatatype_numpy as _topounitdatatype
+    if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
+        _topounitdatatype.top_as = _host._Record()
+    _topounitdatatype.top_as.pbot = jnp.asarray(top_as__pbot)
+    _topounitdatatype.top_as.rhobot = jnp.asarray(top_as__rhobot)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
+        _vegetationdatatype.veg_es = _host._Record()
+    _vegetationdatatype.veg_es.thm = jnp.asarray(veg_es__thm)
+    import vegetationtype_numpy as _vegetationtype
+    if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
+        _vegetationtype.veg_pp = _host._Record()
+    _vegetationtype.veg_pp.itype = jnp.asarray(veg_pp__itype)
+    import vegetationdatatype_numpy as _vegetationdatatype
+    if not hasattr(getattr(_vegetationdatatype, 'veg_ws', None), '__dict__'):
+        _vegetationdatatype.veg_ws = _host._Record()
+    _vegetationdatatype.veg_ws.fdry = jnp.asarray(veg_ws__fdry)
+    import elm_varcon_numpy as _elm_varcon
+    _elm_varcon.rgas = jnp.asarray(elm_varcon__rgas)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.mxpft_nc = jnp.asarray(elm_varpar__mxpft_nc)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevgrnd = jnp.asarray(elm_varpar__nlevgrnd)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsno = jnp.asarray(elm_varpar__nlevsno)
+    import elm_varpar_numpy as _elm_varpar
+    _elm_varpar.nlevsoi = jnp.asarray(elm_varpar__nlevsoi)
+    return _getvegwp_flat_k(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
 
 
 def _getqflx_flat_k_impl(p, c, t, gb_mol, gs_mol_sun, gs_mol_sha, qflx_sun, qflx_sha, qsatl, qaf, havegs, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, top_as__pbot, top_as__rhobot, veg_es__thm, veg_ws__fdry, elm_varcon__rgas):
@@ -2449,7 +4555,4 @@ getvegwp = _host.getvegwp
 getqflx = _host.getqflx
 
 
-photosynthesishydraulicstress_flat = _host.photosynthesishydraulicstress_flat
-
-
-_JAX_KERNELS = ['brent_flat', 'ci_func_flat', 'd1plc', 'fractionation_flat', 'ft', 'fth', 'fth25', 'getqflx_flat', 'hybrid_flat', 'photosynthesis_flat', 'photosynthesistotal_flat', 'plc', 'spaca_flat']
+_JAX_KERNELS = ['brent_flat', 'brent_phs_flat', 'calcstress_flat', 'ci_func_flat', 'ci_func_phs_flat', 'd1plc', 'fractionation_flat', 'ft', 'fth', 'fth25', 'getqflx_flat', 'getvegwp_flat', 'hybrid_flat', 'hybrid_phs_flat', 'photosynthesis_flat', 'photosynthesishydraulicstress_flat', 'photosynthesistotal_flat', 'plc', 'spaca_flat', 'spacf_flat']

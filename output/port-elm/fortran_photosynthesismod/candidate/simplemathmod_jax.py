@@ -437,7 +437,7 @@ def _matvec_acc_k_impl(start, end_, res, a, x):
     sum = jnp.float64(0.0)
     col = jnp.int32(0)
     row = jnp.int32(0)
-    transa = transa.at[...].set(jnp.asfortranarray(a.T))
+    transa = transa.at[...].set(jnp.asarray(a.T))
 
     def _body_1(col, _c):
         res, = _c

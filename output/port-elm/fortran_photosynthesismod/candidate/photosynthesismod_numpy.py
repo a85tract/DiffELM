@@ -196,6 +196,20 @@ def _f_vdot(a: Any, b: Any) -> Any:
     return np.dot(a, b)
 
 
+def _f_vsum(a: Any, axis: Any = None) -> Any:
+    """Fortran SUM accumulates in array element order; np.sum is pairwise
+    (eight partial sums past eight elements) and rounds differently. The
+    whole-array sum folds left over the elements in Fortran order; a DIM
+    reduction keeps NumPy's, which the ULP gate judges."""
+    if axis is None and _LIBM_STRICT:
+        flat = np.ravel(a, order="F")
+        s = flat.dtype.type(0) if flat.dtype.kind in "fc" else 0
+        for x in flat:
+            s = s + x
+        return s
+    return np.sum(a, axis=axis)
+
+
 def _fstr_eq(a: str, b: str) -> bool:
     """Fortran character equality: pad shorter operand with blanks."""
     return a.rstrip(" ") == b.rstrip(" ")
@@ -4356,7 +4370,7 @@ def photosynthesishydraulicstress(bounds, fn, filterp, esat_tv, eair, oair, cair
         froot_carbon[(p) - (bounds.begp)] = ((tlai[p - 1] / slatop[(ivt[p - 1]) - (0)]) * froot_leaf[(ivt[p - 1]) - (0)])
         croot_carbon[(p) - (bounds.begp)] = (((tlai[p - 1] / slatop[(ivt[p - 1]) - (0)]) * stem_leaf[(ivt[p - 1]) - (0)]) * croot_stem[(ivt[p - 1]) - (0)])
         for j in range(1, _elm_varpar.nlevsoi + 1):
-            root_biomass_density = (((c_to_b * froot_carbon[(p) - (bounds.begp)]) * rootfr[p - 1, j - 1]) / dz[c - 1, (j) - (- nlevsno + 1)])
+            root_biomass_density = (((c_to_b * froot_carbon[(p) - (bounds.begp)]) * rootfr[p - 1, j - 1]) / dz[c - 1, (j) - (- _elm_varpar.nlevsno + 1)])
             root_biomass_density = _f_max((c_to_b * 1.0), root_biomass_density)
             root_cross_sec_area = (_elm_varcon.rpi * (_veg.veg_vp.root_radius[(_vege.veg_pp.itype[p - 1]) - (0)] * _veg.veg_vp.root_radius[(_vege.veg_pp.itype[p - 1]) - (0)]))
             root_length_density = (root_biomass_density / ((_veg.veg_vp.root_density[(_vege.veg_pp.itype[p - 1]) - (0)] * root_cross_sec_area)))
@@ -4365,7 +4379,7 @@ def photosynthesishydraulicstress(bounds, fn, filterp, esat_tv, eair, oair, cair
             r_soil = _f_sqrt((1.0 / ((_elm_varcon.rpi * root_length_density))))
             soil_conductance = (_f_min(hksat[c - 1, j - 1], hk_l[c - 1, j - 1]) / ((F32_1PE3 * r_soil)))
             fs[j - 1] = plc(smp[c - 1, j - 1], p, c, ROOT, VEG)
-            root_conductance = ((((fs[j - 1] * rai[j - 1]) * params_inst.krmax[(_vege.veg_pp.itype[p - 1]) - (0)])) / ((croot_average_length + z[c - 1, (j) - (- nlevsno + 1)])))
+            root_conductance = ((((fs[j - 1] * rai[j - 1]) * params_inst.krmax[(_vege.veg_pp.itype[p - 1]) - (0)])) / ((croot_average_length + z[c - 1, (j) - (- _elm_varpar.nlevsno + 1)])))
             soil_conductance = _f_max(soil_conductance, F_1PEM16)
             root_conductance = _f_max(root_conductance, F_1PEM16)
             root_conductance_patch[p - 1, j - 1] = root_conductance
@@ -4686,7 +4700,7 @@ def photosynthesishydraulicstress(bounds, fn, filterp, esat_tv, eair, oair, cair
                 if (abs((gs_mol_sha[p - 1, iv - 1] - gs_mol_err)) > F_1PEM01):
                     pass  # write(iulog,...) log — no dataflow
                     pass  # write(iulog,...) log — no dataflow
-    grav2[0:_elm_varpar.nlevsoi] = (z[c - 1, (1) - (- nlevsno + 1):(_elm_varpar.nlevsoi) - (- nlevsno + 1) + 1] * F_1000P)
+    grav2[0:_elm_varpar.nlevsoi] = (z[c - 1, (1) - (- _elm_varpar.nlevsno + 1):(_elm_varpar.nlevsoi) - (- _elm_varpar.nlevsno + 1) + 1] * F_1000P)
     for f in range(1, fn + 1):
         p = filterp[f - 1]
         psncan_sun = 0.0
@@ -5212,7 +5226,7 @@ def calcstress(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, atm2lnd_i
         while True:
             iter = (iter + 1)
             _f_copy_out(f, spacf(p, c, x, f, qflx_sun, qflx_sha, atm2lnd_inst, canopystate_inst, soilstate_inst))
-            if (_f_sqrt(np.sum((f * f))) < (tolf * ((qflx_sun + qflx_sha)))):
+            if (_f_sqrt(_f_vsum((f * f))) < (tolf * ((qflx_sun + qflx_sha)))):
                 flag = False
                 break
             if (iter > itmax):
@@ -5227,7 +5241,7 @@ def calcstress(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, atm2lnd_i
             if (np.max(np.abs(dx)) > F_50000P):
                 dx[...] = ((F_50000P * dx) / np.max(np.abs(dx)))
             x[...] = (x + dx)
-            if (_f_sqrt(np.sum((dx * dx))) < toldx):
+            if (_f_sqrt(_f_vsum((dx * dx))) < toldx):
                 break
     else:
         flag = True
@@ -5316,7 +5330,7 @@ def spaca(p, c, x, inva, qflx_sun, qflx_sha, atm2lnd_inst, canopystate_inst, soi
     a[2, 2] = (((((-(((laisun[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SUN - 1]) * dfx) * ((x[XYL - 1] - x[SUN - 1])))) - ((laisun[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SUN - 1]) * fx)) - (((laisha[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SHA - 1]) * dfx) * ((x[XYL - 1] - x[SHA - 1])))) - ((laisha[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SHA - 1]) * fx)) - (((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr))
     a[2, I_4 - 1] = (((((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * dfr) * (((x[ROOT - 1] - x[XYL - 1]) - grav1))) + (((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr))
     a[I_4 - 1, 2] = (((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr)
-    a[I_4 - 1, I_4 - 1] = (((-(((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr)) - ((((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * dfr) * (((x[ROOT - 1] - x[XYL - 1]) - grav1)))) - np.sum(k_soil_root[p - 1, 0:_elm_varpar.nlevsoi]))
+    a[I_4 - 1, I_4 - 1] = (((-(((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr)) - ((((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * dfr) * (((x[ROOT - 1] - x[XYL - 1]) - grav1)))) - _f_vsum(k_soil_root[p - 1, 0:_elm_varpar.nlevsoi]))
     if (laisha[p - 1] <= tol_lai):
         a[1, 1] = (-1.0)
         a[1, 2] = 1.0
@@ -5374,7 +5388,7 @@ def spacf(p, c, x, f, qflx_sun, qflx_sha, atm2lnd_inst, canopystate_inst, soilst
     qflx_tran_veg = _vegetationdatatype.veg_wf.qflx_tran_veg
     z = _columntype.col_pp.z
     grav1 = (htop[p - 1] * F_1000P)
-    grav2[0:_elm_varpar.nlevsoi] = (z[c - 1, (1) - (- nlevsno + 1):(_elm_varpar.nlevsoi) - (- nlevsno + 1) + 1] * F_1000P)
+    grav2[0:_elm_varpar.nlevsoi] = (z[c - 1, (1) - (- _elm_varpar.nlevsno + 1):(_elm_varpar.nlevsoi) - (- _elm_varpar.nlevsno + 1) + 1] * F_1000P)
     fsto1 = plc(x[SUN - 1], p, c, SUN, VEG)
     fsto2 = plc(x[SHA - 1], p, c, SHA, VEG)
     fx = plc(x[XYL - 1], p, c, XYL, VEG)
@@ -5382,7 +5396,7 @@ def spacf(p, c, x, f, qflx_sun, qflx_sha, atm2lnd_inst, canopystate_inst, soilst
     f[SUN - 1] = ((qflx_sun * fsto1) - (((laisun[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SUN - 1]) * fx) * ((x[XYL - 1] - x[SUN - 1]))))
     f[SHA - 1] = ((qflx_sha * fsto2) - (((laisha[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SHA - 1]) * fx) * ((x[XYL - 1] - x[SHA - 1]))))
     f[XYL - 1] = (((((laisun[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SUN - 1]) * fx) * ((x[XYL - 1] - x[SUN - 1]))) + (((laisha[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), SHA - 1]) * fx) * ((x[XYL - 1] - x[SHA - 1])))) - ((((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr) * (((x[ROOT - 1] - x[XYL - 1]) - grav1))))
-    f[ROOT - 1] = ((((((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr) * (((x[ROOT - 1] - x[XYL - 1]) - grav1))) + np.sum((k_soil_root[p - 1, 0:_elm_varpar.nlevsoi] * ((x[ROOT - 1] + grav2[0:_elm_varpar.nlevsoi]))))) - np.sum((k_soil_root[p - 1, 0:_elm_varpar.nlevsoi] * smp[c - 1, 0:_elm_varpar.nlevsoi])))
+    f[ROOT - 1] = ((((((tsai[p - 1] * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), XYL - 1]) / htop[p - 1]) * fr) * (((x[ROOT - 1] - x[XYL - 1]) - grav1))) + _f_vsum((k_soil_root[p - 1, 0:_elm_varpar.nlevsoi] * ((x[ROOT - 1] + grav2[0:_elm_varpar.nlevsoi]))))) - _f_vsum((k_soil_root[p - 1, 0:_elm_varpar.nlevsoi] * smp[c - 1, 0:_elm_varpar.nlevsoi])))
     if (laisha[p - 1] < tol_lai):
         f[SHA - 1] = (x[SHA - 1] - x[XYL - 1])
     if (laisun[p - 1] < tol_lai):
@@ -5415,13 +5429,13 @@ def getvegwp(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, atm2lnd_ins
     sucsat = soilstate_inst.sucsat_col
     z = _columntype.col_pp.z
     grav1 = (F_1000P * htop[p - 1])
-    grav2[0:_elm_varpar.nlevsoi] = (F_1000P * z[c - 1, (1) - (- nlevsno + 1):(_elm_varpar.nlevsoi) - (- nlevsno + 1) + 1])
+    grav2[0:_elm_varpar.nlevsoi] = (F_1000P * z[c - 1, (1) - (- _elm_varpar.nlevsno + 1):(_elm_varpar.nlevsoi) - (- _elm_varpar.nlevsno + 1) + 1])
     havegs = True
     gs_mol_sun, gs_mol_sha, qflx_sun, qflx_sha = getqflx(p, c, t, gb_mol, gs_mol_sun, gs_mol_sha, qflx_sun, qflx_sha, qsatl, qaf, havegs, atm2lnd_inst, canopystate_inst)
-    if (abs(np.sum(k_soil_root[p - 1, 0:_elm_varpar.nlevsoi])) == 0.0):
-        x[ROOT - 1] = (np.sum((smp[c - 1, 0:_elm_varpar.nlevsoi] - grav2)) / _elm_varpar.nlevsoi)
+    if (abs(_f_vsum(k_soil_root[p - 1, 0:_elm_varpar.nlevsoi])) == 0.0):
+        x[ROOT - 1] = (_f_vsum((smp[c - 1, 0:_elm_varpar.nlevsoi] - grav2)) / _elm_varpar.nlevsoi)
     else:
-        x[ROOT - 1] = ((((np.sum((k_soil_root[p - 1, 0:_elm_varpar.nlevsoi] * ((smp[c - 1, 0:_elm_varpar.nlevsoi] - grav2)))) - qflx_sun) - qflx_sha)) / np.sum(k_soil_root[p - 1, 0:_elm_varpar.nlevsoi]))
+        x[ROOT - 1] = ((((_f_vsum((k_soil_root[p - 1, 0:_elm_varpar.nlevsoi] * ((smp[c - 1, 0:_elm_varpar.nlevsoi] - grav2)))) - qflx_sun) - qflx_sha)) / _f_vsum(k_soil_root[p - 1, 0:_elm_varpar.nlevsoi]))
     fr = plc(x[ROOT - 1], p, c, ROOT, VEG)
     if (((tsai[p - 1] > 0.0)) and ((fr > 0.0))):
         x[XYL - 1] = ((x[ROOT - 1] - grav1) - (((qflx_sun + qflx_sha)) / ((((fr * params_inst.kmax[(_vege.veg_pp.itype[p - 1]) - (0), ROOT - 1]) / htop[p - 1]) * tsai[p - 1]))))

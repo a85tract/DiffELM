@@ -1,0 +1,28 @@
+ci_func_phs: captured 3 call(s) from dump 0012
+call 0: numpy returns 8 value(s), jax returns 14
+   out[0] max ULP 1  numpy=[-189081.34712819 -187760.96105358 -187249.64501231   -6794.97589308]  jax=[-189081.34712819 -187760.96105358 -187249.64501231   -6794.97589308]
+   out[1] max ULP 0  numpy=[-0.05820411]  jax=[-0.05820411]
+   out[2] max ULP 0  numpy=[0.33880134]  jax=[0.33880134]
+   out[3] max ULP 2  numpy=[0.77338391]  jax=[0.77338391]
+   out[4] max ULP 0  numpy=[0.79417706]  jax=[0.79417706]
+   out[5] max ULP 2  numpy=[158011.23466452]  jax=[158011.23466452]
+   out[6] max ULP 0  numpy=[49119.64798043]  jax=[49119.64798043]
+   out[7] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 1: numpy returns 8 value(s), jax returns 14
+   out[0] max ULP 1  numpy=[-198461.67204903 -197198.5939141  -196575.65525272   -6882.58990141]  jax=[-198461.67204903 -197198.5939141  -196575.65525272   -6882.58990141]
+   out[1] max ULP 1024  numpy=[-0.01344358]  jax=[-0.01344358]
+   out[2] max ULP 128  numpy=[0.06490247]  jax=[0.06490247]
+   out[3] max ULP 1  numpy=[0.73239757]  jax=[0.73239757]
+   out[4] max ULP 0  numpy=[0.75477787]  jax=[0.75477787]
+   out[5] max ULP 6  numpy=[150387.3693587]  jax=[150387.3693587]
+   out[6] max ULP 0  numpy=[48598.50972121]  jax=[48598.50972121]
+   out[7] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 2: numpy returns 8 value(s), jax returns 14
+   out[0] max ULP 3  numpy=[-200382.15428918 -199141.66759321 -198491.33062471   -6900.5868784 ]  jax=[-200382.15428918 -199141.66759321 -198491.33062471   -6900.5868784 ]
+   out[1] max ULP 0  numpy=[-0.00292847]  jax=[-0.00292847]
+   out[2] max ULP 1024  numpy=[0.01425586]  jax=[0.01425586]
+   out[3] max ULP 1  numpy=[0.72366833]  jax=[0.72366833]
+   out[4] max ULP 1  numpy=[0.74613185]  jax=[0.74613185]
+   out[5] max ULP 0  numpy=[148747.1156821]  jax=[148747.1156821]
+   out[6] max ULP 1  numpy=[48488.24882218]  jax=[48488.24882218]
+   out[7] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'

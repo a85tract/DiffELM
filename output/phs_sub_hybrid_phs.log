@@ -1,0 +1,25 @@
+hybrid_phs: captured 2 call(s) from dump 0002
+call 0: numpy returns 11 value(s), jax returns 16
+   out[0] max ULP 18974256222880  numpy=[27.3375257]  jax=[27.2701156]
+   out[1] max ULP 110432853224145  numpy=[28.43162709]  jax=[28.8239634]
+   out[2] max ULP 2438011366533814  numpy=[0.72932636]  jax=[1.]
+   out[3] max ULP 2243001994281887  numpy=[0.75097675]  jax=[1.]
+   out[4] max ULP 1634142662932101  numpy=[150099.30292231]  jax=[197659.11392641]
+   out[5] max ULP 212137224972734  numpy=[49281.98403703]  jax=[50825.48549432]
+   out[6] max ULP 9007199254740992  numpy=[4.]  jax=[1.]
+   out[7] max ULP 4503599627370496  numpy=[1.]  jax=[2.]
+   out[8] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+   out[9] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+   out[10] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 1: numpy returns 11 value(s), jax returns 16
+   out[0] max ULP 216728946504  numpy=[27.28467013]  jax=[27.28544011]
+   out[1] max ULP 1416999815268  numpy=[28.27797242]  jax=[28.28300662]
+   out[2] max ULP 27692409091989  numpy=[0.99692552]  jax=[1.]
+   out[3] max ULP 25451211089572  numpy=[0.99717435]  jax=[1.]
+   out[4] max ULP 22294840773561  numpy=[124246.12240683]  jax=[124570.5550398]
+   out[5] max ULP 5639163816602  numpy=[57180.23635466]  jax=[57221.26667157]
+   out[6] max ULP 4503599627370496  numpy=[2.]  jax=[1.]
+   out[7] max ULP 4503599627370496  numpy=[1.]  jax=[2.]
+   out[8] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+   out[9] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+   out[10] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'

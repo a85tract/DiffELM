@@ -1,0 +1,28 @@
+ci_func_phs: captured 3 call(s) from dump 0002
+call 0: numpy returns 8 value(s), jax returns 14
+   out[0] max ULP 0  numpy=[-170099.16349059 -169180.04352405 -168730.40469347   -6609.66476909]  jax=[-170099.16349059 -169180.04352405 -168730.40469347   -6609.66476909]
+   out[1] max ULP 8  numpy=[-2.14727649]  jax=[-2.14727649]
+   out[2] max ULP 0  numpy=[-3.77092694]  jax=[-3.77092694]
+   out[3] max ULP 0  numpy=[1.]  jax=[1.]
+   out[4] max ULP 0  numpy=[1.]  jax=[1.]
+   out[5] max ULP 2  numpy=[182328.70071502]  jax=[182328.70071502]
+   out[6] max ULP 0  numpy=[47270.69544765]  jax=[47270.69544765]
+   out[7] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 1: numpy returns 8 value(s), jax returns 14
+   out[0] max ULP 0  numpy=[-170099.16349059 -169180.04352405 -168730.40469347   -6609.66476909]  jax=[-170099.16349059 -169180.04352405 -168730.40469347   -6609.66476909]
+   out[1] max ULP 0  numpy=[-2.40786208]  jax=[-2.40786208]
+   out[2] max ULP 2  numpy=[-4.03409895]  jax=[-4.03409895]
+   out[3] max ULP 0  numpy=[1.]  jax=[1.]
+   out[4] max ULP 0  numpy=[1.]  jax=[1.]
+   out[5] max ULP 0  numpy=[180406.25924145]  jax=[180406.25924145]
+   out[6] max ULP 1  numpy=[46998.22789027]  jax=[46998.22789027]
+   out[7] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'
+call 2: numpy returns 8 value(s), jax returns 14
+   out[0] max ULP 0  numpy=[-170099.16349059 -169180.04352405 -168730.40469347   -6609.66476909]  jax=[-170099.16349059 -169180.04352405 -168730.40469347   -6609.66476909]
+   out[1] max ULP 2048  numpy=[-0.00598731]  jax=[-0.00598731]
+   out[2] max ULP 256  numpy=[-0.02596142]  jax=[-0.02596142]
+   out[3] max ULP 0  numpy=[1.]  jax=[1.]
+   out[4] max ULP 0  numpy=[1.]  jax=[1.]
+   out[5] max ULP 1  numpy=[197612.77722247]  jax=[197612.77722247]
+   out[6] max ULP 1  numpy=[50801.65592511]  jax=[50801.65592511]
+   out[7] incomparable: _Record vs ArrayImpl: float() argument must be a string or a real number, not '_Record'

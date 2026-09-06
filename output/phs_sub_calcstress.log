@@ -1,0 +1,15 @@
+calcstress: captured 2 call(s) from dump 0002
+call 0: numpy returns 3 value(s), jax returns 4
+   out[0] max ULP 1  numpy=[-188091.94569997 -186808.25669212 -186301.90554599   -6774.73048655]  jax=[-188091.94569997 -186808.25669212 -186301.90554599   -6774.73048655]
+   out[1] max ULP 0  numpy=[0.77788555]  jax=[0.77788555]
+   out[2] max ULP 0  numpy=[0.79785235]  jax=[0.79785235]
+Traceback (most recent call last):
+  File "/Users/yueqichen/agent/recast-elm/case/phs_subkernels.py", line 86, in <module>
+    rj = jfn(*fa)
+         ^^^^^^^^
+  File "/Users/yueqichen/agent/recast-elm/output/port-elm/fortran_photosynthesismod/candidate/photosynthesismod_jax.py", line 4133, in calcstress_flat
+    return _calcstress_flat_k(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Non-hashable static arguments are not supported. An error occurred while trying to hash an object of type <class 'jaxlib._jax.ArrayImpl'>, 8314.467591. The error was:
+TypeError: unhashable type: 'jaxlib._jax.ArrayImpl'
+

@@ -1,0 +1,275 @@
+Python 3.10 is recommended to run CIME. You have 3.9.
+Did not find an alias or longname compset match for 2000_DATM%QIA_ELM%SP_SICE_SOCN_SROF_SGLC_SWAV 
+Automatically adding SIAC to compset
+Automatically adding SESP to compset
+Compset forcing is 
+Com forcing is present day:
+ATM component is  Data driven ATM  QIAN data set 
+LND component is ELM with :Satellite phenology :
+ICE component is Stub ice component
+OCN component is Stub ocn component
+ROF component is Stub river component
+GLC component is Stub glacier (land ice) component
+WAV component is Stub wave component
+IAC component is Stub iac component
+ESP component is Stub external system processing (ESP) component
+Pes     specification file is /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/config_pes.xml
+Machine is recast-mac
+Pes setting: grid match    is l%1x1 
+Pes setting: grid          is a%1x1_brazil_l%1x1_brazil_oi%null_r%null_g%null_w%null_z%null_m%reg 
+Pes setting: compset       is 2000_DATM%QIA_ELM%SP_SICE_SOCN_SROF_SGLC_SWAV_SIAC_SESP 
+Pes setting: tasks       is {'NTASKS_ATM': 1, 'NTASKS_LND': 1, 'NTASKS_ROF': 1, 'NTASKS_ICE': 1, 'NTASKS_OCN': 1, 'NTASKS_GLC': 1, 'NTASKS_WAV': 1, 'NTASKS_CPL': 1} 
+Pes setting: threads     is {} 
+Pes setting: rootpe      is {} 
+Pes setting: pstrid      is {} 
+Pes setting: excl_stride is {} 
+Pes other settings: {}
+Pes other settings append: {}
+Pes comments: none
+setting additional fields from config_pes: {}, append {}
+ Compset is: 2000_DATM%QIA_ELM%SP_SICE_SOCN_SROF_SGLC_SWAV_SIAC_SESP 
+ Grid is: a%1x1_brazil_l%1x1_brazil_oi%null_r%null_g%null_w%null_z%null_m%reg 
+ Components in compset are: ['datm', 'elm', 'sice', 'socn', 'srof', 'sglc', 'swav', 'siac', 'sesp'] 
+No project info available
+No charge_account info available, using value from PROJECT
+e3sm model version found: e508436e45
+Batch_system_type is none
+ Creating Case directory /Users/yueqichen/agent/e3sm/cases/brazil_sp_phs
+Python 3.10 is recommended to run CIME. You have 3.9.
+Python 3.10 is recommended to run CIME. You have 3.9.
+Python 3.10 is recommended to run CIME. You have 3.9.
+Python 3.10 is recommended to run CIME. You have 3.9.
+Python 3.10 is recommended to run CIME. You have 3.9.
+Creating batch scripts
+Writing case.build script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.case.build
+Creating file .case.build
+Writing case.run script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.case.run
+Creating file .case.run
+Writing case.post_run_io script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.post_run_io
+Creating file .case.post_run_io
+Writing case.st_archive script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.st_archive
+Creating file case.st_archive
+Creating file .case.run.sh
+Creating user_nl_xxx files for components and cpl
+If an old case build already exists, might want to run 'case.build --clean' before building
+Generating component namelists as part of setup
+  2026-09-05 15:25:00 atm 
+Create namelist for component datm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+  2026-09-05 15:25:00 lnd 
+Create namelist for component elm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+  2026-09-05 15:25:00 ice 
+Create namelist for component sice
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+  2026-09-05 15:25:00 ocn 
+Create namelist for component socn
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+  2026-09-05 15:25:00 rof 
+Create namelist for component srof
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+  2026-09-05 15:25:00 glc 
+Create namelist for component sglc
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+  2026-09-05 15:25:00 wav 
+Create namelist for component swav
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+  2026-09-05 15:25:00 iac 
+Create namelist for component siac
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+  2026-09-05 15:25:00 esp 
+Create namelist for component sesp
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+  2026-09-05 15:25:00 cpl 
+Create namelist for component drv
+   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+You can now run './preview_run' to get more info on how your case will be run
+Python 3.10 is recommended to run CIME. You have 3.9.
+  2026-09-05 15:25:02 atm 
+Create namelist for component datm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+  2026-09-05 15:25:02 lnd 
+Create namelist for component elm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+  2026-09-05 15:25:02 ice 
+Create namelist for component sice
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+  2026-09-05 15:25:02 ocn 
+Create namelist for component socn
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+  2026-09-05 15:25:02 rof 
+Create namelist for component srof
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+  2026-09-05 15:25:02 glc 
+Create namelist for component sglc
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+  2026-09-05 15:25:02 wav 
+Create namelist for component swav
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+  2026-09-05 15:25:02 iac 
+Create namelist for component siac
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+  2026-09-05 15:25:02 esp 
+Create namelist for component sesp
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+  2026-09-05 15:25:02 cpl 
+Create namelist for component drv
+   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+fetched into /Users/yueqichen/agent/e3sm/inputdata
+Python 3.10 is recommended to run CIME. You have 3.9.
+Loading input file list: 'Buildconf/cpl.input_data_list'
+Loading input file list: 'Buildconf/datm.input_data_list'
+Loading input file list: 'Buildconf/elm.input_data_list'
+Model elm no file specified for finidat
+Python 3.10 is recommended to run CIME. You have 3.9.
+Building case in directory /Users/yueqichen/agent/e3sm/cases/brazil_sp_phs
+sharedlib_only is False
+model_only is False
+Generating component namelists as part of build
+  2026-09-05 15:25:04 atm 
+Create namelist for component datm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+  2026-09-05 15:25:04 lnd 
+Create namelist for component elm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+  2026-09-05 15:25:04 ice 
+Create namelist for component sice
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+  2026-09-05 15:25:04 ocn 
+Create namelist for component socn
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+  2026-09-05 15:25:04 rof 
+Create namelist for component srof
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+  2026-09-05 15:25:04 glc 
+Create namelist for component sglc
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+  2026-09-05 15:25:04 wav 
+Create namelist for component swav
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+  2026-09-05 15:25:04 iac 
+Create namelist for component siac
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+  2026-09-05 15:25:04 esp 
+Create namelist for component sesp
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+  2026-09-05 15:25:04 cpl 
+Create namelist for component drv
+   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+libs from case_support_libraries []
+The model is using a deprecated method of determining support libraries, please migrate to 'CASE_SUPPORT_LIBRARIES' variable.
+Building gptl with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/gptl.bldlog.260905-152504
+   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.gptl
+Component gptl build complete with 2 warnings
+Building mct with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/mct.bldlog.260905-152504
+   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.mct
+Component mct build complete with 48 warnings
+Building spio with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/spio.bldlog.260905-152504
+   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.spio
+Building csm_share with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/csm_share.bldlog.260905-152504
+   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.csm_share
+Configuring full e3sm model with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/e3sm.bldlog.260905-152504
+   Calling cmake directly, see top of log file for specific call
+Building e3sm model with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/e3sm.bldlog.260905-152504
+   Calling make, see top of log file for specific call
+Total build time: 119.747486 seconds
+MODEL BUILD HAS FINISHED SUCCESSFULLY
+Python 3.10 is recommended to run CIME. You have 3.9.
+Python 3.10 is recommended to run CIME. You have 3.9.
+  2026-09-05 15:27:04 atm 
+Create namelist for component datm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+  2026-09-05 15:27:04 lnd 
+Create namelist for component elm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+  2026-09-05 15:27:05 ice 
+Create namelist for component sice
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+  2026-09-05 15:27:05 ocn 
+Create namelist for component socn
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+  2026-09-05 15:27:05 rof 
+Create namelist for component srof
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+  2026-09-05 15:27:05 glc 
+Create namelist for component sglc
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+  2026-09-05 15:27:05 wav 
+Create namelist for component swav
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+  2026-09-05 15:27:05 iac 
+Create namelist for component siac
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+  2026-09-05 15:27:05 esp 
+Create namelist for component sesp
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+  2026-09-05 15:27:05 cpl 
+Create namelist for component drv
+   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+Checking that inputdata is available as part of case submission
+Loading input file list: 'Buildconf/cpl.input_data_list'
+Loading input file list: 'Buildconf/datm.input_data_list'
+Loading input file list: 'Buildconf/elm.input_data_list'
+Model elm no file specified for finidat
+Check case OK
+submit_jobs case.build
+Submit job case.run
+Starting job script case.run
+2026-09-05 15:27:05 CASE.RUN BEGINS HERE
+2026-09-05 15:27:05 RUN_MODEL BEGINS HERE
+2026-09-05 15:27:05 PRE_RUN_CHECK BEGINS HERE
+2026-09-05 15:27:05 NAMELIST CREATION BEGINS HERE
+Generating namelists for /Users/yueqichen/agent/e3sm/cases/brazil_sp_phs
+  2026-09-05 15:27:05 atm 
+Create namelist for component datm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+  2026-09-05 15:27:05 lnd 
+Create namelist for component elm
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+  2026-09-05 15:27:05 ice 
+Create namelist for component sice
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+  2026-09-05 15:27:05 ocn 
+Create namelist for component socn
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+  2026-09-05 15:27:05 rof 
+Create namelist for component srof
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+  2026-09-05 15:27:05 glc 
+Create namelist for component sglc
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+  2026-09-05 15:27:05 wav 
+Create namelist for component swav
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+  2026-09-05 15:27:05 iac 
+Create namelist for component siac
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+  2026-09-05 15:27:05 esp 
+Create namelist for component sesp
+   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+  2026-09-05 15:27:05 cpl 
+Create namelist for component drv
+   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+2026-09-05 15:27:05 NAMELIST CREATION HAS FINISHED
+-------------------------------------------------------------------------
+ - Prestage required restarts into /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/run
+ - Case input data directory (DIN_LOC_ROOT) is /Users/yueqichen/agent/e3sm/inputdata 
+ - Checking for required input datasets in DIN_LOC_ROOT
+-------------------------------------------------------------------------
+2026-09-05 15:27:05 PRE_RUN_CHECK HAS FINISHED
+run command is mpirun  -np 1 /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/e3sm.exe   >> e3sm.log.$LID 2>&1  
+2026-09-05 15:27:05 SAVE_PRERUN_PROVENANCE BEGINS HERE
+Starting job script case.build
+Starting job script case.run
+Starting job script case.post_run_io
+Starting job script case.st_archive
+2026-09-05 15:27:05 SAVE_PRERUN_PROVENANCE HAS FINISHED
+2026-09-05 15:27:05 MODEL EXECUTION BEGINS HERE
+2026-09-05 15:27:06 MODEL EXECUTION HAS FINISHED
+Exception from case_run: ERROR: RUN FAIL: Command 'mpirun  -np 1 /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/bld/e3sm.exe   >> e3sm.log.$LID 2>&1 ' failed
+See log file for details: /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/run/e3sm.log.260905-152705
+Submitted job case.run with id None
+Python 3.10 is recommended to run CIME. You have 3.9.
+Python 3.10 is recommended to run CIME. You have 3.9.
+ERROR: CONTINUE_RUN is true but this case does not appear to have restart files staged in /Users/yueqichen/agent/e3sm/scratch/brazil_sp_phs/run rpointer.drv
+create.sh exit=1
