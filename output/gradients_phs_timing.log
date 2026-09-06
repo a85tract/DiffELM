@@ -1,0 +1,17 @@
+numpy anchor, one call: 0.0 s
+numpy anchor, second call: 0.0 s
+jax kernel, first call (compile+run): 4.4 s
+jax kernel, second call: 0.0 s
+real inputs: 125
+jax.jvp, first (compile+run): 142.5 s
+jax.jvp, second input: 146.0 s
+E0905 23:06:47.409668 52688937 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit__photosynthesishydraulicstress_flat_k_impl for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E0905 23:08:16.129427 52688934 slow_operation_alarm.cc:140] The operation took 3m28.726622s
+
+********************************
+[Compiling module jit__photosynthesishydraulicstress_flat_k_impl for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+jax.grad over all inputs, first (compile+run): 1539.9 s

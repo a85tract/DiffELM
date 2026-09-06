@@ -15,7 +15,7 @@ Python is generated, and the evidence says where it agrees with the Fortran.
 | **The generated NumPy** | `output/translate-elm/fortran_photosynthesismod/candidate/*_numpy.py` |
 | **The generated JAX** | `output/port-elm/fortran_photosynthesismod/candidate/*_jax.py`; the routines as kernels are `photosynthesis_flat` and `photosynthesishydraulicstress_flat` in `photosynthesismod_jax.py` |
 | The plan | `output/fortran_photosynthesismod.plans.json` |
-| The recordings | `output/recorded/` (segment's first step, model 0002-07-01 00:30), `output/recorded.noon/` (step 17553, local noon), `output/recorded.day15/` (step 18193, 0002-07-15 00:30), `output/recorded.noon.total/` (step 17553 again, `PhotosynthesisTotal` probed beside `Photosynthesis`), `output/recorded.phs.noon/` and `output/recorded.phs.day15/` (the sibling case `brazil_sp_phs` under `use_hydrstress = .true.`, steps 17553 and 18193, `PhotosynthesisHydraulicStress` probed); 96 calls per probe, `RECORDING.md` in each names the case, compiler and window |
+| The recordings | `output/recorded/` (segment's first step, model 0002-07-01 00:30), `output/recorded.noon/` (step 17553, local noon), `output/recorded.day15/` (step 18193, 0002-07-15 00:30), `output/recorded.noon.total/` (step 17553 again, `PhotosynthesisTotal` probed beside `Photosynthesis`), `output/recorded.phs.noon/` and `output/recorded.phs.day15/` (the sibling case `brazil_sp_phs` under `use_hydrstress = .true.`, steps 17553 and 18193, `PhotosynthesisHydraulicStress` probed), `output/recorded.bgc.noon/` (the sibling case `brazil_bgc` under CN/ECA, `nu_com_leaf_physiology` true, step 175233 of a cold-start column held in accelerated decomposition; `Photosynthesis` probed); 96 calls per probe, `RECORDING.md` in each names the case, compiler and window |
 | The evidence | `output/evidence/fortran_photosynthesismod/*.json`, one file per gate verdict |
 | The gate logs | `output/gate_*.log`, `output/record*.log`, `output/gradients*.log` |
 
@@ -25,12 +25,12 @@ Python is generated, and the evidence says where it agrees with the Fortran.
 (GPP) with its Rubisco-, RuBP- and product-limited twins, called once per
 model step; the C13/C14 fields are untouched under `use_cn = .false.`.
 
-| gate | day 1 | noon | day 15 | noon + `PhotosynthesisTotal` | `brazil_sp_phs` noon (`PhotosynthesisHydraulicStress`) | `brazil_sp_phs` day 15 |
-|---|---|---|---|---|---|---|
-| `static.rwset` | 93 blocks match | 93 | 93 | 93 | 93 | 93 |
-| `differential.bitexact` (NumPy, 42 outputs x 96 calls x 32 patches; the canopy sums add 11 x 96 x 32; the hydraulic-stress routine has 50 outputs x 96 x 32 plus its per-layer arrays) | 129,024 points, 0 ULP | 129,024, 0 ULP | 129,024, 0 ULP | 162,816, 0 ULP, both routines | 267,264, 0 ULP | 267,264, 0 ULP |
-| `differential.tolerance` (JAX kernel, gate 32 ULP) | every point within 10 ULP | 101,616 dominant points within 21 ULP; tail at values of zero | every point within 9 ULP | 131,608 dominant within 21 ULP; the same tail | every point within 23 ULP | 236,000 dominant within 8 ULP; tail a signed zero |
-| `jax.grad` against `jax.jvp` (noon, `case/gradients.py`) | | exact (0.0) over 88 inputs; forward mode vs finite differences 2.1e-7 | | | exact over 125 inputs; finite differences disagree as the anchor's solver noise (step sweep in `output/gradients_phs_step*.log`) | |
+| gate | day 1 | noon | day 15 | noon + `PhotosynthesisTotal` | `brazil_sp_phs` noon (`PhotosynthesisHydraulicStress`) | `brazil_sp_phs` day 15 | `brazil_bgc` noon (CN/ECA `Photosynthesis`) |
+|---|---|---|---|---|---|---|---|
+| `static.rwset` | 93 blocks match | 93 | 93 | 93 | 93 | 93 | 93 |
+| `differential.bitexact` (NumPy, 42 outputs x 96 calls x 32 patches; the canopy sums add 11 x 96 x 32; the hydraulic-stress routine has 50 outputs x 96 x 32 plus its per-layer arrays) | 129,024 points, 0 ULP | 129,024, 0 ULP | 129,024, 0 ULP | 162,816, 0 ULP, both routines | 267,264, 0 ULP | 267,264, 0 ULP | 129,024, 0 ULP |
+| `differential.tolerance` (JAX kernel, gate 32 ULP) | every point within 10 ULP | 101,616 dominant points within 21 ULP; tail at values of zero | every point within 9 ULP | 131,608 dominant within 21 ULP; the same tail | every point within 23 ULP | 236,000 dominant within 8 ULP; tail a signed zero | (running) |
+| `jax.grad` against `jax.jvp` (noon, `case/gradients.py`) | | exact (0.0) over 88 inputs; forward mode vs finite differences 2.1e-7 | | | exact over 125 inputs; finite differences disagree as the anchor's solver noise (step sweep in `output/gradients_phs_step*.log`) | | |
 
 The account of the unit, the engine rules it forced and the derivatives is
 `recast-elm/docs/photosynthesis.md`.
