@@ -1,0 +1,9 @@
+{
+  "output": "output",
+  "oracle": "dump-replay",
+  "stages": {
+    "dump-replay": {
+      "dumps": "output/recorded.day1.diurnal/dumps/fortran_photosynthesismod"
+    }
+  }
+}
