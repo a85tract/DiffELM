@@ -21,7 +21,6 @@ import quadraticmod_numpy as _host
 # module says rather than importing an accelerator to find out.
 _DEVICE = str(jax.devices()[0])
 
-import elm_varctl_numpy as _elm_varctl
 
 _SIGNATURES = {'quadratic': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'a', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'b', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'c', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'r1', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'r2', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}], 'result': None, 'result_dtype': None}}
 

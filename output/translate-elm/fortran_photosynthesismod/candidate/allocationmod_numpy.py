@@ -14,6 +14,11 @@ class _Record:
     def __init__(self, **fields):
         self.__dict__.update(fields)
 
+    def __getattr__(self, name):
+        raise AttributeError(
+            f'{name}: component not carried by the flat plan (left to the module)'
+        )
+
 SUPLNALL = 'ALL'  # AllocationMod.f90:90
 SUPLNNON = 'NONE'  # AllocationMod.f90:91
 SUPLNITRO = SUPLNNON  # AllocationMod.f90:92

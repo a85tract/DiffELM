@@ -14,11 +14,16 @@ class _Record:
     def __init__(self, **fields):
         self.__dict__.update(fields)
 
+    def __getattr__(self, name):
+        raise AttributeError(
+            f'{name}: component not carried by the flat plan (left to the module)'
+        )
+
 SHR_CONST_PI = np.float64('3.14159265358979323846')  # shr_const_mod.f90:18
 RPI = SHR_CONST_PI  # elm_varcon.f90:39
-N_MELT = np.float64('0.7')  # elm_varcon.f90:45
-E_ICE = np.float64('6.0')  # elm_varcon.f90:46
-MU = np.float64('0.13889')  # elm_varcon.f90:47
+N_MELT = np.float64(np.float32('0.7'))  # elm_varcon.f90:45
+E_ICE = np.float64(np.float32('6.0'))  # elm_varcon.f90:46
+MU = np.float64(np.float32('0.13889'))  # elm_varcon.f90:47
 SHR_CONST_G = np.float64('9.80616')  # shr_const_mod.f90:23
 GRAV = SHR_CONST_G  # elm_varcon.f90:48
 SHR_CONST_STEBOL = np.float64('5.670374419e-8')  # shr_const_mod.f90:25
@@ -29,10 +34,10 @@ SHR_CONST_AVOGAD = np.float64('6.02214e26')  # shr_const_mod.f90:27
 SHR_CONST_BOLTZ = np.float64('1.38065e-23')  # shr_const_mod.f90:26
 SHR_CONST_RGAS = (SHR_CONST_AVOGAD * SHR_CONST_BOLTZ)  # shr_const_mod.f90:28
 SHR_CONST_MWWV = np.float64('18.016')  # shr_const_mod.f90:30
-SHR_CONST_RWV = (SHR_CONST_RGAS // SHR_CONST_MWWV)  # shr_const_mod.f90:36
+SHR_CONST_RWV = (SHR_CONST_RGAS / SHR_CONST_MWWV)  # shr_const_mod.f90:36
 RWAT = SHR_CONST_RWV  # elm_varcon.f90:51
 SHR_CONST_MWDAIR = np.float64('28.966')  # shr_const_mod.f90:29
-SHR_CONST_RDAIR = (SHR_CONST_RGAS // SHR_CONST_MWDAIR)  # shr_const_mod.f90:35
+SHR_CONST_RDAIR = (SHR_CONST_RGAS / SHR_CONST_MWDAIR)  # shr_const_mod.f90:35
 RAIR = SHR_CONST_RDAIR  # elm_varcon.f90:52
 ROVERG = ((SHR_CONST_RWV / SHR_CONST_G) * np.float64('1000.'))  # elm_varcon.f90:53
 SHR_CONST_CPFW = np.float64('4.188e3')  # shr_const_mod.f90:55
@@ -71,7 +76,7 @@ RE = (SHR_CONST_REARTH * np.float64('0.001'))  # elm_varcon.f90:81
 DEGPSEC = (np.float64('15.') / np.float64('3600.0'))  # elm_varcon.f90:83
 SHR_CONST_CDAY = np.float64('86400.0')  # shr_const_mod.f90:19
 SECSPDAY = SHR_CONST_CDAY  # elm_varcon.f90:84
-ISECSPDAY = SECSPDAY  # elm_varcon.f90:85
+ISECSPDAY = int(SECSPDAY)  # elm_varcon.f90:85
 SPVAL = np.float64('1.e36')  # elm_varcon.f90:86
 ISPVAL = (-9999)  # elm_varcon.f90:87
 PA_TO_KPA = np.float64('0.001')  # elm_varcon.f90:95
@@ -86,10 +91,10 @@ PONDMX = np.float64('0.0')  # elm_varcon.f90:106
 PONDMX_URBAN = np.float64('1.0')  # elm_varcon.f90:107
 THK_BEDROCK = np.float64('3.0')  # elm_varcon.f90:109
 AQUIFER_WATER_BASELINE = np.float64('5000.')  # elm_varcon.f90:112
-PREIND_ATM_DEL13C = (-np.float64('6.0'))  # elm_varcon.f90:115
+PREIND_ATM_DEL13C = np.float64(np.float32((-np.float32('6.0'))))  # elm_varcon.f90:115
 SHR_CONST_PDB = np.float64('0.0112372')  # shr_const_mod.f90:40
-PREIND_ATM_RATIO = (SHR_CONST_PDB + (((PREIND_ATM_DEL13C * SHR_CONST_PDB)) / np.float64('1000.0')))  # elm_varcon.f90:116
-C13RATIO = (PREIND_ATM_RATIO / ((np.float64('1.0') + PREIND_ATM_RATIO)))  # elm_varcon.f90:117
+PREIND_ATM_RATIO = (SHR_CONST_PDB + (((PREIND_ATM_DEL13C * SHR_CONST_PDB)) / np.float32('1000.0')))  # elm_varcon.f90:116
+C13RATIO = (PREIND_ATM_RATIO / ((np.float32('1.0') + PREIND_ATM_RATIO)))  # elm_varcon.f90:117
 C3_DEL13C = (-np.float64('28.'))  # elm_varcon.f90:120
 C4_DEL13C = (-np.float64('13.'))  # elm_varcon.f90:123
 C3_R1 = (SHR_CONST_PDB + ((((C3_DEL13C * SHR_CONST_PDB)) / np.float64('1000.'))))  # elm_varcon.f90:126

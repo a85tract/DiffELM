@@ -22,15 +22,9 @@ import photosynthesistype_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from photosynthesistype_use_constants import *  # noqa: F401,F403
-import column_varcon_numpy as _colu
-import columndatatype_numpy as _col
-import columntype_numpy as _columntype
 import elm_varctl_numpy as _elm_varctl
-import elm_varpar_numpy as _elm_varpar
-import gridcelltype_numpy as _gri
 import landunit_varcon_numpy as _land
 import landunittype_numpy as _lan
-import pftvarcon_numpy as _pftvarcon
 import vegetationtype_numpy as _veg
 
 _SIGNATURES = {'init': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTOSYNS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'initallocate': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTOSYNS_TYPE))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'inithistory': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTOSYNS_TYPE))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'initcold': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTOSYNS_TYPE))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'restart': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTOSYNS_TYPE))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}, {'name': 'ncid', 'dtype': 'UNKNOWN(TYPE(FILE_DESC_T))', 'intent': 'INOUT', 'optional': False}, {'name': 'flag', 'dtype': 'str', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'timestepinit': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTOSYNS_TYPE))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'photosyns_vars_timestepinit': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'photosyns_vars', 'dtype': 'UNKNOWN(TYPE(PHOTOSYNS_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'bounds', 'dtype': 'UNKNOWN(TYPE(BOUNDS_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'newpatchinit': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(PHOTOSYNS_TYPE))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'p', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}}
@@ -40,7 +34,7 @@ _SIGNATURES.update({'photosyns_vars_timestepinit_flat': {'kind': 'subroutine', '
 def _photosyns_vars_timestepinit_flat_k_impl(np_, bounds__begp, bounds__endp, lun_pp__itype, lun_pp__lakpoi, photosyns_vars__alphapsnsha_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__rc13_psnsun_patch, veg_pp__is_on_crop_col, veg_pp__is_on_soil_col, veg_pp__landunit, elm_varctl__use_c13, elm_varctl__use_c14):
     """L474-L529 subroutine (machine-translated)."""
     p = jnp.int32(0)
-    c = jnp.int32(0)
+    c = 0
     l = jnp.int32(0)
 
     def _body_7(p, _c):
@@ -64,30 +58,42 @@ def _photosyns_vars_timestepinit_flat_k_impl(np_, bounds__begp, bounds__endp, lu
                 photosyns_vars__fpsn_wc_patch = photosyns_vars__fpsn_wc_patch.at[p - 1].set(0.0)
                 photosyns_vars__fpsn_wj_patch = photosyns_vars__fpsn_wj_patch.at[p - 1].set(0.0)
                 photosyns_vars__fpsn_wp_patch = photosyns_vars__fpsn_wp_patch.at[p - 1].set(0.0)
+                if _f_concrete(elm_varctl__use_c13):
+                    if elm_varctl__use_c13:
+                        photosyns_vars__alphapsnsun_patch = photosyns_vars__alphapsnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__alphapsnsha_patch = photosyns_vars__alphapsnsha_patch.at[p - 1].set(0.0)
+                        photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(0.0)
+                else:
 
-                def _true_1(_c):
-                    photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
-                    photosyns_vars__alphapsnsun_patch = photosyns_vars__alphapsnsun_patch.at[p - 1].set(0.0)
-                    photosyns_vars__alphapsnsha_patch = photosyns_vars__alphapsnsha_patch.at[p - 1].set(0.0)
-                    photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(0.0)
-                    photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(0.0)
-                    return (photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
+                    def _true_1(_c):
+                        photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
+                        photosyns_vars__alphapsnsun_patch = photosyns_vars__alphapsnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__alphapsnsha_patch = photosyns_vars__alphapsnsha_patch.at[p - 1].set(0.0)
+                        photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(0.0)
+                        return (photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
 
-                def _false_1(_c):
-                    photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
-                    return (photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
-                photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = lax.cond(elm_varctl__use_c13, _true_1, _false_1, (photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch))
+                    def _false_1(_c):
+                        photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
+                        return (photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
+                    photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = lax.cond(elm_varctl__use_c13, _true_1, _false_1, (photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch))
+                if _f_concrete(elm_varctl__use_c14):
+                    if elm_varctl__use_c14:
+                        photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(0.0)
+                else:
 
-                def _true_2(_c):
-                    photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                    photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(0.0)
-                    photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(0.0)
-                    return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
+                    def _true_2(_c):
+                        photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
+                        photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(0.0)
+                        return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
 
-                def _false_2(_c):
-                    photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                    return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
-                photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = lax.cond(elm_varctl__use_c14, _true_2, _false_2, (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
+                    def _false_2(_c):
+                        photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
+                        return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
+                    photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = lax.cond(elm_varctl__use_c14, _true_2, _false_2, (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
                 return (photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
 
             def _false_3(_c):
@@ -97,18 +103,24 @@ def _photosyns_vars_timestepinit_flat_k_impl(np_, bounds__begp, bounds__endp, lu
 
             def _true_5(_c):
                 photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = _c
+                if _f_concrete(elm_varctl__use_c13):
+                    if elm_varctl__use_c13:
+                        photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(0.0)
+                        photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(0.0)
+                else:
 
-                def _true_4(_c):
-                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = _c
-                    photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(0.0)
-                    photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(0.0)
-                    photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(0.0)
-                    return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
+                    def _true_4(_c):
+                        photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = _c
+                        photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(0.0)
+                        photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(0.0)
+                        photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(0.0)
+                        return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
 
-                def _false_4(_c):
-                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = _c
-                    return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
-                photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = lax.cond(elm_varctl__use_c13, _true_4, _false_4, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch))
+                    def _false_4(_c):
+                        photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = _c
+                        return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
+                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = lax.cond(elm_varctl__use_c13, _true_4, _false_4, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch))
                 return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
 
             def _false_5(_c):
@@ -122,11 +134,11 @@ def _photosyns_vars_timestepinit_flat_k_impl(np_, bounds__begp, bounds__endp, lu
             return (l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
         l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = lax.cond(jnp.logical_and(p >= bounds__begp, p < bounds__endp + 1), _true_6, _false_6, (l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch))
         return (l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
-    l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = lax.fori_loop(1, veg_pp__landunit.shape[0] + 1, _body_7, (l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch))
+    l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = _f_fori(1, veg_pp__landunit.shape[0] + 1, _body_7, (l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch))
     return (photosyns_vars__alphapsnsha_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__rc13_psnsun_patch)
 
 
-_photosyns_vars_timestepinit_flat_k = jax.jit(_photosyns_vars_timestepinit_flat_k_impl, static_argnums=(0, 1, 2))
+_photosyns_vars_timestepinit_flat_k = jax.jit(_photosyns_vars_timestepinit_flat_k_impl, static_argnums=(0, 1, 2, 29, 30))
 
 
 def photosyns_vars_timestepinit_flat(np_, bounds__begp, bounds__endp, lun_pp__itype, lun_pp__lakpoi, photosyns_vars__alphapsnsha_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__rc13_psnsun_patch, veg_pp__is_on_crop_col, veg_pp__is_on_soil_col, veg_pp__landunit, elm_varctl__use_c13, elm_varctl__use_c14):

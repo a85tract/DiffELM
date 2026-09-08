@@ -22,13 +22,8 @@ import waterfluxtype_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from waterfluxtype_use_constants import *  # noqa: F401,F403
-import annualfluxdribbler_numpy as _ann
-import column_varcon_numpy as _col
 import columntype_numpy as _columntype
-import elm_varctl_numpy as _elm_varctl
 import elm_varpar_numpy as _elm_varpar
-import landunit_varcon_numpy as _land
-import landunittype_numpy as _lan
 import shr_infnan_mod_numpy as _shr_infnan_mod
 import vegetationtype_numpy as _veg
 

@@ -21,7 +21,6 @@ import domainmod_numpy as _host
 # module says rather than importing an accelerator to find out.
 _DEVICE = str(jax.devices()[0])
 
-import elm_varctl_numpy as _elm_varctl
 import shr_infnan_mod_numpy as _shr_infnan_mod
 import spmdmod_numpy as _spmdmod
 

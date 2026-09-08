@@ -14,6 +14,11 @@ class _Record:
     def __init__(self, **fields):
         self.__dict__.update(fields)
 
+    def __getattr__(self, name):
+        raise AttributeError(
+            f'{name}: component not carried by the flat plan (left to the module)'
+        )
+
 BOUNDS_SUBGRID_GRIDCELL = 1  # decompMod.f90:23
 BOUNDS_SUBGRID_TOPOUNIT = 2  # decompMod.f90:24
 BOUNDS_SUBGRID_LANDUNIT = 3  # decompMod.f90:25

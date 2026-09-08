@@ -22,8 +22,6 @@ import topounit_varcon_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from topounit_varcon_use_constants import *  # noqa: F401,F403
-import domainmod_numpy as _domainmod
-import elm_varctl_numpy as _elm_varctl
 
 _SIGNATURES = {'topounit_varcon_init': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'begg', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'endg', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'lfsurdat', 'dtype': 'str', 'intent': 'IN', 'optional': False}, {'name': 'ldomain', 'dtype': 'UNKNOWN(TYPE(DOMAIN_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}}
 

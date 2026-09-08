@@ -22,9 +22,7 @@ import gridcelltype_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from gridcelltype_use_constants import *  # noqa: F401,F403
-import elm_varpar_numpy as _elm_varpar
 import landunit_varcon_numpy as _lan
-import topounit_varcon_numpy as _top
 
 _SIGNATURES = {'grc_pp_init': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(GRIDCELL_PHYSICAL_PROPERTIES_TYPE))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'begg', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'endg', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'grc_pp_clean': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(GRIDCELL_PHYSICAL_PROPERTIES_TYPE))', 'intent': 'UNKNOWN', 'optional': False}], 'result': None, 'result_dtype': None}}
 

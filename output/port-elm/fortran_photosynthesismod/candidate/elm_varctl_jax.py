@@ -32,21 +32,21 @@ def _elm_varctl_set_k_impl(brnch_retain_casename, caseid, ctitle, hostname, nsre
     if ctitle_in is not None:
         ctitle = ctitle_in
     if single_column_in is not None:
-        single_column = single_column_in
+        single_column = jnp.int32(single_column_in)
     if scm_multcols_in is not None:
-        scm_multcols = scm_multcols_in
+        scm_multcols = jnp.int32(scm_multcols_in)
     if scmlat_in is not None:
         scmlat = scmlat_in
     if scmlon_in is not None:
         scmlon = scmlon_in
     if scm_nx_in is not None:
-        scm_nx = scm_nx_in
+        scm_nx = jnp.int32(scm_nx_in)
     if scm_ny_in is not None:
-        scm_ny = scm_ny_in
+        scm_ny = jnp.int32(scm_ny_in)
     if nsrest_in is not None:
-        nsrest = nsrest_in
+        nsrest = jnp.int32(nsrest_in)
     if brnch_retain_casename_in is not None:
-        brnch_retain_casename = brnch_retain_casename_in
+        brnch_retain_casename = jnp.int32(brnch_retain_casename_in)
     if version_in is not None:
         version = version_in
     if username_in is not None:
@@ -84,7 +84,7 @@ def _cnallocate_carbon_only_set_k_impl(carbon_only_in, carbon_only):
     return carbon_only
 
 
-_cnallocate_carbon_only_set_k = jax.jit(_cnallocate_carbon_only_set_k_impl, static_argnums=())
+_cnallocate_carbon_only_set_k = jax.jit(_cnallocate_carbon_only_set_k_impl, static_argnums=(0,))
 
 
 def cnallocate_carbon_only_set(carbon_only_in):
@@ -116,7 +116,7 @@ def _cnallocate_carbonnitrogen_only_set_k_impl(carbonnitrogen_only_in, carbonnit
     return carbonnitrogen_only
 
 
-_cnallocate_carbonnitrogen_only_set_k = jax.jit(_cnallocate_carbonnitrogen_only_set_k_impl, static_argnums=())
+_cnallocate_carbonnitrogen_only_set_k = jax.jit(_cnallocate_carbonnitrogen_only_set_k_impl, static_argnums=(0,))
 
 
 def cnallocate_carbonnitrogen_only_set(carbonnitrogen_only_in):
@@ -148,7 +148,7 @@ def _cnallocate_carbonphosphorus_only_set_k_impl(carbonphosphorus_only_in, carbo
     return carbonphosphorus_only
 
 
-_cnallocate_carbonphosphorus_only_set_k = jax.jit(_cnallocate_carbonphosphorus_only_set_k_impl, static_argnums=())
+_cnallocate_carbonphosphorus_only_set_k = jax.jit(_cnallocate_carbonphosphorus_only_set_k_impl, static_argnums=(0,))
 
 
 def cnallocate_carbonphosphorus_only_set(carbonphosphorus_only_in):
@@ -180,7 +180,7 @@ def _elm_varctl_set_iac_flag_k_impl(iac_flag_in, iac_present):
     return iac_present
 
 
-_elm_varctl_set_iac_flag_k = jax.jit(_elm_varctl_set_iac_flag_k_impl, static_argnums=())
+_elm_varctl_set_iac_flag_k = jax.jit(_elm_varctl_set_iac_flag_k_impl, static_argnums=(0,))
 
 
 def elm_varctl_set_iac_flag(iac_flag_in):

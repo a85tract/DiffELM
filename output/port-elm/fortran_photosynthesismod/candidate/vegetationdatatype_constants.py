@@ -6,7 +6,7 @@ import numpy as np
 # ----- module-level parameters
 
 # ----- subprogram-local parameters
-INIT_ACC_BUFFER_VEG_ES__NOT_USED = np.finfo(np.float64).max  # local param not_used in init_acc_buffer_veg_es
+INIT_ACC_BUFFER_VEG_ES__NOT_USED = np.finfo(np.float32).max  # local param not_used in init_acc_buffer_veg_es
 
 # ----- hoisted execution-part literals (zero-literal rule)
 F32_289P46 = np.float64(np.float32('289.46'))  # veg_es_init:1244; veg_es_init:1252; veg_es_init:1261; veg_es_init:1270

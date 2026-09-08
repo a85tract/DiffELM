@@ -25,9 +25,6 @@ from canopystatetype_use_constants import *  # noqa: F401,F403
 import columntype_numpy as _columntype
 import elm_time_manager_numpy as _elm_time_manager
 import elm_varctl_numpy as _elm_varctl
-import elm_varpar_numpy as _elm_varpar
-import landunit_varcon_numpy as _lan
-import landunittype_numpy as _land
 import shr_infnan_mod_numpy as _shr_infnan_mod
 import vegetationtype_numpy as _veg
 

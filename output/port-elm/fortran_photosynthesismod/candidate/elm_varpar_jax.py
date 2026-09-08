@@ -28,7 +28,7 @@ _SIGNATURES = {'update_pft_array_bounds': {'kind': 'subroutine', 'public': True,
 
 def _update_pft_array_bounds_k_impl(cft_lb, cft_size, cft_ub, natpft_lb, natpft_size, natpft_ub):
     """L137-L150 subroutine (machine-translated)."""
-    natpft_lb = jnp.int32(0)
+    natpft_lb = 0
     natpft_ub = natpft_lb + natpft_size - 1
     cft_lb = natpft_ub + 1
     cft_ub = cft_lb + cft_size - 1
@@ -51,7 +51,7 @@ def update_pft_array_bounds():
 def _elm_varpar_init_k_impl(cft_lb, cft_size, cft_ub, crop_prog, i_cel_lit, i_cwd, i_lig_lit, i_met_lit, mach_eps, max_patch_per_col, maxpatch_urb, more_vertlayers, mxpft, mxpft_nc, natpft_lb, natpft_size, natpft_ub, ndecomp_cascade_transitions, ndecomp_pools, nlayert, nlevdecomp, nlevdecomp_full, nlevgrnd, nlevlak, nlevsno, nlevsoi, nlevsoifl, nlevtrc_full, nlevtrc_soil, nlevurb, numcft, numpft, surfpft_lb, surfpft_size, surfpft_ub):
     """L154-L290 subroutine (machine-translated)."""
     subname = ''
-    max_fates_veg = jnp.int32(0)
+    max_fates_veg = 0
 
     def _true_1(_c):
         numpft, numcft, crop_prog, mxpft_nc = _c
@@ -92,7 +92,7 @@ def _elm_varpar_init_k_impl(cft_lb, cft_size, cft_ub, crop_prog, i_cel_lit, i_cw
 
     def _true_3(_c):
         nlevsoi, nlevgrnd = _c
-        nlevsoi = nlevsoifl
+        nlevsoi = jnp.int32(nlevsoifl)
         nlevgrnd = I_15
         return (nlevsoi, nlevgrnd)
 

@@ -99,6 +99,16 @@ On the noon recording re-gated on RecastEngine `main` after the engine
 rules below were merged (2026-09-06), the same tail reaches 31 ULP at a
 relative difference of 2.7e-15.
 
+Re-gated again on 2026-09-08 at engine `fb5c51f` (after a large external
+merge had, for a while, refused every one of these units at the
+transform), all six gates -- both recipes on the three noon recordings --
+give the same numbers as above: 129,024 points bit-exact on `brazil_sp`
+and `brazil_bgc`, 267,264 on `brazil_sp_phs`; 31 ULP dominant on the two
+JAX kernels, every point in bound on the hydraulic-stress one. The
+generated code here is from that engine (the `gate_*.engine-fb5c51f.log`
+files are the runs), and `recast-elm/case/translate_diff.py` compares the
+engine's current output against it byte for byte.
+
 ### Derivatives
 
 Checked with `recast-elm/case/gradients.py`: forward mode (`jax.jvp`)

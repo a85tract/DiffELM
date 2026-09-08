@@ -13,4 +13,4 @@ NAMET = 'topounit'  # elm_varcon.f90:165
 GRLND = 'lndgrid'  # elm_varcon.f90:162
 SHR_CONST_CDAY = np.float64('86400.0')  # shr_const_mod.f90:19
 SECSPDAY = SHR_CONST_CDAY  # elm_varcon.f90:84
-MU = np.float64('0.13889')  # elm_varcon.f90:47
+MU = np.float64(np.float32('0.13889'))  # elm_varcon.f90:47

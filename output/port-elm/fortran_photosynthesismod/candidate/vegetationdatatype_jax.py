@@ -22,14 +22,13 @@ import vegetationdatatype_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from vegetationdatatype_use_constants import *  # noqa: F401,F403
+import accumulmod_numpy as _accumulmod
 import columndatatype_numpy as _col
-import columntype_numpy as _columntype
 import elm_time_manager_numpy as _elm_time_manager
 import elm_varcon_numpy as _elm_varcon
 import elm_varctl_numpy as _elm_varctl
 import elm_varpar_numpy as _elm_varpar
 import gridcelltype_numpy as _gri
-import landunit_varcon_numpy as _lan
 import landunittype_numpy as _land
 import pftvarcon_numpy as _pftvarcon
 import speciesmod_numpy as _speciesmod

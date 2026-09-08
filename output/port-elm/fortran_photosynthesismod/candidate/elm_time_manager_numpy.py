@@ -14,11 +14,16 @@ class _Record:
     def __init__(self, **fields):
         self.__dict__.update(fields)
 
+    def __getattr__(self, name):
+        raise AttributeError(
+            f'{name}: component not carried by the flat plan (left to the module)'
+        )
+
 NO_LEAP_C = 'NO_LEAP'  # elm_time_manager.f90:64
 GREGORIAN_C = 'GREGORIAN'  # elm_time_manager.f90:65
 CALENDAR = NO_LEAP_C  # elm_time_manager.f90:71
 UNINIT_INT = (-999999999)  # elm_time_manager.f90:73
-UNINIT_R8 = (-np.float64('999999999.0'))  # elm_time_manager.f90:74
+UNINIT_R8 = np.float64(np.float32((-np.float32('999999999.0'))))  # elm_time_manager.f90:74
 DTIME = UNINIT_INT  # elm_time_manager.f90:77
 DTIME_RAD = UNINIT_INT  # elm_time_manager.f90:77
 NSTEP_RAD_PREV = UNINIT_INT  # elm_time_manager.f90:77

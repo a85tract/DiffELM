@@ -22,10 +22,8 @@ import surfacealbedotype_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from surfacealbedotype_use_constants import *  # noqa: F401,F403
-import columntype_numpy as _columntype
 import elm_varctl_numpy as _elm_varctl
 import elm_varpar_numpy as _elm_varpar
-import gridcelltype_numpy as _gri
 import spmdmod_numpy as _spmdmod
 import topounit_varcon_numpy as _top
 

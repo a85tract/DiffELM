@@ -14,6 +14,11 @@ class _Record:
     def __init__(self, **fields):
         self.__dict__.update(fields)
 
+    def __getattr__(self, name):
+        raise AttributeError(
+            f'{name}: component not carried by the flat plan (left to the module)'
+        )
+
 shr_infnan_nan = np.nan
 shr_infnan_posinf = np.inf
 shr_infnan_neginf = -np.inf

@@ -24,7 +24,6 @@ _DEVICE = str(jax.devices()[0])
 from atm2lndtype_use_constants import *  # noqa: F401,F403
 import elm_time_manager_numpy as _elm_time_manager
 import elm_varctl_numpy as _elm_varctl
-import elm_varpar_numpy as _elm_varpar
 import shr_infnan_mod_numpy as _shr_infnan_mod
 import vegetationtype_numpy as _veg
 

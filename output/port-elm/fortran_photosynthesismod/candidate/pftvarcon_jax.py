@@ -51,7 +51,7 @@ def _set_is_pft_known_to_model_k_impl(is_pft_known_to_model, mergetoelmpft):
             return (merge_type, is_pft_known_to_model)
         merge_type, is_pft_known_to_model = lax.cond(m < _elm_varpar.mxpft + 1, _true_1, _false_1, (merge_type, is_pft_known_to_model))
         return (merge_type, is_pft_known_to_model)
-    merge_type, is_pft_known_to_model = lax.fori_loop(1, mergetoelmpft.shape[0], _body_2, (merge_type, is_pft_known_to_model))
+    merge_type, is_pft_known_to_model = _f_fori(1, mergetoelmpft.shape[0], _body_2, (merge_type, is_pft_known_to_model))
     return is_pft_known_to_model
 
 
@@ -94,7 +94,7 @@ def _set_num_cfts_known_to_model_k_impl(is_pft_known_to_model, num_cfts_known_to
             return (num_cfts_known_to_model,)
         num_cfts_known_to_model, = lax.cond(jnp.logical_and(m >= _elm_varpar.cft_lb, m < _elm_varpar.cft_ub + 1), _true_2, _false_2, (num_cfts_known_to_model,))
         return (num_cfts_known_to_model,)
-    num_cfts_known_to_model, = lax.fori_loop(1, is_pft_known_to_model.shape[0], _body_3, (num_cfts_known_to_model,))
+    num_cfts_known_to_model, = _f_fori(1, is_pft_known_to_model.shape[0], _body_3, (num_cfts_known_to_model,))
     return num_cfts_known_to_model
 
 

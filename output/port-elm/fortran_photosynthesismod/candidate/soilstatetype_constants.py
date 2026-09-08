@@ -35,6 +35,7 @@ F_0P83 = np.float64('0.83')  # initcold:751
 F_0P93 = np.float64('0.93')  # initcold:751
 F_0P947 = np.float64('0.947')  # initcold:787; initcold:885
 F_100P0 = np.float64('100.0')  # initcold:544; initcold:545; initcold:546
+F_10132500P = np.float64('10132500.')  # initcold:param
 F_10P = np.float64('10.')  # initcold:855
 F_10P1 = np.float64('10.1')  # initcold:753
 F_10P3 = np.float64('10.3')  # initcold:753
