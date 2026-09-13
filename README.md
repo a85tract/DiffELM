@@ -1,15 +1,17 @@
 # elm-jax
 
-ELM's photosynthesis, translated to NumPy and ported to JAX by machine,
-and held against the Fortran on the model's own run.
+ELM's photosynthesis and, above it, its canopy fluxes, translated to
+NumPy and ported to JAX by machine, and held against the Fortran on the
+model's own run.
 
-The Fortran is `PhotosynthesisMod.F90` of the E3SM Land Model
-(`components/elm/src/biogeophys/`, E3SM at `e508436e45`), read and never
-modified; it is not redistributed here (no `.F90`, no staged copies). The
-translation was produced by RecastEngine, a Fortran-to-Python translation
-engine, under an ELM-specific extension (`recast-elm`); no generated file
-was written or edited by hand. The module's three photosynthesis paths are
-covered, each on a single-point ELM case that exercises it:
+The Fortran is `PhotosynthesisMod.F90` and `CanopyFluxesMod.F90` of the
+E3SM Land Model (`components/elm/src/biogeophys/`, E3SM at `e508436e45`),
+read and never modified; it is not redistributed here (no `.F90`, no
+staged copies). The translation was produced by RecastEngine, a
+Fortran-to-Python translation engine, under an ELM-specific extension
+(`recast-elm`); no generated file was written or edited by hand. The
+photosynthesis module's three paths and its caller are covered, each on a
+single-point ELM case that exercises it:
 
 | routine | what | case | flags |
 |---|---|---|---|
@@ -17,6 +19,7 @@ covered, each on a single-point ELM case that exercises it:
 | `Photosynthesis`, nutrient-limited branch (`nu_com_leaf_physiology`) | `vcmax25` from leaf N and P instead of `flnr` | `brazil_bgc` | CN/ECA (`use_cn`, `nu_com = 'ECA'`), the full C-N-P branch |
 | `PhotosynthesisHydraulicStress` | the plant-hydraulics variant: a Newton solve for leaf water potential, `hybrid_PHS`/`brent_PHS` for sunlit and shaded `ci` together | `brazil_sp_phs` | `use_hydrstress = .true.` with the PHS parameter file |
 | `PhotosynthesisTotal` | the canopy sums, `fpsn = psnsun·laisun + psnsha·laisha` (GPP) | `brazil_sp` | — |
+| `CanopyFluxes` | the caller of all of the above: the leaf-temperature iteration with both `Photosynthesis` calls, `QSat`, `FrictionVelocity` / `MoninObukIni`, the root moisture stress, the canopy energy and water fluxes and `PhotosynthesisTotal`, as one unit probed from `elm_driver` | `brazil_sp` | satellite phenology |
 
 Two versions exist of each:
 
@@ -25,8 +28,9 @@ Two versions exist of each:
   against.
 - **JAX** (`*_jax.py`): the same physics as jit-compilable kernels
   (`photosynthesis_flat`, `photosynthesishydraulicstress_flat`,
-  `photosynthesistotal_flat`), differentiable in both modes: the root
-  finders are fixed-count loops, so `jax.grad` goes through them.
+  `photosynthesistotal_flat`, `canopyfluxes_flat`), differentiable in both
+  modes: the root finders and the leaf-temperature iteration are
+  fixed-count loops, so `jax.grad` goes through them.
 
 ## 1. What was run, and what came out
 
@@ -46,7 +50,12 @@ The verdict counts every floating-point value of every output. "Bit-exact"
 means every value is identical to the Fortran's. For the JAX side, whose
 `exp`, `erf` and friends are XLA's own implementations, the gate is: every
 *dominant* element (within 1e-3 of the largest in its row) within **32
-ULP** of the Fortran, every element within 1e-12 relative.
+ULP** of the Fortran, every element within 1e-12 relative. When a kernel
+misses that and the unit is ill-conditioned, the verifier asks a second
+question: it perturbs the reference's own transcendentals by the
+backend's measured envelope (how far XLA's `exp` sits from libm, drawn up
+and down and at random) and passes the kernel as **toleranced** only if
+its spread is inside the reference's own. `CanopyFluxes` is the case.
 
 ### The cases
 
@@ -57,7 +66,7 @@ year-2000 Qian forcing, one land task, gfortran with `-ffp-contract=off`
 
 | case | compset | spin-up | recorded windows |
 |---|---|---|---|
-| `brazil_sp` | `2000_DATM%QIA_ELM%SP_…` | 12 months from 0001-07-01 | step 17521 (0002-07-01 00:30, night), 17553 (16 UTC, local noon), 18193 (0002-07-15 00:30); noon again with `PhotosynthesisTotal` probed; **the whole first day, steps 17521–17568** (`recorded.day1.diurnal`, 800 calls of `Photosynthesis`, 48 of `PhotosynthesisTotal`, every dump stamped with its step) |
+| `brazil_sp` | `2000_DATM%QIA_ELM%SP_…` | 12 months from 0001-07-01 | step 17521 (0002-07-01 00:30, night), 17553 (16 UTC, local noon), 18193 (0002-07-15 00:30); noon again with `PhotosynthesisTotal` probed; **the whole first day, steps 17521–17568** (`recorded.day1.diurnal`, 800 calls of `Photosynthesis`, 48 of `PhotosynthesisTotal`, every dump stamped with its step); noon again with `CanopyFluxes` probed from `elm_driver` (`recorded.cf.noon`, one call per step, 327 inputs, 131 outputs) |
 | `brazil_sp_phs` | as above, `-hydrstress` | 12 months | steps 17553 and 18193 |
 | `brazil_bgc` | `2000_DATM%QIA_ELM%CNPECACTCBC_…` | ten years of accelerated decomposition from a cold start (no initial dataset for this point under BGC, and the surface dataset carries no P pools to leave it) | step 175233 (year 11, 16 UTC) |
 
@@ -73,6 +82,7 @@ model's own run through the nutrient-limited branch, not an equilibrium.
 | `brazil_sp` noon | `Photosynthesis` + `PhotosynthesisTotal` | 162,816 | bit-exact, both routines |
 | `brazil_sp_phs` noon, day 15 | `PhotosynthesisHydraulicStress` | 267,264 each | bit-exact |
 | `brazil_bgc` noon | `Photosynthesis` (C-N-P branch) | 129,024 | bit-exact |
+| `brazil_sp` noon, from `elm_driver` | `CanopyFluxes` (with both `Photosynthesis` calls, `PhotosynthesisTotal`, `QSat`, `FrictionVelocity`, the root moisture stress inside it) | 6,706 (131 outputs × 1 call, 4 active patches of 16) | bit-exact |
 
 `static.rwset` (the read/write-set check between the Fortran and the
 translation) matches on 93 blocks on every recording, with 5 waived by name.
@@ -94,6 +104,7 @@ history (`FPSN`) at every one of the 48 steps to the printed digits.
 | `brazil_sp_phs` noon | `PhotosynthesisHydraulicStress` | every point within 23 ULP |
 | `brazil_sp_phs` day 15 | `PhotosynthesisHydraulicStress` | 236,000 dominant within 8 ULP; the tail a signed zero |
 | `brazil_bgc` noon | `Photosynthesis` (C-N-P) | 98,736 dominant within 31 ULP; tail at values of zero |
+| `brazil_sp` noon | `CanopyFluxes` | **toleranced**: 6,447 of 6,706 points bit-exact, leaf temperature within 1 ULP; the canopy-water residual `h2ocan` (a difference of near-equal quantities through the iteration) is 954,368 ULP off at a relative difference of 1.5e-11, inside the reference's own spread under the measured envelope (6,422,528 ULP, 2.7e-11): the unit's conditioning, not a defect |
 
 On the noon recording re-gated on RecastEngine `main` after the engine
 rules below were merged (2026-09-06), the same tail reaches 31 ULP at a
@@ -105,9 +116,31 @@ transform), all six gates -- both recipes on the three noon recordings --
 give the same numbers as above: 129,024 points bit-exact on `brazil_sp`
 and `brazil_bgc`, 267,264 on `brazil_sp_phs`; 31 ULP dominant on the two
 JAX kernels, every point in bound on the hydraulic-stress one. The
-generated code here is from that engine (the `gate_*.engine-fb5c51f.log`
-files are the runs), and `recast-elm/case/translate_diff.py` compares the
-engine's current output against it byte for byte.
+`gate_*.engine-fb5c51f.log` files are those runs, and
+`recast-elm/case/translate_diff.py` compares the engine's current output
+against whatever the last accepted gate accepted, byte for byte.
+
+`CanopyFluxes` was added 2026-09-10/11 with PR #57's seventeen engine
+rules (constant setter state, internal module state seeded from its
+default, filter slices as call actuals, generic dispatch by arity,
+own-module state as kernel closure, integer division dtypes, the
+conditioning check).
+
+**Re-gated 2026-09-13 at engine `14b3b51`, on `main`.** The candidates
+here are that engine's and the eight runs behind them are the
+`gate_*.engine-14b3b51.log` files: both recipes on the three
+Photosynthesis noon recordings and on the CanopyFluxes one. The engine had
+moved a long way since these units were last accepted -- `timeinfoMod` is a
+translated module now rather than a stand-in, `photosynthesismod_numpy.py`
+is a hundred lines different, every generated runtime gained shims -- and
+not one verdict moved with it: 129,024 points bit-exact on `brazil_sp` and
+`brazil_bgc`, 267,264 on `brazil_sp_phs`, 6,706 on the CanopyFluxes
+recording; 101,616 and 98,736 dominant points within 31 ULP on the two
+Photosynthesis JAX kernels, every one of 267,264 within 23 ULP on the
+hydraulic-stress one, and the CanopyFluxes kernel toleranced at the same
+954,368 ULP and 1.523e-11, inside the reference's own measured spread.
+Earlier candidates came from the `constant-setter-state` branch at
+`daa4665`, a commit the rebase before the merge left behind.
 
 ### Derivatives
 
@@ -120,6 +153,7 @@ same recording, reverse mode (`jax.grad`) against forward mode.
 | `Photosynthesis` (noon) | exact over 88 inputs | 2.1e-7 (relative steps) | d(leaf psn)/d(`flnr`, `slatop`, `leafcn`, `btran`, `dayl_factor`, `cair`, `par`, …), the FvCB signs |
 | `PhotosynthesisHydraulicStress` (noon) | exact over 125 inputs | the disagreement is the NumPy anchor's own solver noise, shown by a step sweep (`gradients_phs_step*.log`) | |
 | `Photosynthesis` C-N-P (`brazil_bgc` noon) | exact over 94 inputs | 1.7e-6 | d(psn)/d(`leafn`), d(psn)/d(`leafp`) per PFT: +0.13/−24.4/+0.06/+10.0 and +39.6/+123.8/+45.2/+26.9 for the evergreen tree, the deciduous tree, the C4 grass and the crop (`gradients_bgc.log`) |
+| `CanopyFluxes` (noon) | exact over 243 inputs | 4e-4 at step 1e-5, except `forc_hgt_t`, where ELM's `temp2 = temp1` equality shortcut makes the model itself non-differentiable | d(GPP, transpiration, vegetation sensible heat)/d(`flnr`, `slatop`, `qe`, `theta_cj`, `dleaf`, `z0mv`, `rootfr`, forcing humidity, …) with the stomatal feedback inside the energy balance: d(`eflx_sh_veg`)/d(`flnr`) = −2766 and d(`fpsn`)/d(`flnr`) = +675 summed over the active patches (`recast-elm/docs/canopyfluxes.md`, `gradients_cf.log`) |
 
 ### What the comparison taught us
 
@@ -158,13 +192,18 @@ is `ilamb_agent`'s `doc/parameter_pipeline.md` and
   taken on any case.
 - One gridcell, four vegetated patches. `use_fates`, `use_crop`, `use_lch4`
   are all off.
-- The stomatal feedback (`CanopyFluxes`) is outside the kernel: leaf
-  temperature, humidity and `btran` are inputs.
+- For the photosynthesis kernels the stomatal feedback is outside: leaf
+  temperature, humidity and `btran` are inputs. The `CanopyFluxes` kernel
+  closes that loop; above it there is only `elm_driver`'s sequence of
+  units. Its own dead arms (`use_fates`, `implicit_stress`) are stubs
+  that raise if reached.
 
 ### Where the evidence is
 
-`output/evidence/fortran_photosynthesismod/*.json`, one file per gate
-verdict as the verifier stored it, with the metrics, the oracle's key and
+`output/evidence/fortran_photosynthesismod/*.json` and
+`output/evidence/fortran_canopyfluxesmod/*.json`, one file per gate
+verdict as the verifier stored it (the `CanopyFluxes` directory keeps every
+cycle, the failed ones included), with the metrics, the oracle's key and
 the device for the JAX verdicts. `output/gate_*.log` are the gate runs,
 `output/record*.log` the recordings, `output/gradients*.log` the derivative
 checks. Each recording directory carries a `RECORDING.md` naming the case,
@@ -173,9 +212,12 @@ compiler, window and probes.
 ## 2. Where the generated code is, and how it maps to upstream
 
 `output/port-elm/fortran_photosynthesismod/candidate/` holds the module
-and its use-closure as the port emitted them (28 JAX modules, 42 NumPy);
+and its use-closure as the port emitted them (28 JAX modules, 43 NumPy);
 `output/translate-elm/fortran_photosynthesismod/candidate/` the NumPy
-translation alone. Per upstream source file:
+translation alone. `output/port-elm/fortran_canopyfluxesmod/candidate/`
+(54 JAX, 85 NumPy) and `output/translate-elm/fortran_canopyfluxesmod/candidate/`
+are the same for `CanopyFluxes`, whose closure contains the photosynthesis
+module. Per upstream source file:
 
 | upstream `components/elm/src/**/<Module>.F90` | generated |
 |---|---|
@@ -198,8 +240,11 @@ subroutine:
   reads, named `veg_vp__flnr`, `photosyns_vars__psnsun_z_patch`, 120
   arguments in all, and returns the 42 it writes as a tuple; the
   hydraulic-stress kernel takes 159 and returns 50; `PhotosynthesisTotal`
-  36 and 11. Module state the routine reads (`elm_varctl`'s flags,
-  `allocationmod__nu_com_leaf_physiology`) is passed the same way.
+  36 and 11; `canopyfluxes_flat` 327 and 131. Module state the routine
+  reads (`elm_varctl`'s flags, `allocationmod__nu_com_leaf_physiology`,
+  `timeinfomod__dtime_mod`) is passed the same way; private module state a
+  unit writes before it reads (`SoilMoistStressMod`'s `perchroot`) starts
+  at its declared default inside the kernel.
 - `_SIGNATURES` at the top of each module lists every routine's arguments
   with intent, dtype and dimensions; it is what the verifier and
   `tools/run_call.py` use to build calls.
@@ -222,12 +267,13 @@ translation engine is needed to run or compare.
 ```bash
 pip install numpy scipy jax
 python tools/run_call.py examples/brazil_sp_noon_photosynthesis_flat_0033.txt
+python tools/run_call.py examples/brazil_sp_noon_canopyfluxes_flat_0001.txt
 ```
 
 `examples/` holds one recorded call per case and routine (inputs before the
-call, outputs after it, one value per line). The runner parses one, calls
-the NumPy and the JAX version on the recorded inputs, and prints how far
-each output is from the Fortran's:
+call, outputs after it, one value per line). The runner parses one, picks
+the module from the kernel's name, calls the NumPy and the JAX version on
+the recorded inputs, and prints how far each output is from the Fortran's:
 
 ```
 brazil_sp_noon_photosynthesis_flat_0033.txt: photosynthesis_flat fn=4 phase=sun np_=32 -- 120 arguments, 42 outputs
@@ -299,7 +345,9 @@ because using a kernel to tune is not the recasting's business.
 
 `recast-elm/case/stage.py`, `record.py`, the two `recast run` recipes and
 `case/gradients.py` are the pipeline that produced everything above; the
-commands are in `recast-elm/docs/photosynthesis.md`. The three cases are
+commands are in `recast-elm/docs/photosynthesis.md` and, for
+`CanopyFluxes` (staged with `--entry CanopyFluxesMod --also elm_driver
+elm_initializeMod`, probed from `elm_driver`), `recast-elm/docs/canopyfluxes.md`. The three cases are
 built from `recast-elm/case/brazil_sp/create.sh` and its siblings
 (`docs/local-case.md` is what it took on a laptop). The engine rules the
 three units forced (thirty-five of them) were merged into RecastEngine

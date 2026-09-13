@@ -36,6 +36,19 @@ import topounitdatatype_numpy as _top
 import vegetationdatatype_numpy as _veget
 import vegetationpropertiestype_numpy as _veg
 import vegetationtype_numpy as _vege
+import allocationmod_numpy as _allocationmod
+import columndatatype_numpy as _columndatatype
+import columntype_numpy as _columntype
+import elm_varcon_numpy as _elm_varcon
+import elm_varctl_numpy as _elm_varctl
+import elm_varpar_numpy as _elm_varpar
+import pftvarcon_numpy as _pftvarcon
+import photosynthesismod_numpy as _photosynthesismod
+import sharedparamsmod_numpy as _sharedparamsmod
+import topounitdatatype_numpy as _topounitdatatype
+import vegetationdatatype_numpy as _vegetationdatatype
+import vegetationpropertiestype_numpy as _vegetationpropertiestype
+import vegetationtype_numpy as _vegetationtype
 import quadraticmod_jax as _qua_jax
 import simplemathmod_jax as _sim_jax
 
@@ -6160,8 +6173,8 @@ def _calcstress_flat_k_impl(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, q
     bsun = jnp.float64(0.0)
     bsha = jnp.float64(0.0)
     itmax = 50
-    tolf = np.float64('1.E-6')
-    toldx = np.float64('1.E-9')
+    tolf = _f_float64(np.float32('1.e-6'))
+    toldx = _f_float64(np.float32('1.e-9'))
     tol_lai = np.float64('.001')
     wtl = 0.0
     a = jnp.zeros((NVEGWCS, NVEGWCS), dtype=np.float64)

@@ -264,6 +264,18 @@ def _f_rstep_lb(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
     return slice(start, stop, st)
 
 
+def _f_rstep_any(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
+    """Fortran lo:hi:st with a step of either sign (a variable the source
+    reads at run time), inclusive edges, declared lower bound lb; either
+    edge may be implied. Ascending, the stop edge is one past ``hi``;
+    descending, ``_f_rstep_lb`` works it out (#75)."""
+    if st < 0:
+        return _f_rstep_lb(lo, hi, st, lb)
+    start = None if lo is None else lo - lb
+    stop = None if hi is None else hi - lb + 1
+    return slice(start, stop, st)
+
+
 def _f_vdot(a: Any, b: Any) -> Any:
     """Fortran DOT_PRODUCT accumulates in order; np.dot (BLAS/pairwise)
     rounds differently."""
@@ -6015,8 +6027,8 @@ def calcstress(p, c, t, x, gb_mol, gs_mol_sun, gs_mol_sha, qsatl, qaf, atm2lnd_i
     bsun = 0.0
     bsha = 0.0
     itmax = 50
-    tolf = np.float64('1.E-6')
-    toldx = np.float64('1.E-9')
+    tolf = np.float64(np.float32('1.e-6'))  # default-kind literal, stored as the single it is
+    toldx = np.float64(np.float32('1.e-9'))  # default-kind literal, stored as the single it is
     tol_lai = np.float64('.001')
     wtl = 0.0
     a = np.zeros((NVEGWCS, NVEGWCS,), dtype=np.float64)
@@ -6389,46 +6401,53 @@ class _Record:
             f'{name}: component not carried by the flat plan (left to the module)'
         )
 
+import allocationmod_numpy as _allocationmod
+import columndatatype_numpy as _columndatatype
+import columntype_numpy as _columntype
+import elm_varcon_numpy as _elm_varcon
+import elm_varctl_numpy as _elm_varctl
+import elm_varpar_numpy as _elm_varpar
+import pftvarcon_numpy as _pftvarcon
+import photosynthesismod_numpy as _photosynthesismod
+import sharedparamsmod_numpy as _sharedparamsmod
+import topounitdatatype_numpy as _topounitdatatype
+import vegetationdatatype_numpy as _vegetationdatatype
+import vegetationpropertiestype_numpy as _vegetationpropertiestype
+import vegetationtype_numpy as _vegetationtype
+
 def photosynthesis_flat(fn, filterp, esat_tv, eair, oair, cair, rb, btran, dayl_factor, phase, np_, bounds__begp, bounds__endp, canopystate_vars__laisha_z_patch, canopystate_vars__laisun_z_patch, paramsshareinst__q10_mr, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cisha_z_patch, photosyns_vars__cisun_z_patch, photosyns_vars__cp_patch, photosyns_vars__gb_mol_patch, photosyns_vars__gs_mol_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__lmrsha_patch, photosyns_vars__lmrsha_z_patch, photosyns_vars__lmrsun_patch, photosyns_vars__lmrsun_z_patch, photosyns_vars__mbb_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__psnsha_z_patch, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsun_z_patch, photosyns_vars__qe_patch, photosyns_vars__rh_leaf_patch, photosyns_vars__rssha_patch, photosyns_vars__rssha_z_patch, photosyns_vars__rssun_patch, photosyns_vars__rssun_z_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax25_top_patch, photosyns_vars__vcmax_z_patch, solarabs_vars__parsha_z_patch, solarabs_vars__parsun_z_patch, surfalb_vars__nrad_patch, surfalb_vars__tlai_z_patch, surfalb_vars__vcmaxcintsha_patch, surfalb_vars__vcmaxcintsun_patch, top_as__pbot, veg_es__t_a10, veg_es__t_veg, veg_es__thm, veg_ns__leafn, veg_ns__leafn_storage, veg_ns__leafn_xfer, veg_pp__active, veg_pp__column, veg_pp__itype, veg_pp__topounit, veg_ps__leafp, veg_ps__leafp_storage, veg_ps__leafp_xfer, veg_vp__act25, veg_vp__bbbopt, veg_vp__c3psn, veg_vp__cpha, veg_vp__flnr, veg_vp__fnitr, veg_vp__fnr, veg_vp__i_vc, veg_vp__jmaxha, veg_vp__jmaxhd, veg_vp__kcha, veg_vp__koha, veg_vp__leafcn, veg_vp__lmrha, veg_vp__lmrhd, veg_vp__lmrse, veg_vp__mbbopt, veg_vp__qe, veg_vp__s_vc, veg_vp__slatop, veg_vp__theta_cj, veg_vp__tpuha, veg_vp__tpuhd, veg_vp__vcmaxha, veg_vp__vcmaxhd, allocationmod__nu_com_leaf_physiology, elm_varcon__rgas, elm_varctl__carbon_only, elm_varctl__carbonnitrogen_only, elm_varctl__carbonphosphorus_only, elm_varctl__use_c13, elm_varctl__use_cn, elm_varpar__mxpft, elm_varpar__numpft, pftvarcon__jmax_np1, pftvarcon__jmax_np2, pftvarcon__jmax_np3, pftvarcon__noveg, pftvarcon__vcmax_np1, pftvarcon__vcmax_np2, pftvarcon__vcmax_np3, pftvarcon__vcmax_np4):
     bounds = _Record(begp=bounds__begp, endp=bounds__endp)
     canopystate_vars = _Record(laisha_z_patch=canopystate_vars__laisha_z_patch, laisun_z_patch=canopystate_vars__laisun_z_patch)
-    import sharedparamsmod_numpy as _sharedparamsmod
     if not hasattr(getattr(_sharedparamsmod, 'paramsshareinst', None), '__dict__'):
         _sharedparamsmod.paramsshareinst = _Record()
     _sharedparamsmod.paramsshareinst.q10_mr = paramsshareinst__q10_mr
     photosyns_vars = _Record(ac_patch=photosyns_vars__ac_patch, ag_patch=photosyns_vars__ag_patch, aj_patch=photosyns_vars__aj_patch, alphapsnsha_patch=photosyns_vars__alphapsnsha_patch, alphapsnsun_patch=photosyns_vars__alphapsnsun_patch, an_patch=photosyns_vars__an_patch, ap_patch=photosyns_vars__ap_patch, bbb_patch=photosyns_vars__bbb_patch, c3flag_patch=photosyns_vars__c3flag_patch, cisha_z_patch=photosyns_vars__cisha_z_patch, cisun_z_patch=photosyns_vars__cisun_z_patch, cp_patch=photosyns_vars__cp_patch, gb_mol_patch=photosyns_vars__gb_mol_patch, gs_mol_patch=photosyns_vars__gs_mol_patch, kc_patch=photosyns_vars__kc_patch, ko_patch=photosyns_vars__ko_patch, kp_z_patch=photosyns_vars__kp_z_patch, lmrsha_patch=photosyns_vars__lmrsha_patch, lmrsha_z_patch=photosyns_vars__lmrsha_z_patch, lmrsun_patch=photosyns_vars__lmrsun_patch, lmrsun_z_patch=photosyns_vars__lmrsun_z_patch, mbb_patch=photosyns_vars__mbb_patch, psnsha_patch=photosyns_vars__psnsha_patch, psnsha_wc_patch=photosyns_vars__psnsha_wc_patch, psnsha_wj_patch=photosyns_vars__psnsha_wj_patch, psnsha_wp_patch=photosyns_vars__psnsha_wp_patch, psnsha_z_patch=photosyns_vars__psnsha_z_patch, psnsun_patch=photosyns_vars__psnsun_patch, psnsun_wc_patch=photosyns_vars__psnsun_wc_patch, psnsun_wj_patch=photosyns_vars__psnsun_wj_patch, psnsun_wp_patch=photosyns_vars__psnsun_wp_patch, psnsun_z_patch=photosyns_vars__psnsun_z_patch, qe_patch=photosyns_vars__qe_patch, rh_leaf_patch=photosyns_vars__rh_leaf_patch, rssha_patch=photosyns_vars__rssha_patch, rssha_z_patch=photosyns_vars__rssha_z_patch, rssun_patch=photosyns_vars__rssun_patch, rssun_z_patch=photosyns_vars__rssun_z_patch, theta_cj_patch=photosyns_vars__theta_cj_patch, tpu_z_patch=photosyns_vars__tpu_z_patch, vcmax25_top_patch=photosyns_vars__vcmax25_top_patch, vcmax_z_patch=photosyns_vars__vcmax_z_patch)
     solarabs_vars = _Record(parsha_z_patch=solarabs_vars__parsha_z_patch, parsun_z_patch=solarabs_vars__parsun_z_patch)
     surfalb_vars = _Record(nrad_patch=surfalb_vars__nrad_patch, tlai_z_patch=surfalb_vars__tlai_z_patch, vcmaxcintsha_patch=surfalb_vars__vcmaxcintsha_patch, vcmaxcintsun_patch=surfalb_vars__vcmaxcintsun_patch)
-    import topounitdatatype_numpy as _topounitdatatype
     if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
         _topounitdatatype.top_as = _Record()
     _topounitdatatype.top_as.pbot = top_as__pbot
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
         _vegetationdatatype.veg_es = _Record()
     _vegetationdatatype.veg_es.t_a10 = veg_es__t_a10
     _vegetationdatatype.veg_es.t_veg = veg_es__t_veg
     _vegetationdatatype.veg_es.thm = veg_es__thm
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_ns', None), '__dict__'):
         _vegetationdatatype.veg_ns = _Record()
     _vegetationdatatype.veg_ns.leafn = veg_ns__leafn
     _vegetationdatatype.veg_ns.leafn_storage = veg_ns__leafn_storage
     _vegetationdatatype.veg_ns.leafn_xfer = veg_ns__leafn_xfer
-    import vegetationtype_numpy as _vegetationtype
     if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
         _vegetationtype.veg_pp = _Record()
     _vegetationtype.veg_pp.active = veg_pp__active
     _vegetationtype.veg_pp.column = veg_pp__column
     _vegetationtype.veg_pp.itype = veg_pp__itype
     _vegetationtype.veg_pp.topounit = veg_pp__topounit
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_ps', None), '__dict__'):
         _vegetationdatatype.veg_ps = _Record()
     _vegetationdatatype.veg_ps.leafp = veg_ps__leafp
     _vegetationdatatype.veg_ps.leafp_storage = veg_ps__leafp_storage
     _vegetationdatatype.veg_ps.leafp_xfer = veg_ps__leafp_xfer
-    import vegetationpropertiestype_numpy as _vegetationpropertiestype
     if not hasattr(getattr(_vegetationpropertiestype, 'veg_vp', None), '__dict__'):
         _vegetationpropertiestype.veg_vp = _Record()
     _vegetationpropertiestype.veg_vp.act25 = veg_vp__act25
@@ -6457,39 +6476,22 @@ def photosynthesis_flat(fn, filterp, esat_tv, eair, oair, cair, rb, btran, dayl_
     _vegetationpropertiestype.veg_vp.vcmaxha = veg_vp__vcmaxha
     _vegetationpropertiestype.veg_vp.vcmaxhd = veg_vp__vcmaxhd
     atm2lnd_vars = _Record()
-    import allocationmod_numpy as _allocationmod
     _allocationmod.nu_com_leaf_physiology = allocationmod__nu_com_leaf_physiology
-    import elm_varcon_numpy as _elm_varcon
     _elm_varcon.rgas = elm_varcon__rgas
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.carbon_only = elm_varctl__carbon_only
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.carbonnitrogen_only = elm_varctl__carbonnitrogen_only
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.carbonphosphorus_only = elm_varctl__carbonphosphorus_only
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_c13 = elm_varctl__use_c13
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_cn = elm_varctl__use_cn
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.mxpft = elm_varpar__mxpft
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.numpft = elm_varpar__numpft
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.jmax_np1 = pftvarcon__jmax_np1
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.jmax_np2 = pftvarcon__jmax_np2
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.jmax_np3 = pftvarcon__jmax_np3
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.noveg = pftvarcon__noveg
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np1 = pftvarcon__vcmax_np1
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np2 = pftvarcon__vcmax_np2
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np3 = pftvarcon__vcmax_np3
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np4 = pftvarcon__vcmax_np4
     _out = photosynthesis(bounds=bounds, fn=fn, filterp=filterp, esat_tv=esat_tv, eair=eair, oair=oair, cair=cair, rb=rb, btran=btran, dayl_factor=dayl_factor, atm2lnd_vars=atm2lnd_vars, surfalb_vars=surfalb_vars, solarabs_vars=solarabs_vars, canopystate_vars=canopystate_vars, photosyns_vars=photosyns_vars, phase=phase)
     atm2lnd_vars_, surfalb_vars_, solarabs_vars_, canopystate_vars_, photosyns_vars_, = _out
@@ -6541,25 +6543,19 @@ def photosynthesistotal_flat(fn, filterp, np_, canopystate_vars__laisha_patch, c
     canopystate_vars = _Record(laisha_patch=canopystate_vars__laisha_patch, laisun_patch=canopystate_vars__laisun_patch)
     cnstate_vars = _Record(rc14_atm_patch=cnstate_vars__rc14_atm_patch)
     photosyns_vars = _Record(alphapsnsha_patch=photosyns_vars__alphapsnsha_patch, alphapsnsun_patch=photosyns_vars__alphapsnsun_patch, c13_psnsha_patch=photosyns_vars__c13_psnsha_patch, c13_psnsun_patch=photosyns_vars__c13_psnsun_patch, c14_psnsha_patch=photosyns_vars__c14_psnsha_patch, c14_psnsun_patch=photosyns_vars__c14_psnsun_patch, fpsn_patch=photosyns_vars__fpsn_patch, fpsn_wc_patch=photosyns_vars__fpsn_wc_patch, fpsn_wj_patch=photosyns_vars__fpsn_wj_patch, fpsn_wp_patch=photosyns_vars__fpsn_wp_patch, psnsha_patch=photosyns_vars__psnsha_patch, psnsha_wc_patch=photosyns_vars__psnsha_wc_patch, psnsha_wj_patch=photosyns_vars__psnsha_wj_patch, psnsha_wp_patch=photosyns_vars__psnsha_wp_patch, psnsun_patch=photosyns_vars__psnsun_patch, psnsun_wc_patch=photosyns_vars__psnsun_wc_patch, psnsun_wj_patch=photosyns_vars__psnsun_wj_patch, psnsun_wp_patch=photosyns_vars__psnsun_wp_patch, rc13_canair_patch=photosyns_vars__rc13_canair_patch, rc13_psnsha_patch=photosyns_vars__rc13_psnsha_patch, rc13_psnsun_patch=photosyns_vars__rc13_psnsun_patch)
-    import topounitdatatype_numpy as _topounitdatatype
     if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
         _topounitdatatype.top_as = _Record()
     _topounitdatatype.top_as.pc13o2bot = top_as__pc13o2bot
     _topounitdatatype.top_as.pco2bot = top_as__pco2bot
     _topounitdatatype.top_as.po2bot = top_as__po2bot
-    import vegetationtype_numpy as _vegetationtype
     if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
         _vegetationtype.veg_pp = _Record()
     _vegetationtype.veg_pp.gridcell = veg_pp__gridcell
     _vegetationtype.veg_pp.topounit = veg_pp__topounit
     atm2lnd_vars = _Record()
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_c13 = elm_varctl__use_c13
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_c14 = elm_varctl__use_c14
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_cn = elm_varctl__use_cn
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_fates = elm_varctl__use_fates
     _out = photosynthesistotal(fn=fn, filterp=filterp, atm2lnd_vars=atm2lnd_vars, cnstate_vars=cnstate_vars, canopystate_vars=canopystate_vars, photosyns_vars=photosyns_vars)
     _out = (_out,)
@@ -6583,23 +6579,19 @@ def fractionation_flat(fn, filterp, phase, np_, bounds__begp, bounds__endp, cnst
     photosyns_vars = _Record(alphapsnsha_patch=photosyns_vars__alphapsnsha_patch, alphapsnsun_patch=photosyns_vars__alphapsnsun_patch, an_patch=photosyns_vars__an_patch, gb_mol_patch=photosyns_vars__gb_mol_patch, gs_mol_patch=photosyns_vars__gs_mol_patch)
     solarabs_vars = _Record(parsha_z_patch=solarabs_vars__parsha_z_patch, parsun_z_patch=solarabs_vars__parsun_z_patch)
     surfalb_vars = _Record(nrad_patch=surfalb_vars__nrad_patch)
-    import topounitdatatype_numpy as _topounitdatatype
     if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
         _topounitdatatype.top_as = _Record()
     _topounitdatatype.top_as.pbot = top_as__pbot
     _topounitdatatype.top_as.pco2bot = top_as__pco2bot
-    import vegetationtype_numpy as _vegetationtype
     if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
         _vegetationtype.veg_pp = _Record()
     _vegetationtype.veg_pp.column = veg_pp__column
     _vegetationtype.veg_pp.gridcell = veg_pp__gridcell
     _vegetationtype.veg_pp.itype = veg_pp__itype
     _vegetationtype.veg_pp.topounit = veg_pp__topounit
-    import vegetationpropertiestype_numpy as _vegetationpropertiestype
     if not hasattr(getattr(_vegetationpropertiestype, 'veg_vp', None), '__dict__'):
         _vegetationpropertiestype.veg_vp = _Record()
     _vegetationpropertiestype.veg_vp.c3psn = veg_vp__c3psn
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.numpft = elm_varpar__numpft
     _out = fractionation(bounds=bounds, fn=fn, filterp=filterp, cnstate_vars=cnstate_vars, solarabs_vars=solarabs_vars, surfalb_vars=surfalb_vars, photosyns_vars=photosyns_vars, phase=phase)
     _out = (_out,)
@@ -6611,23 +6603,19 @@ def fractionation_flat(fn, filterp, phase, np_, bounds__begp, bounds__endp, cnst
 def photosynthesishydraulicstress_flat(fn, filterp, esat_tv, eair, oair, cair, rb, bsun, bsha, btran, dayl_factor, qsatl, qaf, np_, bounds__begp, bounds__endp, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisha_z_patch, canopystate_inst__laisun_patch, canopystate_inst__laisun_z_patch, canopystate_inst__tlai_patch, canopystate_inst__tsai_patch, canopystate_inst__vegwp_patch, col_pp__dz, col_pp__z, col_wf__qflx_rootsoi, params_inst__ck, params_inst__kmax, params_inst__krmax, params_inst__psi50, paramsshareinst__q10_mr, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__alphapsnsha_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cisha_z_patch, photosyns_inst__cisun_z_patch, photosyns_inst__cp_patch, photosyns_inst__gb_mol_patch, photosyns_inst__gs_mol_sha_patch, photosyns_inst__gs_mol_sun_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__lmrsha_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__lmrsun_patch, photosyns_inst__lmrsun_z_patch, photosyns_inst__mbb_patch, photosyns_inst__psnsha_patch, photosyns_inst__psnsha_wc_patch, photosyns_inst__psnsha_wj_patch, photosyns_inst__psnsha_wp_patch, photosyns_inst__psnsha_z_patch, photosyns_inst__psnsun_patch, photosyns_inst__psnsun_wc_patch, photosyns_inst__psnsun_wj_patch, photosyns_inst__psnsun_wp_patch, photosyns_inst__psnsun_z_patch, photosyns_inst__qe_patch, photosyns_inst__rh_leaf_patch, photosyns_inst__rssha_patch, photosyns_inst__rssha_z_patch, photosyns_inst__rssun_patch, photosyns_inst__rssun_z_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__root_conductance_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__soil_conductance_patch, soilstate_inst__sucsat_col, solarabs_inst__parsha_z_patch, solarabs_inst__parsun_z_patch, surfalb_inst__nrad_patch, surfalb_inst__tlai_z_patch, surfalb_inst__vcmaxcintsha_patch, surfalb_inst__vcmaxcintsun_patch, top_as__pbot, top_as__rhobot, veg_es__t_a10, veg_es__t_veg, veg_es__thm, veg_ns__leafn, veg_ns__leafn_storage, veg_ns__leafn_xfer, veg_pp__active, veg_pp__column, veg_pp__itype, veg_pp__topounit, veg_ps__leafp, veg_ps__leafp_storage, veg_ps__leafp_xfer, veg_vp__act25, veg_vp__bbbopt, veg_vp__c3psn, veg_vp__cpha, veg_vp__croot_stem, veg_vp__flnr, veg_vp__fnitr, veg_vp__fnr, veg_vp__froot_leaf, veg_vp__i_vc, veg_vp__jmaxha, veg_vp__jmaxhd, veg_vp__kcha, veg_vp__koha, veg_vp__leafcn, veg_vp__lmrha, veg_vp__lmrhd, veg_vp__lmrse, veg_vp__mbbopt, veg_vp__qe, veg_vp__root_density, veg_vp__root_radius, veg_vp__s_vc, veg_vp__slatop, veg_vp__stem_leaf, veg_vp__theta_cj, veg_vp__tpuha, veg_vp__tpuhd, veg_vp__vcmaxha, veg_vp__vcmaxhd, veg_wf__qflx_tran_veg, veg_ws__fdry, allocationmod__nu_com_leaf_physiology, elm_varcon__rgas, elm_varcon__rpi, elm_varctl__carbon_only, elm_varctl__carbonnitrogen_only, elm_varctl__carbonphosphorus_only, elm_varctl__use_c13, elm_varctl__use_cn, elm_varpar__mxpft, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi, elm_varpar__numpft, pftvarcon__jmax_np1, pftvarcon__jmax_np2, pftvarcon__jmax_np3, pftvarcon__noveg, pftvarcon__vcmax_np1, pftvarcon__vcmax_np2, pftvarcon__vcmax_np3, pftvarcon__vcmax_np4):
     bounds = _Record(begp=bounds__begp, endp=bounds__endp)
     canopystate_inst = _Record(elai_patch=canopystate_inst__elai_patch, esai_patch=canopystate_inst__esai_patch, htop_patch=canopystate_inst__htop_patch, laisha_patch=canopystate_inst__laisha_patch, laisha_z_patch=canopystate_inst__laisha_z_patch, laisun_patch=canopystate_inst__laisun_patch, laisun_z_patch=canopystate_inst__laisun_z_patch, tlai_patch=canopystate_inst__tlai_patch, tsai_patch=canopystate_inst__tsai_patch, vegwp_patch=canopystate_inst__vegwp_patch)
-    import columntype_numpy as _columntype
     if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
         _columntype.col_pp = _Record()
     _columntype.col_pp.dz = col_pp__dz
     _columntype.col_pp.z = col_pp__z
-    import columndatatype_numpy as _columndatatype
     if not hasattr(getattr(_columndatatype, 'col_wf', None), '__dict__'):
         _columndatatype.col_wf = _Record()
     _columndatatype.col_wf.qflx_rootsoi = col_wf__qflx_rootsoi
-    import photosynthesismod_numpy as _photosynthesismod
     if not hasattr(getattr(_photosynthesismod, 'params_inst', None), '__dict__'):
         _photosynthesismod.params_inst = _Record()
     _photosynthesismod.params_inst.ck = params_inst__ck
     _photosynthesismod.params_inst.kmax = params_inst__kmax
     _photosynthesismod.params_inst.krmax = params_inst__krmax
     _photosynthesismod.params_inst.psi50 = params_inst__psi50
-    import sharedparamsmod_numpy as _sharedparamsmod
     if not hasattr(getattr(_sharedparamsmod, 'paramsshareinst', None), '__dict__'):
         _sharedparamsmod.paramsshareinst = _Record()
     _sharedparamsmod.paramsshareinst.q10_mr = paramsshareinst__q10_mr
@@ -6635,37 +6623,31 @@ def photosynthesishydraulicstress_flat(fn, filterp, esat_tv, eair, oair, cair, r
     soilstate_inst = _Record(bsw_col=soilstate_inst__bsw_col, hk_l_col=soilstate_inst__hk_l_col, hksat_col=soilstate_inst__hksat_col, k_soil_root_patch=soilstate_inst__k_soil_root_patch, root_conductance_patch=soilstate_inst__root_conductance_patch, rootfr_patch=soilstate_inst__rootfr_patch, smp_l_col=soilstate_inst__smp_l_col, soil_conductance_patch=soilstate_inst__soil_conductance_patch, sucsat_col=soilstate_inst__sucsat_col)
     solarabs_inst = _Record(parsha_z_patch=solarabs_inst__parsha_z_patch, parsun_z_patch=solarabs_inst__parsun_z_patch)
     surfalb_inst = _Record(nrad_patch=surfalb_inst__nrad_patch, tlai_z_patch=surfalb_inst__tlai_z_patch, vcmaxcintsha_patch=surfalb_inst__vcmaxcintsha_patch, vcmaxcintsun_patch=surfalb_inst__vcmaxcintsun_patch)
-    import topounitdatatype_numpy as _topounitdatatype
     if not hasattr(getattr(_topounitdatatype, 'top_as', None), '__dict__'):
         _topounitdatatype.top_as = _Record()
     _topounitdatatype.top_as.pbot = top_as__pbot
     _topounitdatatype.top_as.rhobot = top_as__rhobot
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_es', None), '__dict__'):
         _vegetationdatatype.veg_es = _Record()
     _vegetationdatatype.veg_es.t_a10 = veg_es__t_a10
     _vegetationdatatype.veg_es.t_veg = veg_es__t_veg
     _vegetationdatatype.veg_es.thm = veg_es__thm
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_ns', None), '__dict__'):
         _vegetationdatatype.veg_ns = _Record()
     _vegetationdatatype.veg_ns.leafn = veg_ns__leafn
     _vegetationdatatype.veg_ns.leafn_storage = veg_ns__leafn_storage
     _vegetationdatatype.veg_ns.leafn_xfer = veg_ns__leafn_xfer
-    import vegetationtype_numpy as _vegetationtype
     if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
         _vegetationtype.veg_pp = _Record()
     _vegetationtype.veg_pp.active = veg_pp__active
     _vegetationtype.veg_pp.column = veg_pp__column
     _vegetationtype.veg_pp.itype = veg_pp__itype
     _vegetationtype.veg_pp.topounit = veg_pp__topounit
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_ps', None), '__dict__'):
         _vegetationdatatype.veg_ps = _Record()
     _vegetationdatatype.veg_ps.leafp = veg_ps__leafp
     _vegetationdatatype.veg_ps.leafp_storage = veg_ps__leafp_storage
     _vegetationdatatype.veg_ps.leafp_xfer = veg_ps__leafp_xfer
-    import vegetationpropertiestype_numpy as _vegetationpropertiestype
     if not hasattr(getattr(_vegetationpropertiestype, 'veg_vp', None), '__dict__'):
         _vegetationpropertiestype.veg_vp = _Record()
     _vegetationpropertiestype.veg_vp.act25 = veg_vp__act25
@@ -6698,58 +6680,34 @@ def photosynthesishydraulicstress_flat(fn, filterp, esat_tv, eair, oair, cair, r
     _vegetationpropertiestype.veg_vp.tpuhd = veg_vp__tpuhd
     _vegetationpropertiestype.veg_vp.vcmaxha = veg_vp__vcmaxha
     _vegetationpropertiestype.veg_vp.vcmaxhd = veg_vp__vcmaxhd
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_wf', None), '__dict__'):
         _vegetationdatatype.veg_wf = _Record()
     _vegetationdatatype.veg_wf.qflx_tran_veg = veg_wf__qflx_tran_veg
-    import vegetationdatatype_numpy as _vegetationdatatype
     if not hasattr(getattr(_vegetationdatatype, 'veg_ws', None), '__dict__'):
         _vegetationdatatype.veg_ws = _Record()
     _vegetationdatatype.veg_ws.fdry = veg_ws__fdry
     atm2lnd_inst = _Record()
-    import allocationmod_numpy as _allocationmod
     _allocationmod.nu_com_leaf_physiology = allocationmod__nu_com_leaf_physiology
-    import elm_varcon_numpy as _elm_varcon
     _elm_varcon.rgas = elm_varcon__rgas
-    import elm_varcon_numpy as _elm_varcon
     _elm_varcon.rpi = elm_varcon__rpi
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.carbon_only = elm_varctl__carbon_only
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.carbonnitrogen_only = elm_varctl__carbonnitrogen_only
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.carbonphosphorus_only = elm_varctl__carbonphosphorus_only
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_c13 = elm_varctl__use_c13
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_cn = elm_varctl__use_cn
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.mxpft = elm_varpar__mxpft
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.mxpft_nc = elm_varpar__mxpft_nc
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.nlevgrnd = elm_varpar__nlevgrnd
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.nlevsno = elm_varpar__nlevsno
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.nlevsoi = elm_varpar__nlevsoi
-    import elm_varpar_numpy as _elm_varpar
     _elm_varpar.numpft = elm_varpar__numpft
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.jmax_np1 = pftvarcon__jmax_np1
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.jmax_np2 = pftvarcon__jmax_np2
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.jmax_np3 = pftvarcon__jmax_np3
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.noveg = pftvarcon__noveg
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np1 = pftvarcon__vcmax_np1
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np2 = pftvarcon__vcmax_np2
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np3 = pftvarcon__vcmax_np3
-    import pftvarcon_numpy as _pftvarcon
     _pftvarcon.vcmax_np4 = pftvarcon__vcmax_np4
     _out = photosynthesishydraulicstress(bounds=bounds, fn=fn, filterp=filterp, esat_tv=esat_tv, eair=eair, oair=oair, cair=cair, rb=rb, dayl_factor=dayl_factor, qsatl=qsatl, qaf=qaf, atm2lnd_inst=atm2lnd_inst, soilstate_inst=soilstate_inst, surfalb_inst=surfalb_inst, solarabs_inst=solarabs_inst, canopystate_inst=canopystate_inst, photosyns_inst=photosyns_inst, bsun=bsun, bsha=bsha, btran=btran)
     bsun_, bsha_, btran_, soilstate_inst_, canopystate_inst_, photosyns_inst_, = _out

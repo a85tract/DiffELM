@@ -30,7 +30,7 @@ import pftvarcon_numpy as _pftvarcon
 import shr_infnan_mod_numpy as _shr_infnan_mod
 import soilorder_varcon_numpy as _soilorder_varcon
 import spmdmod_numpy as _spmdmod
-import timeinfomod_numpy as _timeinfomod
+import timeinfomod_numpy as _tim
 import tracer_varcon_numpy as _tracer_varcon
 import urbanparamstype_numpy as _urbanparamstype
 
@@ -266,6 +266,18 @@ def _f_rstep_lb(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
     if hi is not None:
         index = hi - lb
         stop = index - 1 if index >= 1 else None
+    return slice(start, stop, st)
+
+
+def _f_rstep_any(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
+    """Fortran lo:hi:st with a step of either sign (a variable the source
+    reads at run time), inclusive edges, declared lower bound lb; either
+    edge may be implied. Ascending, the stop edge is one past ``hi``;
+    descending, ``_f_rstep_lb`` works it out (#75)."""
+    if st < 0:
+        return _f_rstep_lb(lo, hi, st, lb)
+    start = None if lo is None else lo - lb
+    stop = None if hi is None else hi - lb + 1
     return slice(start, stop, st)
 
 
@@ -7871,7 +7883,7 @@ def col_cf_setvalues(this, num_column, filter_column, value_column):
                 this.decomp_cpools_sourcesink[i - 1, j - 1, k - 1] = value_column
                 this.decomp_cpools_transport_tendency[i - 1, j - 1, k - 1] = value_column
     # B005 <- L7928-L7942
-    if ((_timeinfomod.nstep_mod == 0) or _elm_time_manager.is_first_restart_step()):
+    if ((_tim.nstep_mod == 0) or _elm_time_manager.is_first_restart_step()):
         for k in range(1, _elm_varpar.ndecomp_pools + 1):
             for j in range(1, _elm_varpar.nlevdecomp_full + 1):
                 for fi in range(1, num_column + 1):
@@ -9563,7 +9575,7 @@ def col_nf_setvalues(this, num_column, filter_column, value_column):
                 i = filter_column[fi - 1]
                 this.decomp_npools_sourcesink[i - 1, j - 1, k - 1] = value_column
     # B007 <- L9664-L9698
-    if ((_timeinfomod.nstep_mod == 0) or _elm_time_manager.is_first_restart_step()):
+    if ((_tim.nstep_mod == 0) or _elm_time_manager.is_first_restart_step()):
         for k in range(1, _elm_varpar.ndecomp_pools + 1):
             for j in range(1, _elm_varpar.nlevdecomp_full + 1):
                 for fi in range(1, num_column + 1):
@@ -10899,7 +10911,7 @@ def col_pf_setvalues(this, num_column, filter_column, value_column):
                 this.decomp_ppools_transport_tendency[i - 1, j - 1, k - 1] = value_column
                 this.decomp_ppools_yield_vr[i - 1, j - 1, k - 1] = value_column
     # B007 <- L11208-L11230
-    if ((_timeinfomod.nstep_mod == 0) or _elm_time_manager.is_first_restart_step()):
+    if ((_tim.nstep_mod == 0) or _elm_time_manager.is_first_restart_step()):
         for k in range(1, _elm_varpar.ndecomp_pools + 1):
             for j in range(1, _elm_varpar.nlevdecomp_full + 1):
                 for fi in range(1, num_column + 1):

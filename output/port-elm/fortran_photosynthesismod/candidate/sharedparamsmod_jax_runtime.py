@@ -47,9 +47,12 @@ __all__ = [
     "_f_dim",
     "_f_ecall",
     "_f_epsilon",
+    "_f_float32",
+    "_f_float64",
     "_f_fmt_write",
     "_f_fori",
     "_f_huge",
+    "_f_int",
     "_f_int_div",
     "_f_len_trim",
     "_f_list_write",
@@ -63,9 +66,11 @@ __all__ = [
     "_f_pymax",
     "_f_pymin",
     "_f_rstep",
+    "_f_rstep_any",
     "_f_rstep_lb",
     "_f_seq_tail_out",
     "_f_sign",
+    "_f_sign1",
     "_f_sqrt",
     "_f_tiny",
     "_f_trim",
@@ -83,6 +88,7 @@ __all__ = [
     "_f_vpow",
     "_f_vsum",
     "_f_while",
+    "_f_window",
     "_fstr_eq",
     "jax",
     "jnp",
@@ -142,10 +148,56 @@ def _f_modulo(a, p):
     return jnp.mod(jnp.asarray(a), p)
 
 
+def _f_int(x, kind=None):
+    """Fortran INT: truncate toward zero, into an integer of the given kind.
+
+    The counterpart of the NumPy anchor's ``_f_int``: gfortran emits the
+    hardware conversion, which answers every value it cannot represent -- NaN
+    and overflow alike -- with the most negative integer of the kind, and a
+    body that has just taken ``LOG`` of something non-positive is where that
+    happens. Matched here so a lowered kernel agrees with the anchor on that
+    edge rather than inheriting XLA's own out-of-range convention.
+    """
+    dtype = jnp.int64 if int(kind or 4) == 8 else jnp.int32
+    limit = 2147483648.0 * (2**32 if dtype is jnp.int64 else 1)
+    x_ = jnp.asarray(x)
+    if jnp.issubdtype(x_.dtype, jnp.integer):
+        return x_.astype(dtype)
+    trunc = jnp.trunc(x_)
+    in_range = (trunc >= -limit) & (trunc < limit)  # NaN compares false -> clamp
+    return jnp.where(in_range, trunc, -limit).astype(dtype)
+
+
 def _f_int_div(a, b):
-    """Fortran integer division truncates toward zero."""
+    """Fortran integer division truncates toward zero.
+
+    Two Python integers stay a Python integer: a constant folded at trace
+    time, weakly typed, so ``modulo(local_time - irrig_start_time, ...)``
+    over an int32 local stays int32. As arrays they would be int64 under
+    x64, and the int64 spread into a ``cond`` arm whose other arm carried
+    the int32 the local was declared with (ELM's irrigation clock)."""
+    if isinstance(a, (int, np.integer)) and isinstance(b, (int, np.integer)):
+        return int(a / b)
     a_, b_ = jnp.asarray(a), jnp.asarray(b)
     return jnp.trunc(a_ / b_).astype(jnp.result_type(a_, b_))
+
+
+def _f_float64(x):
+    """``real(x, r8)``: a Python or NumPy scalar stays NumPy's, so an
+    ``int(...)`` over a static expression around it is a Python int at trace
+    time (and a loop it bounds a scan); a tracer -- a static dummy where the
+    kernel is inlined with a computed actual (#62) -- is ``jnp``'s. Same bits
+    either way."""
+    if isinstance(x, (int, float, np.generic)):
+        return np.float64(x)
+    return jnp.asarray(x, dtype=jnp.float64)
+
+
+def _f_float32(x):
+    """``real(x, r4)``; see ``_f_float64``."""
+    if isinstance(x, (int, float, np.generic)):
+        return np.float32(x)
+    return jnp.asarray(x, dtype=jnp.float32)
 
 
 def _f_nint(x):
@@ -466,6 +518,48 @@ def _f_rstep_lb(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
     if hi is not None:
         index = hi - lb
         stop = index - 1 if index >= 1 else None
+    return slice(start, stop, st)
+
+
+def _f_sign1(step: Any) -> Any:
+    """``1 if step > 0 else -1``, the term the emitter adds to a variable-step
+    DO loop's stop edge: a Python int for a Python int, so a static trip
+    count stays static; ``jnp.sign`` for a tracer (a step the enclosing
+    loop carries), where the conditional was a bool of a tracer (#77)."""
+    if isinstance(step, (int, np.integer)):
+        return 1 if int(step) > 0 else -1
+    return jnp.sign(step)
+
+
+def _f_window(length: Any, lo: Any, hi: Any, step: Any) -> Any:
+    """The mask over ``arange(length)`` of the section ``lo:hi:step``,
+    zero-based, both edges inclusive, the step of either sign -- a tracer
+    or a Python integer. An edge that is None is the end of the axis the
+    step walks from (``lo``) or to (``hi``). CLUBB's
+    ``field(i, k_start:k_end:grid_dir_indx)`` with traced edges and a step
+    that is 1 or -1 with the grid's direction: no slice can take it under
+    jit, so the whole axis is read and this says which of it was meant
+    (#66, #75)."""
+    positions = jnp.arange(length)
+    sign = jnp.sign(step)
+    first = jnp.where(sign > 0, 0, length - 1) if lo is None else lo
+    last = jnp.where(sign > 0, length - 1, 0) if hi is None else hi
+    return (
+        ((positions - first) * sign >= 0)
+        & ((last - positions) * sign >= 0)
+        & ((positions - first) % step == 0)
+    )
+
+
+def _f_rstep_any(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
+    """Fortran lo:hi:st with a step of either sign, inclusive edges, declared
+    lower bound lb; either edge may be implied. The step has to be a
+    Python integer here -- a slice cannot take a tracer; the tree rewrite
+    spells a traced window as a mask instead (#75, #66)."""
+    if st < 0:
+        return _f_rstep_lb(lo, hi, st, lb)
+    start = None if lo is None else lo - lb
+    stop = None if hi is None else hi - lb + 1
     return slice(start, stop, st)
 
 

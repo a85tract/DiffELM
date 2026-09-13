@@ -254,6 +254,18 @@ def _f_rstep_lb(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
     return slice(start, stop, st)
 
 
+def _f_rstep_any(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
+    """Fortran lo:hi:st with a step of either sign (a variable the source
+    reads at run time), inclusive edges, declared lower bound lb; either
+    edge may be implied. Ascending, the stop edge is one past ``hi``;
+    descending, ``_f_rstep_lb`` works it out (#75)."""
+    if st < 0:
+        return _f_rstep_lb(lo, hi, st, lb)
+    start = None if lo is None else lo - lb
+    stop = None if hi is None else hi - lb + 1
+    return slice(start, stop, st)
+
+
 def _f_vdot(a: Any, b: Any) -> Any:
     """Fortran DOT_PRODUCT accumulates in order; np.dot (BLAS/pairwise)
     rounds differently."""
@@ -3134,23 +3146,23 @@ class _Record:
             f'{name}: component not carried by the flat plan (left to the module)'
         )
 
+import elm_varctl_numpy as _elm_varctl
+import landunittype_numpy as _landunittype
+import vegetationtype_numpy as _vegetationtype
+
 def photosyns_vars_timestepinit_flat(np_, bounds__begp, bounds__endp, lun_pp__itype, lun_pp__lakpoi, photosyns_vars__alphapsnsha_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__rc13_psnsun_patch, veg_pp__is_on_crop_col, veg_pp__is_on_soil_col, veg_pp__landunit, elm_varctl__use_c13, elm_varctl__use_c14):
     bounds = _Record(begp=bounds__begp, endp=bounds__endp)
-    import landunittype_numpy as _landunittype
     if not hasattr(getattr(_landunittype, 'lun_pp', None), '__dict__'):
         _landunittype.lun_pp = _Record()
     _landunittype.lun_pp.itype = lun_pp__itype
     _landunittype.lun_pp.lakpoi = lun_pp__lakpoi
     photosyns_vars = _Record(alphapsnsha_patch=photosyns_vars__alphapsnsha_patch, alphapsnsun_patch=photosyns_vars__alphapsnsun_patch, c13_psnsha_patch=photosyns_vars__c13_psnsha_patch, c13_psnsun_patch=photosyns_vars__c13_psnsun_patch, c14_psnsha_patch=photosyns_vars__c14_psnsha_patch, c14_psnsun_patch=photosyns_vars__c14_psnsun_patch, fpsn_patch=photosyns_vars__fpsn_patch, fpsn_wc_patch=photosyns_vars__fpsn_wc_patch, fpsn_wj_patch=photosyns_vars__fpsn_wj_patch, fpsn_wp_patch=photosyns_vars__fpsn_wp_patch, psnsha_patch=photosyns_vars__psnsha_patch, psnsha_wc_patch=photosyns_vars__psnsha_wc_patch, psnsha_wj_patch=photosyns_vars__psnsha_wj_patch, psnsha_wp_patch=photosyns_vars__psnsha_wp_patch, psnsun_patch=photosyns_vars__psnsun_patch, psnsun_wc_patch=photosyns_vars__psnsun_wc_patch, psnsun_wj_patch=photosyns_vars__psnsun_wj_patch, psnsun_wp_patch=photosyns_vars__psnsun_wp_patch, rc13_canair_patch=photosyns_vars__rc13_canair_patch, rc13_psnsha_patch=photosyns_vars__rc13_psnsha_patch, rc13_psnsun_patch=photosyns_vars__rc13_psnsun_patch)
-    import vegetationtype_numpy as _vegetationtype
     if not hasattr(getattr(_vegetationtype, 'veg_pp', None), '__dict__'):
         _vegetationtype.veg_pp = _Record()
     _vegetationtype.veg_pp.is_on_crop_col = veg_pp__is_on_crop_col
     _vegetationtype.veg_pp.is_on_soil_col = veg_pp__is_on_soil_col
     _vegetationtype.veg_pp.landunit = veg_pp__landunit
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_c13 = elm_varctl__use_c13
-    import elm_varctl_numpy as _elm_varctl
     _elm_varctl.use_c14 = elm_varctl__use_c14
     _out = photosyns_vars_timestepinit(photosyns_vars=photosyns_vars, bounds=bounds)
     _out = (_out,)

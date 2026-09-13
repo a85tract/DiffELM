@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Run the generated NumPy and JAX photosynthesis on one recorded call and
-say how far each is from the Fortran.
+"""Run the generated NumPy and JAX photosynthesis or canopy fluxes on one
+recorded call and say how far each is from the Fortran.
 
     python tools/run_call.py examples/brazil_sp_noon_photosynthesis_flat_0033.txt
     python tools/run_call.py examples/brazil_sp_phs_noon_photosynthesishydraulicstress_flat_0033.txt --numpy-only
+    python tools/run_call.py examples/brazil_sp_noon_canopyfluxes_flat_0001.txt
 
 The dump is one call of the routine as ELM made it (inputs before the
 call, outputs after it, one value per line in Fortran order). The kernel
 is the one the dump's name carries (``photosynthesis_flat``,
-``photosynthesishydraulicstress_flat``, ``photosynthesistotal_flat``).
+``photosynthesishydraulicstress_flat``, ``photosynthesistotal_flat``,
+``canopyfluxes_flat``), and the module is the kernel's.
 Needs numpy and scipy; jax for the kernel. Nothing from the translation
 engine.
 """
@@ -21,11 +23,18 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GENERATED = HERE.parent / "output" / "port-elm" / "fortran_photosynthesismod" / "candidate"
+PORTED = HERE.parent / "output" / "port-elm"
 
 import numpy as np  # noqa: E402
 
-KERNELS = ("photosynthesishydraulicstress_flat", "photosynthesistotal_flat", "photosynthesis_flat")
+# kernel -> the module that defines it; its candidate directory is
+# output/port-elm/fortran_<module>/candidate.
+KERNELS = {
+    "photosynthesishydraulicstress_flat": "photosynthesismod",
+    "photosynthesistotal_flat": "photosynthesismod",
+    "photosynthesis_flat": "photosynthesismod",
+    "canopyfluxes_flat": "canopyfluxesmod",
+}
 
 
 def parse_dump(text: str) -> tuple[dict, dict]:
@@ -110,17 +119,29 @@ def report(label: str, got, names: list[str], outputs: dict, seconds: float) -> 
         if not finite.any():
             continue
         rel = np.max(np.abs(value[finite] - ref[finite]) / np.maximum(np.abs(ref[finite]), 1e-300))
-        rows.append((name, ulp_distance(value[finite], ref[finite]), float(rel), int(value[finite].size)))
+        # The gate's two measures: the ULP distance over the *dominant*
+        # elements only (within 1e-3 of the array's largest magnitude), and
+        # the difference relative to the array's scale rather than to each
+        # element's own. A residual of near-equal quantities (CanopyFluxes'
+        # h2ocan, 1e-18 left of 1e-2) is astronomically far in plain ULP and
+        # element-relative terms, and within 1e-11 of the array in the gate's.
+        scale = float(np.abs(ref[finite]).max()) or 1e-300
+        dominant = finite & (np.abs(ref) >= 1e-3 * scale)
+        rows.append((name, ulp_distance(value[finite], ref[finite]), float(rel), int(value[finite].size),
+                     ulp_distance(value[dominant], ref[dominant]),
+                     float(np.abs(value[finite] - ref[finite]).max() / scale)))
     exact = sum(1 for r in rows if r[1] == 0)
     points = sum(r[3] for r in rows)
     print(f"{label}: {len(rows)} outputs, {points} values, {seconds:.1f} s")
     print(f"  bit-exact outputs: {exact}/{len(rows)}; max ULP distance {max(r[1] for r in rows)}, "
           f"max relative difference {max(r[2] for r in rows):.2e}")
+    print(f"  the gate's measures: dominant ULP {max(r[4] for r in rows)}, "
+          f"max difference relative to each array's scale {max(r[5] for r in rows):.2e}")
     worst = sorted(rows, key=lambda r: -r[1])[:3]
     if worst and worst[0][1] > 0:
         print("  furthest outputs:")
-        for name, ulp, rel, _ in worst:
-            print(f"    {name:40s} {ulp:6d} ULP   {rel:.2e} rel")
+        for name, ulp, rel, _, dom, arel in worst:
+            print(f"    {name:40s} {ulp:6d} ULP   {rel:.2e} rel   (dominant {dom} ULP, {arel:.2e} of the array's scale)")
 
 
 def main() -> int:
@@ -132,14 +153,17 @@ def main() -> int:
     kernel = args.kernel or next((k for k in KERNELS if k in args.dump.name), None)
     if kernel is None:
         raise SystemExit(f"cannot tell the kernel from {args.dump.name}; give --kernel")
-    sys.path.insert(0, str(GENERATED))
+    module = KERNELS.get(kernel, "photosynthesismod")
+    sys.path.insert(0, str(PORTED / f"fortran_{module}" / "candidate"))
     inputs, outputs = parse_dump(args.dump.read_text())
-    import photosynthesismod_numpy as anchor
+    import importlib
+
+    anchor = importlib.import_module(f"{module}_numpy")
 
     signature = anchor._SIGNATURES[kernel]
     names = [a["name"] for a in signature["args"] if a["intent"] != "IN"]
     values = arguments(signature, inputs)
-    head = " ".join(f"{k}={inputs[k]}" for k in ("fn", "phase", "np_") if k in inputs)
+    head = " ".join(f"{k}={inputs[k]}" for k in ("fn", "num_nolakeurbanp", "phase", "np_") if k in inputs)
     print(f"{args.dump.name}: {kernel} {head} -- {len(values)} arguments, {len(names)} outputs")
 
     t = time.perf_counter()
@@ -150,7 +174,7 @@ def main() -> int:
 
     import jax
     import jax.numpy as jnp
-    import photosynthesismod_jax as ported
+    ported = importlib.import_module(f"{module}_jax")
 
     jargs = [jnp.asarray(v) if isinstance(v, np.ndarray) else v for v in values]
     t = time.perf_counter()

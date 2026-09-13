@@ -1,0 +1,9 @@
+{
+  "output": "output",
+  "oracle": "dump-replay",
+  "stages": {
+    "dump-replay": {
+      "dumps": "output/recorded.cf.noon/dumps/fortran_canopyfluxesmod"
+    }
+  }
+}

@@ -254,6 +254,18 @@ def _f_rstep_lb(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
     return slice(start, stop, st)
 
 
+def _f_rstep_any(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
+    """Fortran lo:hi:st with a step of either sign (a variable the source
+    reads at run time), inclusive edges, declared lower bound lb; either
+    edge may be implied. Ascending, the stop edge is one past ``hi``;
+    descending, ``_f_rstep_lb`` works it out (#75)."""
+    if st < 0:
+        return _f_rstep_lb(lo, hi, st, lb)
+    start = None if lo is None else lo - lb
+    stop = None if hi is None else hi - lb + 1
+    return slice(start, stop, st)
+
+
 def _f_vdot(a: Any, b: Any) -> Any:
     """Fortran DOT_PRODUCT accumulates in order; np.dot (BLAS/pairwise)
     rounds differently."""
@@ -2383,20 +2395,21 @@ class _Record:
             f'{name}: component not carried by the flat plan (left to the module)'
         )
 
+import columntype_numpy as _columntype
+import gridcelltype_numpy as _gridcelltype
+import spmdmod_numpy as _spmdmod
+import topounit_varcon_numpy as _topounit_varcon
+
 def surfacealbedoinittimeconst_flat(np_, bounds__begc, bounds__begg, bounds__endc, bounds__endg, col_pp__gridcell, col_pp__topounit, grc_pp__topi, spmdmod__masterproc, topounit_varcon__max_topounits):
     bounds = _Record(begc=bounds__begc, begg=bounds__begg, endc=bounds__endc, endg=bounds__endg)
-    import columntype_numpy as _columntype
     if not hasattr(getattr(_columntype, 'col_pp', None), '__dict__'):
         _columntype.col_pp = _Record()
     _columntype.col_pp.gridcell = col_pp__gridcell
     _columntype.col_pp.topounit = col_pp__topounit
-    import gridcelltype_numpy as _gridcelltype
     if not hasattr(getattr(_gridcelltype, 'grc_pp', None), '__dict__'):
         _gridcelltype.grc_pp = _Record()
     _gridcelltype.grc_pp.topi = grc_pp__topi
-    import spmdmod_numpy as _spmdmod
     _spmdmod.masterproc = spmdmod__masterproc
-    import topounit_varcon_numpy as _topounit_varcon
     _topounit_varcon.max_topounits = topounit_varcon__max_topounits
     _out = surfacealbedoinittimeconst(bounds=bounds)
     return None

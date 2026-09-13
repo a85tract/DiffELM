@@ -38,7 +38,7 @@ import pftvarcon_numpy as _pftvarcon
 import shr_infnan_mod_numpy as _shr_infnan_mod
 import soilorder_varcon_numpy as _soilorder_varcon
 import spmdmod_numpy as _spmdmod
-import timeinfomod_numpy as _timeinfomod
+import timeinfomod_numpy as _tim
 import tracer_varcon_numpy as _tracer_varcon
 import urbanparamstype_numpy as _urbanparamstype
 
