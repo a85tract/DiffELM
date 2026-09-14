@@ -126,21 +126,63 @@ default, filter slices as call actuals, generic dispatch by arity,
 own-module state as kernel closure, integer division dtypes, the
 conditioning check).
 
-**Re-gated 2026-09-13 at engine `14b3b51`, on `main`.** The candidates
-here are that engine's and the eight runs behind them are the
-`gate_*.engine-14b3b51.log` files: both recipes on the three
-Photosynthesis noon recordings and on the CanopyFluxes one. The engine had
-moved a long way since these units were last accepted -- `timeinfoMod` is a
-translated module now rather than a stand-in, `photosynthesismod_numpy.py`
-is a hundred lines different, every generated runtime gained shims -- and
-not one verdict moved with it: 129,024 points bit-exact on `brazil_sp` and
-`brazil_bgc`, 267,264 on `brazil_sp_phs`, 6,706 on the CanopyFluxes
-recording; 101,616 and 98,736 dominant points within 31 ULP on the two
-Photosynthesis JAX kernels, every one of 267,264 within 23 ULP on the
-hydraulic-stress one, and the CanopyFluxes kernel toleranced at the same
-954,368 ULP and 1.523e-11, inside the reference's own measured spread.
-Earlier candidates came from the `constant-setter-state` branch at
-`daa4665`, a commit the rebase before the merge left behind.
+**Re-gated 2026-09-13 at engine `405f13d`, on `main`.** The candidates here
+are that engine's and the ten runs behind them are the
+`gate_*.engine-405f13d.log` files: both recipes on the three Photosynthesis
+noon recordings, on the CanopyFluxes noon recording, and on a **diurnal
+CanopyFluxes recording** -- 48 half-hourly calls of `brazil_sp`, nstep
+17521 to 17568 (`output/recorded.cf.diurnal`), which is here for the first
+time.
+
+Three things moved, and they are not the same kind of thing.
+
+**The translations are bit-exact, on a whole day.** 82,192 points on the
+diurnal recording, every one of them; 129,024 on `brazil_sp` and
+`brazil_bgc`, 267,264 on `brazil_sp_phs`, 6,706 on the CanopyFluxes noon
+call. The day found a real defect on the way: `uaf(p)**2._r8` is a real
+power, and the emitter called `pow` where gfortran folds the multiplication
+(RecastEngine-Pro #80). Two points of 321,888 differed by 1 ULP -- too rare
+for a single recorded call to see, which is why the noon recording had
+passed for weeks.
+
+**The point counts fell, because they were overstated.** ELM allocates a
+patch array over every subgrid slot a gridcell could hold and writes
+`spval` into the unused ones; those compare equal on both sides and were
+counted as points a translation had been verified on. Declared as a fill
+(#83), they are out of the count and out of the gate's scale: the diurnal
+translation reports 82,192 where it would have said 321,888, and the noon
+Photosynthesis port 44,928 where it said 101,616. Nothing was verified that
+was not verified before; the number says what it means now.
+
+**Three port gates are red, and none of them is a defect.** With the fill no
+longer setting the scale, the ULP tier fires on these arrays for the first
+time, and ELM's kernels do not meet 32 ULP per element:
+
+| recording | dominant ULP | max_rel (gate 1e-12) | measured envelope | verdict |
+|---|---|---|---|---|
+| `brazil_sp_phs` noon | 23 | -- | -- | passes, `ulp_bounded` |
+| CanopyFluxes noon | 1,115 | 4.4e-14 | inside it | passes, `conditioning` |
+| `brazil_sp` noon | 144 | 1.9e-14 | 18 ULP | **red**, ULP tier only |
+| `brazil_bgc` noon | 185 | 2.3e-14 | 25 ULP | **red**, ULP tier only |
+| CanopyFluxes diurnal | 246,788 | 1.1e-12 | 460 ULP | **red**, ULP tier only |
+
+The relative tier is never what fails: this port agrees to 1.9e-14 to
+4.4e-14, two orders inside the gate that was set for it. What fails is a
+32-ULP bound, about 3.5e-15 relative, measured on CLUBB and carried here
+unargued -- and CLUBB's kernels are algebra where ELM's CanopyFluxes is
+forty-one passes of a leaf-temperature solve over about 125 transcendental
+sites. The diurnal outlier is arithmetic, not translation: `u10 = ur -
+ustar/vkc*(...)` subtracts two quantities of order 1.44 and leaves 0.0053,
+so an ordinary 1.5e-13 relative error on the subtrahend is the whole of the
+residual's 2.1e-13. Every quantity it is formed from has a bit-exact NumPy
+translation. The open question is on RecastEngine-Pro #81; the gates are
+left red against it rather than green behind a measure that could not fire.
+
+One verdict did improve: the CanopyFluxes noon port was toleranced at
+954,368 ULP and 1.5e-11 before, and is 1,115 ULP and 4.4e-14 now. Canopy
+water is a state minus two near-equal fluxes, and judging that residue
+against the value it updated rather than against itself (#84) is the
+difference.
 
 ### Derivatives
 

@@ -2320,7 +2320,7 @@ def initcold(this, bounds):
                     clay = this.cellclay_col[c - 1, lev - 1]
                     sand = this.cellsand_col[c - 1, lev - 1]
                     gravel = this.cellgrvl_col[c - 1, lev - 1]
-                    om_frac = (((this.cellorg_col[c - 1, lev - 1] / organic_max)) ** F_2P)
+                    om_frac = (((this.cellorg_col[c - 1, lev - 1] / organic_max)) * ((this.cellorg_col[c - 1, lev - 1] / organic_max)))
                 else:
                     clay = this.cellclay_col[c - 1, _elm_varpar.nlevsoi - 1]
                     sand = this.cellsand_col[c - 1, _elm_varpar.nlevsoi - 1]

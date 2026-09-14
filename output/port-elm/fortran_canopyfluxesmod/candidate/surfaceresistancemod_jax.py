@@ -177,7 +177,7 @@ def _calc_beta_leepielke1992_flat_k_impl(num_nolakec, filter_nolakec, soilbeta, 
                         fac_fc, soilbeta = _c
                         fac_fc = _f_min(1.0, wx / soilstate_vars__watfc_col[c - 1, 0])
                         fac_fc = _f_max(fac_fc, F_0P01)
-                        soilbeta = soilbeta.at[c - bounds__begc].set((1.0 - col_ws__frac_sno[c - 1] - col_ws__frac_h2osfc[c - 1]) * F_0P25 * (jnp.where(1.0 - jnp.cos(SHR_CONST_PI * fac_fc) > 0.0, 1.0 - jnp.cos(SHR_CONST_PI * fac_fc), 1.0) ** F_2P * jnp.where(1.0 - jnp.cos(SHR_CONST_PI * fac_fc) > 0.0, 1.0, 0.0)) + col_ws__frac_sno[c - 1] + col_ws__frac_h2osfc[c - 1])
+                        soilbeta = soilbeta.at[c - bounds__begc].set((1.0 - col_ws__frac_sno[c - 1] - col_ws__frac_h2osfc[c - 1]) * F_0P25 * ((1.0 - jnp.cos(SHR_CONST_PI * fac_fc)) * (1.0 - jnp.cos(SHR_CONST_PI * fac_fc))) + col_ws__frac_sno[c - 1] + col_ws__frac_h2osfc[c - 1])
                         return (fac_fc, soilbeta)
 
                     def _false_1(_c):
@@ -239,7 +239,7 @@ def _calc_beta_leepielke1992_flat_k_impl(num_nolakec, filter_nolakec, soilbeta, 
                                         fac_fc, soilbeta = _c
                                         fac_fc = _f_min(1.0, wx / soilstate_vars__watfc_col[c - 1, 0])
                                         fac_fc = _f_max(fac_fc, F_0P01)
-                                        soilbeta = soilbeta.at[c - bounds__begc].set((1.0 - col_ws__frac_sno[c - 1] - col_ws__frac_h2osfc[c - 1]) * F_0P25 * (jnp.where(1.0 - jnp.cos(SHR_CONST_PI * fac_fc) > 0.0, 1.0 - jnp.cos(SHR_CONST_PI * fac_fc), 1.0) ** F_2P * jnp.where(1.0 - jnp.cos(SHR_CONST_PI * fac_fc) > 0.0, 1.0, 0.0)) + col_ws__frac_sno[c - 1] + col_ws__frac_h2osfc[c - 1])
+                                        soilbeta = soilbeta.at[c - bounds__begc].set((1.0 - col_ws__frac_sno[c - 1] - col_ws__frac_h2osfc[c - 1]) * F_0P25 * ((1.0 - jnp.cos(SHR_CONST_PI * fac_fc)) * (1.0 - jnp.cos(SHR_CONST_PI * fac_fc))) + col_ws__frac_sno[c - 1] + col_ws__frac_h2osfc[c - 1])
                                         return (fac_fc, soilbeta)
 
                                     def _false_4(_c):
@@ -274,7 +274,7 @@ def _calc_beta_leepielke1992_flat_k_impl(num_nolakec, filter_nolakec, soilbeta, 
                                         fac_fc, soilbeta = _c
                                         fac_fc = _f_min(1.0, wx / soilstate_vars__watfc_col[c - 1, 0])
                                         fac_fc = _f_max(fac_fc, F_0P01)
-                                        soilbeta = soilbeta.at[c - bounds__begc].set((1.0 - col_ws__frac_sno[c - 1] - col_ws__frac_h2osfc[c - 1]) * F_0P25 * (jnp.where(1.0 - jnp.cos(SHR_CONST_PI * fac_fc) > 0.0, 1.0 - jnp.cos(SHR_CONST_PI * fac_fc), 1.0) ** F_2P * jnp.where(1.0 - jnp.cos(SHR_CONST_PI * fac_fc) > 0.0, 1.0, 0.0)) + col_ws__frac_sno[c - 1] + col_ws__frac_h2osfc[c - 1])
+                                        soilbeta = soilbeta.at[c - bounds__begc].set((1.0 - col_ws__frac_sno[c - 1] - col_ws__frac_h2osfc[c - 1]) * F_0P25 * ((1.0 - jnp.cos(SHR_CONST_PI * fac_fc)) * (1.0 - jnp.cos(SHR_CONST_PI * fac_fc))) + col_ws__frac_sno[c - 1] + col_ws__frac_h2osfc[c - 1])
                                         return (fac_fc, soilbeta)
 
                                     def _false_4(_c):

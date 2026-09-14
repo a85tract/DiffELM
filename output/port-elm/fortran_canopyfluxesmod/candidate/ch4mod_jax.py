@@ -140,7 +140,7 @@ def _siteoxaere_k_impl(is_vegetated, watsat, h2osoi_vol, t_soisno, conc_ch4, roo
                         return (poros_tiller,)
                     poros_tiller, = lax.cond(sat == 0, _true_4, _false_4, (poros_tiller,))
                 poros_tiller = _f_max(poros_tiller, ch4paramsinst__porosmin)
-                area_tiller = ch4paramsinst__scale_factor_aere * n_tiller * poros_tiller * elm_varcon__rpi * (jnp.where(F_2P9EM3 > 0.0, F_2P9EM3, 1.0) ** F_2P * jnp.where(F_2P9EM3 > 0.0, 1.0, 0.0))
+                area_tiller = ch4paramsinst__scale_factor_aere * n_tiller * poros_tiller * elm_varcon__rpi * (F_2P9EM3 * F_2P9EM3)
                 k_h_inv = jnp.exp(-(elm_varcon__c_h_inv(1) * (1.0 / t_soisno[j - 1] - 1.0 / elm_varcon__kh_tbase)) + jnp.log(elm_varcon__kh_theta(1)))
                 k_h_cc = t_soisno[j - 1] / k_h_inv * RGASLATM
                 aerecond = area_tiller * rootfr[j - 1] * diffus_aere / (z[j - 1] * ch4paramsinst__rob)
@@ -3222,7 +3222,7 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
                                     om_frac = jnp.float64(1.0)
                                     return (om_frac,)
                                 om_frac, = lax.cond(paramsshareinst__organic_max > 0.0, _true_64, _false_64, (om_frac,))
-                            diffus = diffus.at[c - bounds__begc, j - 0].set((elm_varcon__d_con_g(s, 1) + elm_varcon__d_con_g(s, 2) * t_soisno_c) * F_1PEM4 * (om_frac * f_a ** (F_10P / F_3P) / (jnp.where(soilstate_vars__watsat_col[c - 1, j - 1] > 0.0, soilstate_vars__watsat_col[c - 1, j - 1], 1.0) ** F_2P * jnp.where(soilstate_vars__watsat_col[c - 1, j - 1] > 0.0, 1.0, 0.0)) + (1.0 - om_frac) * (jnp.where(eps > 0.0, eps, 1.0) ** F_2P * jnp.where(eps > 0.0, 1.0, 0.0)) * f_a ** (F_3P / soilstate_vars__bsw_col[c - 1, j - 1])) * ch4paramsinst__scale_factor_gasdiff)
+                            diffus = diffus.at[c - bounds__begc, j - 0].set((elm_varcon__d_con_g(s, 1) + elm_varcon__d_con_g(s, 2) * t_soisno_c) * F_1PEM4 * (om_frac * f_a ** (F_10P / F_3P) / (soilstate_vars__watsat_col[c - 1, j - 1] * soilstate_vars__watsat_col[c - 1, j - 1]) + (1.0 - om_frac) * (eps * eps) * f_a ** (F_3P / soilstate_vars__bsw_col[c - 1, j - 1])) * ch4paramsinst__scale_factor_gasdiff)
                             return (f_a, eps, om_frac, diffus)
 
                         def _false_66(_c):

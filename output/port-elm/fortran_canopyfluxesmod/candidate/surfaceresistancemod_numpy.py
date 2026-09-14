@@ -2697,7 +2697,7 @@ def calc_beta_leepielke1992(bounds, num_nolakec, filter_nolakec, soilstate_vars,
                 if (wx < watfc[c - 1, 0]):
                     fac_fc = _f_min(1.0, (wx / watfc[c - 1, 0]))
                     fac_fc = _f_max(fac_fc, F_0P01)
-                    soilbeta[(c) - (bounds.begc)] = (((((((1.0 - frac_sno[c - 1]) - frac_h2osfc[c - 1])) * F_0P25) * (((1.0 - math.cos((SHR_CONST_PI * fac_fc)))) ** F_2P)) + frac_sno[c - 1]) + frac_h2osfc[c - 1])
+                    soilbeta[(c) - (bounds.begc)] = (((((((1.0 - frac_sno[c - 1]) - frac_h2osfc[c - 1])) * F_0P25) * (((1.0 - math.cos((SHR_CONST_PI * fac_fc)))) * ((1.0 - math.cos((SHR_CONST_PI * fac_fc)))))) + frac_sno[c - 1]) + frac_h2osfc[c - 1])
                 else:
                     soilbeta[(c) - (bounds.begc)] = 1.0
                 if _elm_varctl.use_vsfm:
@@ -2714,7 +2714,7 @@ def calc_beta_leepielke1992(bounds, num_nolakec, filter_nolakec, soilstate_vars,
                         if ((wx >= watmin[c - 1, 0]) and (soilp_col[c - 1, 0] >= sucmin[c - 1, 0])):
                             fac_fc = _f_min(1.0, (wx / watfc[c - 1, 0]))
                             fac_fc = _f_max(fac_fc, F_0P01)
-                            soilbeta[(c) - (bounds.begc)] = (((((((1.0 - frac_sno[c - 1]) - frac_h2osfc[c - 1])) * F_0P25) * (((1.0 - math.cos((SHR_CONST_PI * fac_fc)))) ** F_2P)) + frac_sno[c - 1]) + frac_h2osfc[c - 1])
+                            soilbeta[(c) - (bounds.begc)] = (((((((1.0 - frac_sno[c - 1]) - frac_h2osfc[c - 1])) * F_0P25) * (((1.0 - math.cos((SHR_CONST_PI * fac_fc)))) * ((1.0 - math.cos((SHR_CONST_PI * fac_fc)))))) + frac_sno[c - 1]) + frac_h2osfc[c - 1])
                         else:
                             soilbeta[(c) - (bounds.begc)] = 0.0
                     else:

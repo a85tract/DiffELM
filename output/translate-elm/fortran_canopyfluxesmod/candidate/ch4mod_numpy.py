@@ -5642,7 +5642,7 @@ def siteoxaere(is_vegetated, watsat, h2osoi_vol, t_soisno, conc_ch4, rootr, qflx
             if (sat == 0):
                 poros_tiller = (poros_tiller * ch4paramsinst.unsat_aere_ratio)
             poros_tiller = _f_max(poros_tiller, ch4paramsinst.porosmin)
-            area_tiller = ((((ch4paramsinst.scale_factor_aere * n_tiller) * poros_tiller) * _elm_varcon.rpi) * (F_2P9EM3 ** F_2P))
+            area_tiller = ((((ch4paramsinst.scale_factor_aere * n_tiller) * poros_tiller) * _elm_varcon.rpi) * (F_2P9EM3 * F_2P9EM3))
             k_h_inv = math.exp(((-(_elm_varcon.c_h_inv(1) * (((1.0 / t_soisno[j - 1]) - (1.0 / _elm_varcon.kh_tbase))))) + _f_log(_elm_varcon.kh_theta(1))))
             k_h_cc = ((t_soisno[j - 1] / k_h_inv) * RGASLATM)
             aerecond = (((area_tiller * rootfr[j - 1]) * diffus_aere) / ((z[j - 1] * ch4paramsinst.rob)))
@@ -6040,7 +6040,7 @@ def ch4_tran(bounds, num_methc, filter_methc, jwt, dtime_ch4, sat, lake, soilsta
                         om_frac = _f_min((cellorg[c - 1, j - 1] / organic_max), 1.0)
                     else:
                         om_frac = 1.0
-                    diffus[(c) - (bounds.begc), (j) - (0)] = (((((_elm_varcon.d_con_g(s, 1) + (_elm_varcon.d_con_g(s, 2) * t_soisno_c))) * F_1PEM4) * ((((om_frac * (f_a ** ((F_10P / F_3P)))) / (watsat[c - 1, j - 1] ** F_2P)) + ((((1.0 - om_frac)) * (eps ** F_2P)) * (f_a ** ((F_3P / bsw[c - 1, j - 1]))))))) * scale_factor_gasdiff)
+                    diffus[(c) - (bounds.begc), (j) - (0)] = (((((_elm_varcon.d_con_g(s, 1) + (_elm_varcon.d_con_g(s, 2) * t_soisno_c))) * F_1PEM4) * ((((om_frac * (f_a ** ((F_10P / F_3P)))) / (watsat[c - 1, j - 1] * watsat[c - 1, j - 1])) + ((((1.0 - om_frac)) * (eps * eps)) * (f_a ** ((F_3P / bsw[c - 1, j - 1]))))))) * scale_factor_gasdiff)
                 else:
                     eps = watsat[c - 1, j - 1]
                     diffus[(c) - (bounds.begc), (j) - (0)] = ((((eps ** satpow) * (((_elm_varcon.d_con_w(s, 1) + (_elm_varcon.d_con_w(s, 2) * t_soisno_c)) + (_elm_varcon.d_con_w(s, I_3) * (t_soisno_c * t_soisno_c))))) * F_1PEM9) * scale_factor_liqdiff)

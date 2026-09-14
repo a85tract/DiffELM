@@ -4730,7 +4730,7 @@ def canopyfluxes(bounds, num_nolakeurbanp, filter_nolakeurbanp, atm2lnd_vars, ca
             rb1[p - 1] = rb[(p) - (bounds.begp)]
             w = math.exp((-((elai[p - 1] + esai[p - 1]))))
             csoilb = ((_elm_varcon.vkc / ((F_0P13 * ((((z0mg[c - 1] * uaf[p - 1]) / F_1P5EM5)) ** F_0P45)))))
-            ri = ((((_elm_varcon.grav * htop[p - 1]) * ((taf[p - 1] - t_grnd[c - 1])))) / ((taf[p - 1] * (uaf[p - 1] ** F_2P00))))
+            ri = ((((_elm_varcon.grav * htop[p - 1]) * ((taf[p - 1] - t_grnd[c - 1])))) / ((taf[p - 1] * (uaf[p - 1] * uaf[p - 1]))))
             if (((taf[p - 1] - t_grnd[c - 1])) > 0.0):
                 ricsoilc = (_elm_varcon.csoilc / ((1.0 + (ria * _f_min(ri, F_10P0)))))
                 csoilcn = ((csoilb * w) + (ricsoilc * ((1.0 - w))))
@@ -4894,7 +4894,7 @@ def canopyfluxes(bounds, num_nolakeurbanp, filter_nolakeurbanp, atm2lnd_vars, ca
         for f in range(1, fn + 1):
             p = filterp[f - 1]
             t = _vege.veg_pp.topounit[p - 1]
-            lbl_rsc_h2o[p - 1] = ((_sur.getlblcef(forc_rho[t - 1], t_veg[p - 1]) * uaf[p - 1]) / (((uaf[p - 1] ** F_2P) + F_1PEM10)))
+            lbl_rsc_h2o[p - 1] = ((_sur.getlblcef(forc_rho[t - 1], t_veg[p - 1]) * uaf[p - 1]) / (((uaf[p - 1] * uaf[p - 1]) + F_1PEM10)))
         iter_final = itlef
         itlef = (itlef + 1)
         if (itlef > itmin):

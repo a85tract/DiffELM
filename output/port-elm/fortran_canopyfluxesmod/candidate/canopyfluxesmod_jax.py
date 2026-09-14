@@ -730,7 +730,7 @@ def _canopyfluxes_flat_k_impl(num_nolakeurbanp, filter_nolakeurbanp, np_, bounds
                     frictionvel_vars__rb1_patch = frictionvel_vars__rb1_patch.at[p - 1].set(rb[p - bounds__begp])
                     w = jnp.exp(-(canopystate_vars__elai_patch[p - 1] + canopystate_vars__esai_patch[p - 1]))
                     csoilb = elm_varcon__vkc / (F_0P13 * (jnp.where(frictionvel_vars__z0mg_col[c - 1] * frictionvel_vars__uaf_patch[p - 1] / F_1P5EM5 > 0.0, frictionvel_vars__z0mg_col[c - 1] * frictionvel_vars__uaf_patch[p - 1] / F_1P5EM5, 1.0) ** F_0P45 * jnp.where(frictionvel_vars__z0mg_col[c - 1] * frictionvel_vars__uaf_patch[p - 1] / F_1P5EM5 > 0.0, 1.0, 0.0)))
-                    ri = elm_varcon__grav * canopystate_vars__htop_patch[p - 1] * (frictionvel_vars__taf_patch[p - 1] - col_es__t_grnd[c - 1]) / (frictionvel_vars__taf_patch[p - 1] * (jnp.where(frictionvel_vars__uaf_patch[p - 1] > 0.0, frictionvel_vars__uaf_patch[p - 1], 1.0) ** F_2P00 * jnp.where(frictionvel_vars__uaf_patch[p - 1] > 0.0, 1.0, 0.0)))
+                    ri = elm_varcon__grav * canopystate_vars__htop_patch[p - 1] * (frictionvel_vars__taf_patch[p - 1] - col_es__t_grnd[c - 1]) / (frictionvel_vars__taf_patch[p - 1] * (frictionvel_vars__uaf_patch[p - 1] * frictionvel_vars__uaf_patch[p - 1]))
 
                     def _true_39(_c):
                         ricsoilc, csoilcn = _c
@@ -1244,7 +1244,7 @@ def _canopyfluxes_flat_k_impl(num_nolakeurbanp, filter_nolakeurbanp, np_, bounds
                     p, t, canopystate_vars__lbl_rsc_h2o_patch = _c
                     p = filterp[f - 1]
                     t = veg_pp__topounit[p - 1]
-                    canopystate_vars__lbl_rsc_h2o_patch = canopystate_vars__lbl_rsc_h2o_patch.at[p - 1].set(_sur_jax._getlblcef_k_impl(top_as__rhobot[t - 1], veg_es__t_veg[p - 1]) * frictionvel_vars__uaf_patch[p - 1] / (jnp.where(frictionvel_vars__uaf_patch[p - 1] > 0.0, frictionvel_vars__uaf_patch[p - 1], 1.0) ** F_2P * jnp.where(frictionvel_vars__uaf_patch[p - 1] > 0.0, 1.0, 0.0) + F_1PEM10))
+                    canopystate_vars__lbl_rsc_h2o_patch = canopystate_vars__lbl_rsc_h2o_patch.at[p - 1].set(_sur_jax._getlblcef_k_impl(top_as__rhobot[t - 1], veg_es__t_veg[p - 1]) * frictionvel_vars__uaf_patch[p - 1] / (frictionvel_vars__uaf_patch[p - 1] * frictionvel_vars__uaf_patch[p - 1] + F_1PEM10))
                     return (p, t, canopystate_vars__lbl_rsc_h2o_patch)
 
                 def _false_72(_c):

@@ -1,0 +1,714 @@
+{
+  "artifact": {
+    "digest": "0f831ee183f32a84f71fc204fa81dfc2e17277e26a6abc34ebe169c552e92131",
+    "files": [
+      "accumulmod_numpy.py",
+      "allocationmod_numpy.py",
+      "annualfluxdribbler_constants.py",
+      "annualfluxdribbler_jax.py",
+      "annualfluxdribbler_jax_runtime.py",
+      "annualfluxdribbler_numpy.py",
+      "annualfluxdribbler_use_constants.py",
+      "atm2lndtype_constants.py",
+      "atm2lndtype_jax.py",
+      "atm2lndtype_jax_runtime.py",
+      "atm2lndtype_numpy.py",
+      "atm2lndtype_use_constants.py",
+      "canopystatetype_constants.py",
+      "canopystatetype_jax.py",
+      "canopystatetype_jax_runtime.py",
+      "canopystatetype_numpy.py",
+      "canopystatetype_use_constants.py",
+      "ch4varcon_numpy.py",
+      "cndecompcascadecontype_numpy.py",
+      "column_varcon_constants.py",
+      "column_varcon_jax.py",
+      "column_varcon_jax_runtime.py",
+      "column_varcon_numpy.py",
+      "columndatatype_constants.py",
+      "columndatatype_jax.py",
+      "columndatatype_jax_runtime.py",
+      "columndatatype_numpy.py",
+      "columndatatype_use_constants.py",
+      "columntype_constants.py",
+      "columntype_jax.py",
+      "columntype_jax_runtime.py",
+      "columntype_numpy.py",
+      "columntype_use_constants.py",
+      "decompmod_numpy.py",
+      "domainmod_constants.py",
+      "domainmod_jax.py",
+      "domainmod_jax_runtime.py",
+      "domainmod_numpy.py",
+      "elm_time_manager_numpy.py",
+      "elm_varcon_numpy.py",
+      "elm_varctl_constants.py",
+      "elm_varctl_jax.py",
+      "elm_varctl_jax_runtime.py",
+      "elm_varctl_numpy.py",
+      "elm_varpar_constants.py",
+      "elm_varpar_jax.py",
+      "elm_varpar_jax_runtime.py",
+      "elm_varpar_numpy.py",
+      "gridcelltype_constants.py",
+      "gridcelltype_jax.py",
+      "gridcelltype_jax_runtime.py",
+      "gridcelltype_numpy.py",
+      "gridcelltype_use_constants.py",
+      "landunit_varcon_constants.py",
+      "landunit_varcon_jax.py",
+      "landunit_varcon_jax_runtime.py",
+      "landunit_varcon_numpy.py",
+      "landunittype_constants.py",
+      "landunittype_jax.py",
+      "landunittype_jax_runtime.py",
+      "landunittype_numpy.py",
+      "landunittype_use_constants.py",
+      "mathfuncmod_numpy.py",
+      "pftvarcon_constants.py",
+      "pftvarcon_jax.py",
+      "pftvarcon_jax_runtime.py",
+      "pftvarcon_numpy.py",
+      "pftvarcon_use_constants.py",
+      "photosynthesismod_constants.py",
+      "photosynthesismod_jax.py",
+      "photosynthesismod_jax_runtime.py",
+      "photosynthesismod_numpy.py",
+      "photosynthesismod_use_constants.py",
+      "photosynthesistype_constants.py",
+      "photosynthesistype_jax.py",
+      "photosynthesistype_jax_runtime.py",
+      "photosynthesistype_numpy.py",
+      "photosynthesistype_use_constants.py",
+      "quadraticmod_constants.py",
+      "quadraticmod_jax.py",
+      "quadraticmod_jax_runtime.py",
+      "quadraticmod_numpy.py",
+      "sharedparamsmod_constants.py",
+      "sharedparamsmod_jax.py",
+      "sharedparamsmod_jax_runtime.py",
+      "sharedparamsmod_numpy.py",
+      "shr_infnan_mod_numpy.py",
+      "simplemathmod_constants.py",
+      "simplemathmod_jax.py",
+      "simplemathmod_jax_runtime.py",
+      "simplemathmod_numpy.py",
+      "soilorder_varcon_numpy.py",
+      "soilstatetype_constants.py",
+      "soilstatetype_jax.py",
+      "soilstatetype_jax_runtime.py",
+      "soilstatetype_numpy.py",
+      "soilstatetype_use_constants.py",
+      "solarabsorbedtype_constants.py",
+      "solarabsorbedtype_jax.py",
+      "solarabsorbedtype_jax_runtime.py",
+      "solarabsorbedtype_numpy.py",
+      "solarabsorbedtype_use_constants.py",
+      "speciesmod_numpy.py",
+      "spmdmod_numpy.py",
+      "surfacealbedotype_constants.py",
+      "surfacealbedotype_jax.py",
+      "surfacealbedotype_jax_runtime.py",
+      "surfacealbedotype_numpy.py",
+      "surfacealbedotype_use_constants.py",
+      "timeinfomod_constants.py",
+      "timeinfomod_jax.py",
+      "timeinfomod_jax_runtime.py",
+      "timeinfomod_numpy.py",
+      "topounit_varcon_constants.py",
+      "topounit_varcon_jax.py",
+      "topounit_varcon_jax_runtime.py",
+      "topounit_varcon_numpy.py",
+      "topounit_varcon_use_constants.py",
+      "topounitdatatype_constants.py",
+      "topounitdatatype_jax.py",
+      "topounitdatatype_jax_runtime.py",
+      "topounitdatatype_numpy.py",
+      "topounitdatatype_use_constants.py",
+      "topounittype_constants.py",
+      "topounittype_jax.py",
+      "topounittype_jax_runtime.py",
+      "topounittype_numpy.py",
+      "topounittype_use_constants.py",
+      "tracer_varcon_numpy.py",
+      "urbanparamstype_numpy.py",
+      "vegetationdatatype_constants.py",
+      "vegetationdatatype_jax.py",
+      "vegetationdatatype_jax_runtime.py",
+      "vegetationdatatype_numpy.py",
+      "vegetationdatatype_use_constants.py",
+      "vegetationpropertiestype_constants.py",
+      "vegetationpropertiestype_jax.py",
+      "vegetationpropertiestype_jax_runtime.py",
+      "vegetationpropertiestype_numpy.py",
+      "vegetationpropertiestype_use_constants.py",
+      "vegetationtype_constants.py",
+      "vegetationtype_jax.py",
+      "vegetationtype_jax_runtime.py",
+      "vegetationtype_numpy.py",
+      "vegetationtype_use_constants.py",
+      "waterfluxtype_constants.py",
+      "waterfluxtype_jax.py",
+      "waterfluxtype_jax_runtime.py",
+      "waterfluxtype_numpy.py",
+      "waterfluxtype_use_constants.py"
+    ],
+    "name": "fortran:photosynthesismod",
+    "transform": "recast-elm.port.elm-to-jax"
+  },
+  "cases": [],
+  "cc_test": {
+    "commit": "unknown",
+    "version": "unknown"
+  },
+  "environment": {
+    "engine": "recast 0.0.1+pro",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.11.16"
+  },
+  "evidence_class": "complete",
+  "notes": "{\"recast\": {\"artifacts\": {}, \"candidate\": \"0f831ee183f32a84f71fc204fa81dfc2e17277e26a6abc34ebe169c552e92131\", \"executor\": \"local\", \"recipe\": \"port-elm\", \"unit\": \"fortran:photosynthesismod\"}}",
+  "reference": {
+    "key": "dump-replay:photosynthesismod:b696f6d3b44bcf8d",
+    "oracle": "dump-replay"
+  },
+  "result": {
+    "detail": "every one of 72960 points within 23 ULP (gate 32); 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesis (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesis_flat (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesistotal (not probed on this recording (record.py --subprograms ... photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)",
+    "metrics": {
+      "bit_exact": 61333,
+      "candidate_device": "cpu:0",
+      "declined": {},
+      "dominant_points": 55360,
+      "input_profile": null,
+      "integer_mismatch": 0,
+      "integer_points": 0,
+      "max_rel": 2.201213202508972e-15,
+      "max_ulp": 23,
+      "max_ulp_dominant": 23,
+      "nan_mismatch": 0,
+      "points": 72960,
+      "redrawn": 0,
+      "reference_isolation": null,
+      "rel_gate": 1e-12,
+      "shaped": [],
+      "skipped": [],
+      "subprograms": {
+        "photosynthesishydraulicstress_flat": {
+          "bit_exact": 61333,
+          "declined": {},
+          "dominant_points": 55360,
+          "integer_mismatch": 0,
+          "integer_points": 0,
+          "max_rel": 2.201213202508972e-15,
+          "max_ulp": 23,
+          "max_ulp_dominant": 23,
+          "nan_mismatch": 0,
+          "per_sample": [
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 0
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 1
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 2
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 3
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 4
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 5
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 6
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 7
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 8
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 9
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 10
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 11
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 12
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 13
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 14
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 15
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 16
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 17
+            },
+            {
+              "max_ulp": 23,
+              "max_ulp_dominant": 23,
+              "sample": 18
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 19
+            },
+            {
+              "max_ulp": 21,
+              "max_ulp_dominant": 21,
+              "sample": 20
+            },
+            {
+              "max_ulp": 22,
+              "max_ulp_dominant": 22,
+              "sample": 21
+            },
+            {
+              "max_ulp": 21,
+              "max_ulp_dominant": 21,
+              "sample": 22
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 23
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 24
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 25
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 26
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 27
+            },
+            {
+              "max_ulp": 22,
+              "max_ulp_dominant": 22,
+              "sample": 28
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 29
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 30
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 31
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 32
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 33
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 34
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 35
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 36
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 37
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 38
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 39
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 40
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 41
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 42
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 43
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 44
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 45
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 46
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 47
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 48
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 49
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 50
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 51
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 52
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 53
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 54
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 55
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 56
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 57
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 58
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 59
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 60
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 61
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 62
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 63
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 64
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 65
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 66
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 67
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 68
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 69
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 70
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 71
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 72
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 73
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 74
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 75
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 76
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 77
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 78
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 79
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 80
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 81
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 82
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 83
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 84
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 85
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 86
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 87
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 88
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 89
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 90
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 91
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 92
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 93
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 94
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 95
+            }
+          ],
+          "points": 72960,
+          "redrawn": 0,
+          "reshaped": 0,
+          "shaped": 0
+        }
+      },
+      "tier": "ulp",
+      "trials": 10,
+      "ulp_gate": 32,
+      "uncovered": [],
+      "ungated": {
+        "fractionation": "C13 fractionation: never called under use_c13 = .false.",
+        "fractionation_flat": "C13 fractionation: never called under use_c13 = .false.",
+        "photosynthesis": "never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it",
+        "photosynthesis_flat": "never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it",
+        "photosynthesistotal": "not probed on this recording (record.py --subprograms ... photosynthesistotal records it); the canopy sums, no solver",
+        "photosynthesistotal_flat": "not probed on this recording; see photosynthesistotal",
+        "plc": "vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false."
+      }
+    },
+    "passed": true,
+    "verdict": "ulp_bounded",
+    "verifier": "differential.tolerance"
+  },
+  "schema_version": 1,
+  "timestamp": "2026-09-13T23:53:16.795067+00:00"
+}

@@ -5763,7 +5763,7 @@ def col_ps_restart(this, bounds, ncid, flag, cnstate_vars):
                             a = 1.0
                             b = ((_pftvarcon.vmax_minsurf_p_vr[j - 1, (cnstate_vars.isoilorder[c - 1]) - (0)] + _pftvarcon.km_minsurf_p_vr[j - 1, (cnstate_vars.isoilorder[c - 1]) - (0)]) - (cnstate_vars.labp_col[c - 1] * pinit_prof[j - 1]))
                             d = (-(((1.0 * cnstate_vars.labp_col[c - 1]) * pinit_prof[j - 1]) * _pftvarcon.km_minsurf_p_vr[j - 1, (cnstate_vars.isoilorder[c - 1]) - (0)]))
-                            this.solutionp_vr[c - 1, j - 1] = ((((-b) + ((((b ** F_2P0) - ((F_4P0 * a) * d))) ** 0.5))) / ((F_2P0 * a)))
+                            this.solutionp_vr[c - 1, j - 1] = ((((-b) + ((((b * b) - ((F_4P0 * a) * d))) ** 0.5))) / ((F_2P0 * a)))
                             this.labilep_vr[c - 1, j - 1] = ((cnstate_vars.labp_col[c - 1] * pinit_prof[j - 1]) - this.solutionp_vr[c - 1, j - 1])
                             this.secondp_vr[c - 1, j - 1] = (cnstate_vars.secp_col[c - 1] * pinit_prof[j - 1])
                             this.occlp_vr[c - 1, j - 1] = (cnstate_vars.occp_col[c - 1] * pinit_prof[j - 1])
@@ -5783,7 +5783,7 @@ def col_ps_restart(this, bounds, ncid, flag, cnstate_vars):
                         a = 1.0
                         b = ((_pftvarcon.vmax_minsurf_p_vr[0, (cnstate_vars.isoilorder[c - 1]) - (0)] + _pftvarcon.km_minsurf_p_vr[0, (cnstate_vars.isoilorder[c - 1]) - (0)]) - (cnstate_vars.labp_col[c - 1] / _elm_varcon.zisoi(_elm_varpar.nlevdecomp)))
                         d = (-(((1.0 * cnstate_vars.labp_col[c - 1]) / _elm_varcon.zisoi(_elm_varpar.nlevdecomp)) * _pftvarcon.km_minsurf_p_vr[j - 1, (cnstate_vars.isoilorder[c - 1]) - (0)]))
-                        this.solutionp_vr[c - 1, 0] = (((((-b) + ((((b ** F_2P0) - ((F_4P0 * a) * d))) ** 0.5))) / ((F_2P0 * a))) * _elm_varcon.zisoi(_elm_varpar.nlevdecomp))
+                        this.solutionp_vr[c - 1, 0] = (((((-b) + ((((b * b) - ((F_4P0 * a) * d))) ** 0.5))) / ((F_2P0 * a))) * _elm_varcon.zisoi(_elm_varpar.nlevdecomp))
                         this.labilep_vr[c - 1, 0] = (cnstate_vars.labp_col[c - 1] - this.solutionp_vr[c - 1, 0])
                         this.secondp_vr[c - 1, 0] = cnstate_vars.secp_col[c - 1]
                         this.occlp_vr[c - 1, 0] = cnstate_vars.occp_col[c - 1]
@@ -5792,7 +5792,7 @@ def col_ps_restart(this, bounds, ncid, flag, cnstate_vars):
                         a = 1.0
                         b = ((_soilorder_varcon.smax(cnstate_vars.isoilorder[c - 1]) + _soilorder_varcon.ks_sorption(cnstate_vars.isoilorder[c - 1])) - (cnstate_vars.labp_col[c - 1] / 0.5))
                         d = (-(((1.0 * cnstate_vars.labp_col[c - 1]) / 0.5) * _soilorder_varcon.ks_sorption(cnstate_vars.isoilorder[c - 1])))
-                        this.solutionp_vr[c - 1, 0] = (((((-b) + ((((b ** F_2P0) - ((F_4P0 * a) * d))) ** 0.5))) / ((F_2P0 * a))) * 0.5)
+                        this.solutionp_vr[c - 1, 0] = (((((-b) + ((((b * b) - ((F_4P0 * a) * d))) ** 0.5))) / ((F_2P0 * a))) * 0.5)
                         this.labilep_vr[c - 1, 0] = (cnstate_vars.labp_col[c - 1] - this.solutionp_vr[c - 1, 0])
                         this.secondp_vr[c - 1, 0] = cnstate_vars.secp_col[c - 1]
                         this.occlp_vr[c - 1, 0] = cnstate_vars.occp_col[c - 1]
