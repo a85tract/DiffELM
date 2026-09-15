@@ -1,0 +1,66 @@
+{
+  "recipe": "port-elm",
+  "schema": 1,
+  "units": [
+    {
+      "candidate": "639bbcc9fdc5fcea81038ee8fa6f95b42a6610c63f64b39609b3a52f80fb9944",
+      "deferred": 0,
+      "host_calls": [],
+      "oracle": "dump-replay",
+      "refused": [
+        "atm2lndtype.initaccvars: dynamic slices with different bounds in one statement",
+        "canopystatetype.initaccvars: dynamic slices with different bounds in one statement",
+        "ch4mod.inithistory: dynamic slices with different bounds in one statement",
+        "columndatatype.col_cf_summary: a dynamic slice under a reduction no rule masks: _mathfuncmod.dot_sum(this.hr_vr[c - 1, 0:_elm_varpar.nlevdecomp], _elm_varcon.dzsoi_decomp(slice(1 - 1, _elm_varpar.nlevdecomp)))",
+        "columndatatype.col_cf_summary_pf: dynamic slices with different bounds in one statement",
+        "columndatatype.col_es_init: a dynamic slice outside a store or a sum: -_elm_varpar.nlevsno + 1 - 1:0",
+        "columndatatype.col_nf_summaryint: dynamic slices with different bounds in one statement",
+        "columndatatype.col_wf_restart: dynamic slices with different bounds in one statement",
+        "columndatatype.col_ws_init: a dynamic slice outside a store or a sum: -_elm_varpar.nlevsno + 1 - 1:0",
+        "elmfatesinterfacemod.init_soil_depths: dynamic slices with different bounds in one statement",
+        "elmfatesinterfacemod.wrap_hydraulics_drive: dynamic slices with different bounds in one statement",
+        "fatesfiredatamod.initaccvars: dynamic slices with different bounds in one statement",
+        "fatesfiredatamod.updateaccvars: dynamic slices with different bounds in one statement",
+        "photosynthesismod.readparams: a dynamic slice under a reduction no rule masks: np.reshape(temp2dto1d[0:true_size], np.array([true_rows, NVEGWCS]), order='F')",
+        "soilstatetype.inithistory: dynamic slices with different bounds in one statement",
+        "solarabsorbedtype.inithistory: dynamic slices with different bounds in one statement",
+        "surfacealbedotype.restart: dynamic slices with different bounds in one statement",
+        "topounitdatatype.init_acc_vars_top_af: dynamic slices with different bounds in one statement",
+        "topounitdatatype.init_acc_vars_top_as: dynamic slices with different bounds in one statement",
+        "vegetationdatatype.init_acc_vars_veg_es: dynamic slices with different bounds in one statement",
+        "waterstatetype.inithistory: a dynamic slice outside a store or a sum: -_elm_varpar.nlevsno + 1 - 1:0"
+      ],
+      "stopped_by": null,
+      "transform": "recast-elm.port.elm-to-jax",
+      "unit": "fortran:canopyfluxesmod",
+      "verdicts": [
+        {
+          "confidence": "toleranced",
+          "detail": "a dominant element is 1115 ULP out (gate 32) and max_rel=4.376e-14 (gate 1e-12), both inside the reference's own spread under its transcendentals' measured ULP envelope (6422528 ULP, 2.658e-11 relative, on the worst recorded samples): conditioning, not a defect",
+          "metrics": {
+            "bit_exact": 1455,
+            "candidate_device": "cpu:0",
+            "conditioning_covered": true,
+            "conditioning_spread_max_rel": 2.6584694005125452e-11,
+            "conditioning_spread_ulp_dominant": 6422528,
+            "dominant_points": 864,
+            "integer_mismatch": 0,
+            "integer_points": 32,
+            "max_rel": 4.376099329258203e-14,
+            "max_ulp": 1266637395197952,
+            "max_ulp_dominant": 1115,
+            "nan_mismatch": 0,
+            "points": 1714,
+            "redrawn": 0,
+            "rel_gate": 1e-12,
+            "tier": "conditioning",
+            "trials": 10,
+            "ulp_gate": 32
+          },
+          "passed": true,
+          "verifier": "differential.tolerance"
+        }
+      ]
+    }
+  ]
+}

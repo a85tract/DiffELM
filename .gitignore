@@ -12,3 +12,9 @@ __pycache__/
 *.o
 *.mod
 .venv/
+# whole-month recordings (1488 CanopyFluxes calls, ~770 MB of dumps each) are
+# not redistributed here; RECORDING.md and the gate config are, and
+# recast-elm's case/record.py regenerates the dumps from the case
+/output/recorded.blo_gswp3.july/dumps/
+/output/recorded.ha1_gswp3.july/dumps/
+/output/recorded.ha1.july/

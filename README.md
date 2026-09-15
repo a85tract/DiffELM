@@ -69,6 +69,8 @@ year-2000 Qian forcing, one land task, gfortran with `-ffp-contract=off`
 | `brazil_sp` | `2000_DATM%QIA_ELM%SP_…` | 12 months from 0001-07-01 | step 17521 (0002-07-01 00:30, night), 17553 (16 UTC, local noon), 18193 (0002-07-15 00:30); noon again with `PhotosynthesisTotal` probed; **the whole first day, steps 17521–17568** (`recorded.day1.diurnal`, 800 calls of `Photosynthesis`, 48 of `PhotosynthesisTotal`, every dump stamped with its step); noon again with `CanopyFluxes` probed from `elm_driver` (`recorded.cf.noon`, one call per step, 327 inputs, 131 outputs) |
 | `brazil_sp_phs` | as above, `-hydrstress` | 12 months | steps 17553 and 18193 |
 | `brazil_bgc` | `2000_DATM%QIA_ELM%CNPECACTCBC_…` | ten years of accelerated decomposition from a cold start (no initial dataset for this point under BGC, and the surface dataset carries no P pools to leave it) | step 175233 (year 11, 16 UTC) |
+| `us_ha1_gswp3` | `2000_SATM_ELM%SP_…` on `ELM_USRDAT`, ELM built with `-DCPL_BYPASS`: the land model reads its own GSWP3 v2 forcing for the US-Ha1 cell (287.75°E 42.75°N, Harvard Forest), real calendar years | 12 months from 1994-07-01, cold start | **the whole of July 1995, steps 17521–19008** (`recorded.ha1_gswp3.july`, 1488 calls of `CanopyFluxes`) |
+| `us_blo_gswp3` | as above, the US-Blo row (239.25°E 38.75°N, Blodgett Forest) of the 42-site GSWP3 files | 12 months from 2003-07-01, cold start | **the whole of July 2004, steps 17521–19008** (`recorded.blo_gswp3.july`, 1488 calls) |
 
 The BGC column is what a cold BGC start makes of a tropical point: ELAI
 0.31, leaf N 0.5 gN/m², noon GPP 2.7 µmol/m²/s. Its recording is the
@@ -184,6 +186,80 @@ water is a state minus two near-equal fluxes, and judging that residue
 against the value it updated rather than against itself (#84) is the
 difference.
 
+**Re-gated 2026-09-15 at engine `9b1a3b7`, on two whole months.** The
+`CanopyFluxes` kernels here are that engine's (the Photosynthesis kernels
+were not regenerated and stay at `405f13d`); the runs are the
+`*.engine-9b1a3b7.*` files. Two things changed in the engine on the way,
+both found by the first month:
+
+- **The derivative had a NaN the value gate could not see.** On seven
+  afternoon steps of US-Blo (BTRAN about 0.3) the value of every output
+  was right and the Jacobian was NaN: the hybrid ci step puts sunlit ci
+  below the compensation point, both rates vanish, the co-limitation
+  quadratic's discriminant is exactly zero, and `jnp.sqrt`'s derivative
+  at zero is `inf` times a zero tangent (RecastEngine-Pro #88). The
+  generated runtime's `_f_sqrt` now carries a `custom_jvp` with tangent
+  zero at zero (#89), and a **finite-derivative gate** -- forward mode
+  along a random direction on every recorded step, finite wherever the
+  value is (#90) -- is the second gate a port must pass (`derivatives:
+  true` on the recipe).
+- **The step counters are traced.** `timeinfoMod`'s `nstep` and
+  `secs_curr` were static arguments of the jitted kernel, so a recording
+  of N steps compiled the kernel N times: a 1488-step month took 30
+  minutes at the value gate and 4.5 hours at the derivative gate, and the
+  first unbounded derivative run was killed by the OS at 12.8 GB. Traced
+  (recast-elm `2e9f58a`), the month is one compile: the value gate on the
+  whole month runs in **22 s** and the derivative gate in **22 s**
+  (`gate_port-elm_recorded.blo_gswp3.july.engine-9b1a3b7.log`,
+  `gate_derivative_recorded.blo_gswp3.july.engine-9b1a3b7.log`). The
+  static-counter run is `port-elm_recorded.blo_gswp3.july.engine-9b1a3b7.json`
+  and its evidence `b53a680c…`, same verdict, candidate `639bbcc9…`; the
+  traced candidate is `de196045…`.
+
+| recording | gate | points | verdict |
+|---|---|---|---|
+| `us_ha1_gswp3` July 1995 | NumPy translation (`405f13d`) | 2,276,590 | bit-exact, every point |
+| `us_blo_gswp3` July 2004 | NumPy translation (`405f13d`) | 2,139,744 | bit-exact, every point |
+| `us_blo_gswp3` July 2004 | JAX derivative (`9b1a3b7`) | 1,993,920 | every forward-mode derivative finite; 254 inputs differentiated, 48 static |
+| `brazil_sp` noon | JAX value (`9b1a3b7`) | 1,714 | 1,455 bit-exact, 1,115 dominant ULP, 4.4e-14: `conditioning`, unchanged from `405f13d` |
+| `us_blo_gswp3` July 2004 | JAX value (`9b1a3b7`) | 2,139,744 | 2,069,656 bit-exact; **red** on `veg_ws__h2ocan`, 100 of 1488 steps |
+
+**The month's red gate is not a defect, and it is not the same shape as
+the diurnal one.** The canopy at Blodgett is dry for the whole of July:
+`h2ocan` is exactly zero on 1395 of the 1488 steps and never exceeds
+6e-18 kg/m². The update is
+
+```fortran
+h2ocan(p) = max(0._r8, h2ocan(p) + (qflx_tran_veg(p) - qflx_evap_veg(p))*dtime)
+```
+
+and on a dry canopy the two fluxes are equal to within rounding, both
+5e-4 to 5e-2 kg/m² per step, so what `max(0, ·)` keeps is either exactly
+zero or the rounding residue of that subtraction, 1e-19 to 1e-17. Which
+side lands on zero depends on the last bit of the fluxes, and Fortran and
+JAX disagree on that bit on 100 steps, in both directions. Where one side
+is exactly zero the ULP distance is the integer view of the other side's
+1e-19 -- 4.35e18 -- and the relative difference is 1e-19 over the
+verifier's 1e-300 floor. Nothing that has landed reaches it: judging the
+collapsed state against the value it updated (#84) fires on 60 of the 93
+residue steps and finds a prior that is itself a residue; the array's
+maximum is 6e-18, so `rel_scale: array` and the dominance bar see only
+residues; the conditioning envelope measures the same 4.3e18 because the
+perturbation flips the same last bit. Unlike `u10`, the operands of the
+cancellation are not locals: `qflx_tran_veg` and `qflx_evap_veg` are OUT
+arguments of the same flat kernel, both agreeing to ordinary ULP on every
+step, and against them the 1e-19 is 1e-16. What is missing is the link
+from the element to the statement that produced it -- RecastEngine-Pro
+#81, where this month is filed as the second measured case. On the other
+1388 steps the port's number is the one worth reading: dominant ULP
+median 77, p99 3,491, max 61,443; `max_rel` in the 1e-14 class as before.
+`tools/h2ocan_scan.py` is the scan of the Fortran dumps behind these
+counts.
+
+Until #81 lands, a whole month of a water-limited site is gated on its
+derivatives and on its NumPy translation, and its JAX value gate is left
+red here.
+
 ### Derivatives
 
 Checked with `recast-elm/case/gradients.py`: forward mode (`jax.jvp`)
@@ -249,7 +325,11 @@ cycle, the failed ones included), with the metrics, the oracle's key and
 the device for the JAX verdicts. `output/gate_*.log` are the gate runs,
 `output/record*.log` the recordings, `output/gradients*.log` the derivative
 checks. Each recording directory carries a `RECORDING.md` naming the case,
-compiler, window and probes.
+compiler, window and probes. The two whole-month recordings
+(`recorded.ha1_gswp3.july`, `recorded.blo_gswp3.july`) keep their
+`RECORDING.md` and gate config here but not their dumps -- 1488 calls are
+770 MB each; `recast-elm/case/record.py --case <case>` regenerates them
+from the case.
 
 ## 2. Where the generated code is, and how it maps to upstream
 

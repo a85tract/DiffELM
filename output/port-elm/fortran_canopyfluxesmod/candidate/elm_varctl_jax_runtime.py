@@ -382,11 +382,42 @@ def _f_ecall(fn, *args, **kw):
     return jax.tree_util.tree_map(lambda o: o.reshape(shape), outs)
 
 
+@jax.custom_jvp
+def _sqrt_real(x):
+    return jnp.sqrt(x)
+
+
+@_sqrt_real.defjvp
+def _sqrt_real_jvp(primals, tangents):
+    """d sqrt(x) = dx / (2 sqrt(x)) where x > 0, and 0 at x == 0.
+
+    jnp.sqrt's own rule gives inf at 0, and inf times the zero tangent that
+    a quantity vanishing quadratically carries is nan: ELM's co-limitation
+    quadratic reaches sqrt(b*b - 4ac) with b = c = 0 exactly whenever both
+    rates are zero (ci below the compensation point during the ci iteration,
+    seen at US-Blo under drought), the value is right, and every derivative
+    through it was nan. The one-sided derivative there is finite -- the
+    discriminant is quadratic in the vanishing rates -- but first-order AD
+    cannot see it, and the root the solver then picks changes branch at
+    the same point, so no local rule reproduces a finite difference. Zero
+    is the subgradient at the kink, as jnp.abs and relu choose at theirs;
+    it keeps the chain finite and the value untouched. Linear in the
+    tangent, so reverse mode transposes it."""
+    (x,), (t,) = primals, tangents
+    y = jnp.sqrt(x)
+    safe = jnp.where(x > 0, y, jnp.ones_like(y))
+    return y, jnp.where(x > 0, t / (2.0 * safe), jnp.zeros_like(y))
+
+
 def _f_sqrt(x):
     """Fortran SQRT: a NaN for a negative real, not an exception, and the
     correctly rounded root otherwise -- what the NumPy shim does with
-    math.sqrt, and what jnp.sqrt does by itself."""
-    return jnp.sqrt(x)
+    math.sqrt, and what jnp.sqrt does by itself. Real arguments take the
+    derivative rule above; complex ones go to jnp.sqrt as they are."""
+    x = jnp.asarray(x)
+    if jnp.issubdtype(x.dtype, jnp.complexfloating):
+        return jnp.sqrt(x)
+    return _sqrt_real(x)
 
 
 def _f_verf(x):
