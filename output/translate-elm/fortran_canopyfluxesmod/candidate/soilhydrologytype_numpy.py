@@ -2029,7 +2029,7 @@ def initcold(this, bounds):
             nlevbed = _columntype.col_pp.nlevbed[c - 1]
             if (not _lan.lun_pp.lakpoi[l - 1]):
                 if _lan.lun_pp.urbpoi[l - 1]:
-                    if (_columntype.col_pp.itype[c - 1] == _col.icol_road_perv):
+                    if (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV):
                         this.wa_col[c - 1] = 0.0
                         this.zwt_col[c - 1] = _columntype.col_pp.zi[c - 1, (nlevbed) - (- _elm_varpar.nlevsno + 0)]
                     else:
@@ -2048,7 +2048,7 @@ def initcold(this, bounds):
             nlevbed = _columntype.col_pp.nlevbed[c - 1]
             if (not _lan.lun_pp.lakpoi[l - 1]):
                 if _lan.lun_pp.urbpoi[l - 1]:
-                    if (_columntype.col_pp.itype[c - 1] == _col.icol_road_perv):
+                    if (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV):
                         this.wa_col[c - 1] = F_4800P
                         this.zwt_col[c - 1] = (((F_25P + _columntype.col_pp.zi[c - 1, (_elm_varpar.nlevsoi) - (- _elm_varpar.nlevsno + 0)])) - ((this.wa_col[c - 1] / F_0P2) / F_1000P))
                     else:

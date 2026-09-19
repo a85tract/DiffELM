@@ -13,5 +13,6 @@ IVIS = 1  # elm_varpar.f90:50
 INIR = 2  # elm_varpar.f90:51
 ELMFATES_CARBON_ONLY = 'carbon_only'  # elm_varpar.f90:93
 ELMFATES_CNP = 'cnp'  # elm_varpar.f90:94
+ISTSOIL = 1  # landunit_varcon.f90:23
 NAMEP = 'pft'  # elm_varcon.f90:168
 GRLND = 'lndgrid'  # elm_varcon.f90:162

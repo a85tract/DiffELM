@@ -1673,3 +1673,29 @@ def topounit_varcon_init(begg, endg, lfsurdat, ldomain):
     # B007 <- L128-L128
     pass  # ncd_pio_closefile (infra stub)
     return
+
+
+# Flattened adapters for the differential gate (recast.transform.numpy.flat).
+class _Record:
+    def __init__(self, **fields):
+        self.__dict__.update(fields)
+
+    def __getattr__(self, name):
+        # A component the flat plan left to the module (a character
+        # component, private state): the body reads it, and that is
+        # a refusal with a name, not an AttributeError.
+        raise AttributeError(
+            f'{name}: component not carried by the flat plan (left to the module)'
+        )
+
+import spmdmod_numpy as _spmdmod
+
+def topounit_varcon_init_flat(begg, endg, lfsurdat, np_, ldomain__mask, ldomain__num_tunits_per_grd, spmdmod__masterproc):
+    ldomain = _Record(mask=ldomain__mask, num_tunits_per_grd=ldomain__num_tunits_per_grd)
+    _spmdmod.masterproc = spmdmod__masterproc
+    _out = topounit_varcon_init(begg=begg, endg=endg, lfsurdat=lfsurdat, ldomain=ldomain)
+    return None
+
+_SIGNATURES.update({
+    'topounit_varcon_init_flat': {'kind': 'subroutine', 'args': [{'name': 'begg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'endg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'lfsurdat', 'dtype': 'str', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'ldomain__mask', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'ldomain__num_tunits_per_grd', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'spmdmod__masterproc', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}], 'result': None, 'result_dtype': None},
+})

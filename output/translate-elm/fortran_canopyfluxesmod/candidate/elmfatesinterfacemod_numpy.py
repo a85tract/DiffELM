@@ -31,7 +31,6 @@ import fatesinterfacetypesmod_numpy as _fatesinterfacetypesmod
 import fatesiovariablekindmod_numpy as _fatesiovariablekindmod
 import fateslittermod_numpy as _fateslittermod
 import histfilemod_numpy as _histfilemod
-import landunit_varcon_numpy as _land
 import landunittype_numpy as _lan
 import prtgenericmod_numpy as _prtgenericmod
 import spmdmod_numpy as _spmdmod
@@ -5012,7 +5011,7 @@ def computerootsoilflux(this, bounds_clump, num_filterc, filterc, soilstate_inst
     # B004 <- L3599-L3604
     for s in range(1, num_filterc + 1):
         l = _columntype.col_pp.landunit[filterc[s - 1] - 1]
-        if (_lan.lun_pp.itype[l - 1] == _land.ISTSOIL):
+        if (_lan.lun_pp.itype[l - 1] == ISTSOIL):
             num_filter_hydroc = (num_filter_hydroc + 1)
     # B005 <- L3606-L3606
     num_filter_fates = 0

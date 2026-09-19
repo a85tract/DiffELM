@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from dynharvestmod_use_constants import *  # noqa: F401,F403 (use-imported params: 2)
+
 # ----- module-level parameters
 NUM_HARVEST_VARS = np.int32(5)  # dynHarvestMod.f90:73 (INTEGER)
 # SKIPPED HARVEST_VARNAMES = [CHARACTER(LEN = 64) :: 'HARVEST_VH1', 'HARVEST_VH2', 'HARVEST_SH1', 'HARVEST_SH2', 'HARVEST_SH3']  (unevaluated expression: CHARACTER(LEN = 64) :: 'HARVEST_VH1') # dynHarvestMod.f90:74 (CHARACTER)

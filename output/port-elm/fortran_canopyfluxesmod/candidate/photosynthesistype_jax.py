@@ -23,7 +23,6 @@ _DEVICE = str(jax.devices()[0])
 
 from photosynthesistype_use_constants import *  # noqa: F401,F403
 import elm_varctl_numpy as _elm_varctl
-import landunit_varcon_numpy as _land
 import landunittype_numpy as _lan
 import vegetationtype_numpy as _veg
 import elm_varctl_numpy as _elm_varctl
@@ -129,7 +128,7 @@ def _photosyns_vars_timestepinit_flat_k_impl(np_, bounds__begp, bounds__endp, lu
             def _false_5(_c):
                 photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = _c
                 return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
-            photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = lax.cond(jnp.logical_or(jnp.logical_or(jnp.logical_or(jnp.logical_or(veg_pp__is_on_soil_col[p - 1], veg_pp__is_on_crop_col[p - 1]), lun_pp__itype[l - 1] == _land.ISTICE), lun_pp__itype[l - 1] == _land.ISTICE_MEC), lun_pp__itype[l - 1] == _land.ISTWET), _true_5, _false_5, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch))
+            photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch = lax.cond(jnp.logical_or(jnp.logical_or(jnp.logical_or(jnp.logical_or(veg_pp__is_on_soil_col[p - 1], veg_pp__is_on_crop_col[p - 1]), lun_pp__itype[l - 1] == ISTICE), lun_pp__itype[l - 1] == ISTICE_MEC), lun_pp__itype[l - 1] == ISTWET), _true_5, _false_5, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch))
             return (l, photosyns_vars__psnsun_patch, photosyns_vars__psnsun_wc_patch, photosyns_vars__psnsun_wj_patch, photosyns_vars__psnsun_wp_patch, photosyns_vars__psnsha_patch, photosyns_vars__psnsha_wc_patch, photosyns_vars__psnsha_wj_patch, photosyns_vars__psnsha_wp_patch, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__alphapsnsun_patch, photosyns_vars__alphapsnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch)
 
         def _false_6(_c):

@@ -6,3 +6,8 @@ import numpy as np
 
 NLEVCAN = 1  # elm_varpar.f90:45
 SPVAL = np.float64('1.e36')  # elm_varcon.f90:86
+ISTSOIL = 1  # landunit_varcon.f90:23
+ISTCROP = 2  # landunit_varcon.f90:24
+ISTICE = 3  # landunit_varcon.f90:25
+ISTICE_MEC = 4  # landunit_varcon.f90:26
+ISTWET = 6  # landunit_varcon.f90:28

@@ -65,98 +65,107 @@ def _tridiagonal_sr_flat_k_impl(lbj, ubj, jtop, numf, filter, a, b, c, r, u, np_
         return (ci, bet)
     ci, bet = _f_fori(1, filter.shape[0] + 1, _body_3, (ci, bet))
 
-    def _body_9(j, _c):
+    def _body_10(j, _c):
         ci, u, gam, bet = _c
 
-        def _body_8(fc, _c):
+        def _true_9(_c):
             ci, u, gam, bet = _c
 
-            def _true_7(_c):
+            def _body_8(fc, _c):
                 ci, u, gam, bet = _c
-                ci = filter[fc - 1]
 
-                def _true_6(_c):
-                    u, gam, bet = _c
+                def _true_7(_c):
+                    ci, u, gam, bet = _c
+                    ci = filter[fc - 1]
 
-                    def _true_5(_c):
+                    def _true_6(_c):
                         u, gam, bet = _c
 
-                        def _true_4(_c):
+                        def _true_5(_c):
                             u, gam, bet = _c
-                            u = u.at[ci - bounds__begc, j - lbj].set(r[ci - bounds__begc, j - lbj] / bet[ci - bounds__begc])
+
+                            def _true_4(_c):
+                                u, gam, bet = _c
+                                u = u.at[ci - bounds__begc, j - lbj].set(r[ci - bounds__begc, j - lbj] / bet[ci - bounds__begc])
+                                return (u, gam, bet)
+
+                            def _false_4(_c):
+                                u, gam, bet = _c
+                                gam = gam.at[ci - bounds__begc, j - lbj].set(c[ci - bounds__begc, j - 1 - lbj] / bet[ci - bounds__begc])
+                                bet = bet.at[ci - bounds__begc].set(b[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * gam[ci - bounds__begc, j - lbj])
+                                u = u.at[ci - bounds__begc, j - lbj].set((r[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * u[ci - bounds__begc, j - 1 - lbj]) / bet[ci - bounds__begc])
+                                return (u, gam, bet)
+                            u, gam, bet = lax.cond(j == jtop[ci - bounds__begc], _true_4, _false_4, (u, gam, bet))
                             return (u, gam, bet)
 
-                        def _false_4(_c):
+                        def _false_5(_c):
                             u, gam, bet = _c
-                            gam = gam.at[ci - bounds__begc, j - lbj].set(c[ci - bounds__begc, j - 1 - lbj] / bet[ci - bounds__begc])
-                            bet = bet.at[ci - bounds__begc].set(b[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * gam[ci - bounds__begc, j - lbj])
-                            u = u.at[ci - bounds__begc, j - lbj].set((r[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * u[ci - bounds__begc, j - 1 - lbj]) / bet[ci - bounds__begc])
                             return (u, gam, bet)
-                        u, gam, bet = lax.cond(j == jtop[ci - bounds__begc], _true_4, _false_4, (u, gam, bet))
+                        u, gam, bet = lax.cond(j >= jtop[ci - bounds__begc], _true_5, _false_5, (u, gam, bet))
                         return (u, gam, bet)
 
-                    def _false_5(_c):
+                    def _false_6(_c):
                         u, gam, bet = _c
                         return (u, gam, bet)
-                    u, gam, bet = lax.cond(j >= jtop[ci - bounds__begc], _true_5, _false_5, (u, gam, bet))
-                    return (u, gam, bet)
+                    u, gam, bet = lax.cond(l_is_col_active[ci - bounds__begc], _true_6, _false_6, (u, gam, bet))
+                    return (ci, u, gam, bet)
 
-                def _false_6(_c):
-                    u, gam, bet = _c
-                    return (u, gam, bet)
-                u, gam, bet = lax.cond(l_is_col_active[ci - bounds__begc], _true_6, _false_6, (u, gam, bet))
+                def _false_7(_c):
+                    ci, u, gam, bet = _c
+                    return (ci, u, gam, bet)
+                ci, u, gam, bet = lax.cond(fc < numf + 1, _true_7, _false_7, (ci, u, gam, bet))
                 return (ci, u, gam, bet)
-
-            def _false_7(_c):
-                ci, u, gam, bet = _c
-                return (ci, u, gam, bet)
-            ci, u, gam, bet = lax.cond(fc < numf + 1, _true_7, _false_7, (ci, u, gam, bet))
+            ci, u, gam, bet = _f_fori(1, filter.shape[0] + 1, _body_8, (ci, u, gam, bet))
             return (ci, u, gam, bet)
-        ci, u, gam, bet = _f_fori(1, filter.shape[0] + 1, _body_8, (ci, u, gam, bet))
+
+        def _false_9(_c):
+            ci, u, gam, bet = _c
+            return (ci, u, gam, bet)
+        ci, u, gam, bet = lax.cond(j < ubj + 1, _true_9, _false_9, (ci, u, gam, bet))
         return (ci, u, gam, bet)
-    ci, u, gam, bet = _f_fori(lbj, ubj + 1, _body_9, (ci, u, gam, bet))
-    _hi_14 = ubj - 1
-    _cnt_14 = _hi_14 - (lbj - 1)
+    ci, u, gam, bet = _f_fori(lbj, lbj + u.shape[1], _body_10, (ci, u, gam, bet))
+    _hi_15 = ubj - 1
+    _cnt_15 = _hi_15 - (lbj - 1)
 
-    def _body_14(_r, _c):
+    def _body_15(_r, _c):
         ci, u = _c
-        j = _hi_14 - _r
+        j = _hi_15 - _r
 
-        def _body_13(fc, _c):
+        def _body_14(fc, _c):
             ci, u = _c
 
-            def _true_12(_c):
+            def _true_13(_c):
                 ci, u = _c
                 ci = filter[fc - 1]
 
-                def _true_11(_c):
+                def _true_12(_c):
                     u, = _c
 
-                    def _true_10(_c):
+                    def _true_11(_c):
                         u, = _c
                         u = u.at[ci - bounds__begc, j - lbj].set(u[ci - bounds__begc, j - lbj] - gam[ci - bounds__begc, j + 1 - lbj] * u[ci - bounds__begc, j + 1 - lbj])
                         return (u,)
 
-                    def _false_10(_c):
+                    def _false_11(_c):
                         u, = _c
                         return (u,)
-                    u, = lax.cond(j >= jtop[ci - bounds__begc], _true_10, _false_10, (u,))
+                    u, = lax.cond(j >= jtop[ci - bounds__begc], _true_11, _false_11, (u,))
                     return (u,)
 
-                def _false_11(_c):
+                def _false_12(_c):
                     u, = _c
                     return (u,)
-                u, = lax.cond(l_is_col_active[ci - bounds__begc], _true_11, _false_11, (u,))
+                u, = lax.cond(l_is_col_active[ci - bounds__begc], _true_12, _false_12, (u,))
                 return (ci, u)
 
-            def _false_12(_c):
+            def _false_13(_c):
                 ci, u = _c
                 return (ci, u)
-            ci, u = lax.cond(fc < numf + 1, _true_12, _false_12, (ci, u))
+            ci, u = lax.cond(fc < numf + 1, _true_13, _false_13, (ci, u))
             return (ci, u)
-        ci, u = _f_fori(1, filter.shape[0] + 1, _body_13, (ci, u))
+        ci, u = _f_fori(1, filter.shape[0] + 1, _body_14, (ci, u))
         return (ci, u)
-    ci, u = _f_fori(0, _cnt_14, _body_14, (ci, u))
+    ci, u = _f_fori(0, _cnt_15, _body_15, (ci, u))
     return u
 
 
@@ -208,140 +217,149 @@ def _tridiagonal_mr_flat_k_impl(lbj, ubj, jtop, numf, filter, ntrcs, a, b, c, r,
         return (ci, bet)
     ci, bet = _f_fori(1, filter.shape[0] + 1, _body_3, (ci, bet))
 
-    def _body_13(j, _c):
+    def _body_14(j, _c):
         ci, u, gam, bet = _c
 
-        def _body_12(fc, _c):
+        def _true_13(_c):
             ci, u, gam, bet = _c
 
-            def _true_11(_c):
+            def _body_12(fc, _c):
                 ci, u, gam, bet = _c
-                ci = filter[fc - 1]
 
-                def _true_10(_c):
-                    u, gam, bet = _c
+                def _true_11(_c):
+                    ci, u, gam, bet = _c
+                    ci = filter[fc - 1]
 
-                    def _true_9(_c):
+                    def _true_10(_c):
                         u, gam, bet = _c
 
-                        def _true_8(_c):
+                        def _true_9(_c):
                             u, gam, bet = _c
 
-                            def _body_5(k, _c):
-                                u, = _c
+                            def _true_8(_c):
+                                u, gam, bet = _c
 
-                                def _true_4(_c):
+                                def _body_5(k, _c):
                                     u, = _c
-                                    u = u.at[ci - bounds__begc, j - lbj, k - 1].set(r[ci - bounds__begc, j - lbj, k - 1] / bet[ci - bounds__begc])
-                                    return (u,)
 
-                                def _false_4(_c):
-                                    u, = _c
+                                    def _true_4(_c):
+                                        u, = _c
+                                        u = u.at[ci - bounds__begc, j - lbj, k - 1].set(r[ci - bounds__begc, j - lbj, k - 1] / bet[ci - bounds__begc])
+                                        return (u,)
+
+                                    def _false_4(_c):
+                                        u, = _c
+                                        return (u,)
+                                    u, = lax.cond(k < ntrcs + 1, _true_4, _false_4, (u,))
                                     return (u,)
-                                u, = lax.cond(k < ntrcs + 1, _true_4, _false_4, (u,))
-                                return (u,)
-                            u, = _f_fori(1, u.shape[2] + 1, _body_5, (u,))
+                                u, = _f_fori(1, u.shape[2] + 1, _body_5, (u,))
+                                return (u, gam, bet)
+
+                            def _false_8(_c):
+                                u, gam, bet = _c
+                                gam = gam.at[ci - bounds__begc, j - lbj].set(c[ci - bounds__begc, j - 1 - lbj] / bet[ci - bounds__begc])
+                                bet = bet.at[ci - bounds__begc].set(b[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * gam[ci - bounds__begc, j - lbj])
+
+                                def _body_7(k, _c):
+                                    u, = _c
+
+                                    def _true_6(_c):
+                                        u, = _c
+                                        u = u.at[ci - bounds__begc, j - lbj, k - 1].set((r[ci - bounds__begc, j - lbj, k - 1] - a[ci - bounds__begc, j - lbj] * u[ci - bounds__begc, j - 1 - lbj, k - 1]) / bet[ci - bounds__begc])
+                                        return (u,)
+
+                                    def _false_6(_c):
+                                        u, = _c
+                                        return (u,)
+                                    u, = lax.cond(k < ntrcs + 1, _true_6, _false_6, (u,))
+                                    return (u,)
+                                u, = _f_fori(1, u.shape[2] + 1, _body_7, (u,))
+                                return (u, gam, bet)
+                            u, gam, bet = lax.cond(j == jtop[ci - bounds__begc], _true_8, _false_8, (u, gam, bet))
                             return (u, gam, bet)
 
-                        def _false_8(_c):
+                        def _false_9(_c):
                             u, gam, bet = _c
-                            gam = gam.at[ci - bounds__begc, j - lbj].set(c[ci - bounds__begc, j - 1 - lbj] / bet[ci - bounds__begc])
-                            bet = bet.at[ci - bounds__begc].set(b[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * gam[ci - bounds__begc, j - lbj])
-
-                            def _body_7(k, _c):
-                                u, = _c
-
-                                def _true_6(_c):
-                                    u, = _c
-                                    u = u.at[ci - bounds__begc, j - lbj, k - 1].set((r[ci - bounds__begc, j - lbj, k - 1] - a[ci - bounds__begc, j - lbj] * u[ci - bounds__begc, j - 1 - lbj, k - 1]) / bet[ci - bounds__begc])
-                                    return (u,)
-
-                                def _false_6(_c):
-                                    u, = _c
-                                    return (u,)
-                                u, = lax.cond(k < ntrcs + 1, _true_6, _false_6, (u,))
-                                return (u,)
-                            u, = _f_fori(1, u.shape[2] + 1, _body_7, (u,))
                             return (u, gam, bet)
-                        u, gam, bet = lax.cond(j == jtop[ci - bounds__begc], _true_8, _false_8, (u, gam, bet))
+                        u, gam, bet = lax.cond(j >= jtop[ci - bounds__begc], _true_9, _false_9, (u, gam, bet))
                         return (u, gam, bet)
 
-                    def _false_9(_c):
+                    def _false_10(_c):
                         u, gam, bet = _c
                         return (u, gam, bet)
-                    u, gam, bet = lax.cond(j >= jtop[ci - bounds__begc], _true_9, _false_9, (u, gam, bet))
-                    return (u, gam, bet)
+                    u, gam, bet = lax.cond(l_is_col_active[ci - bounds__begc], _true_10, _false_10, (u, gam, bet))
+                    return (ci, u, gam, bet)
 
-                def _false_10(_c):
-                    u, gam, bet = _c
-                    return (u, gam, bet)
-                u, gam, bet = lax.cond(l_is_col_active[ci - bounds__begc], _true_10, _false_10, (u, gam, bet))
+                def _false_11(_c):
+                    ci, u, gam, bet = _c
+                    return (ci, u, gam, bet)
+                ci, u, gam, bet = lax.cond(fc < numf + 1, _true_11, _false_11, (ci, u, gam, bet))
                 return (ci, u, gam, bet)
-
-            def _false_11(_c):
-                ci, u, gam, bet = _c
-                return (ci, u, gam, bet)
-            ci, u, gam, bet = lax.cond(fc < numf + 1, _true_11, _false_11, (ci, u, gam, bet))
+            ci, u, gam, bet = _f_fori(1, filter.shape[0] + 1, _body_12, (ci, u, gam, bet))
             return (ci, u, gam, bet)
-        ci, u, gam, bet = _f_fori(1, filter.shape[0] + 1, _body_12, (ci, u, gam, bet))
+
+        def _false_13(_c):
+            ci, u, gam, bet = _c
+            return (ci, u, gam, bet)
+        ci, u, gam, bet = lax.cond(j < ubj + 1, _true_13, _false_13, (ci, u, gam, bet))
         return (ci, u, gam, bet)
-    ci, u, gam, bet = _f_fori(lbj, ubj + 1, _body_13, (ci, u, gam, bet))
-    _hi_20 = ubj - 1
-    _cnt_20 = _hi_20 - (lbj - 1)
+    ci, u, gam, bet = _f_fori(lbj, lbj + u.shape[1], _body_14, (ci, u, gam, bet))
+    _hi_21 = ubj - 1
+    _cnt_21 = _hi_21 - (lbj - 1)
 
-    def _body_20(_r, _c):
+    def _body_21(_r, _c):
         ci, u = _c
-        j = _hi_20 - _r
+        j = _hi_21 - _r
 
-        def _body_19(fc, _c):
+        def _body_20(fc, _c):
             ci, u = _c
 
-            def _true_18(_c):
+            def _true_19(_c):
                 ci, u = _c
                 ci = filter[fc - 1]
 
-                def _true_17(_c):
+                def _true_18(_c):
                     u, = _c
 
-                    def _true_16(_c):
+                    def _true_17(_c):
                         u, = _c
 
-                        def _body_15(k, _c):
+                        def _body_16(k, _c):
                             u, = _c
 
-                            def _true_14(_c):
+                            def _true_15(_c):
                                 u, = _c
                                 u = u.at[ci - bounds__begc, j - lbj, k - 1].set(u[ci - bounds__begc, j - lbj, k - 1] - gam[ci - bounds__begc, j + 1 - lbj] * u[ci - bounds__begc, j + 1 - lbj, k - 1])
                                 return (u,)
 
-                            def _false_14(_c):
+                            def _false_15(_c):
                                 u, = _c
                                 return (u,)
-                            u, = lax.cond(k < ntrcs + 1, _true_14, _false_14, (u,))
+                            u, = lax.cond(k < ntrcs + 1, _true_15, _false_15, (u,))
                             return (u,)
-                        u, = _f_fori(1, u.shape[2] + 1, _body_15, (u,))
+                        u, = _f_fori(1, u.shape[2] + 1, _body_16, (u,))
                         return (u,)
 
-                    def _false_16(_c):
+                    def _false_17(_c):
                         u, = _c
                         return (u,)
-                    u, = lax.cond(j >= jtop[ci - bounds__begc], _true_16, _false_16, (u,))
+                    u, = lax.cond(j >= jtop[ci - bounds__begc], _true_17, _false_17, (u,))
                     return (u,)
 
-                def _false_17(_c):
+                def _false_18(_c):
                     u, = _c
                     return (u,)
-                u, = lax.cond(l_is_col_active[ci - bounds__begc], _true_17, _false_17, (u,))
+                u, = lax.cond(l_is_col_active[ci - bounds__begc], _true_18, _false_18, (u,))
                 return (ci, u)
 
-            def _false_18(_c):
+            def _false_19(_c):
                 ci, u = _c
                 return (ci, u)
-            ci, u = lax.cond(fc < numf + 1, _true_18, _false_18, (ci, u))
+            ci, u = lax.cond(fc < numf + 1, _true_19, _false_19, (ci, u))
             return (ci, u)
-        ci, u = _f_fori(1, filter.shape[0] + 1, _body_19, (ci, u))
+        ci, u = _f_fori(1, filter.shape[0] + 1, _body_20, (ci, u))
         return (ci, u)
-    ci, u = _f_fori(0, _cnt_20, _body_20, (ci, u))
+    ci, u = _f_fori(0, _cnt_21, _body_21, (ci, u))
     return u
 
 
@@ -408,44 +426,53 @@ def _trisim_flat_k_impl(lbj, ubj, numf, filter, a1, b1, c1, d1, e1, a2, b2, c2, 
         return (ci, bp1, dg1, bp2, dg2, q, phi1, phi2, gam1, gam2, ee1, ee2, xi1, xi2)
     ci, bp1, dg1, bp2, dg2, q, phi1, phi2, gam1, gam2, ee1, ee2, xi1, xi2 = _f_fori(1, filter.shape[0] + 1, _body_2, (ci, bp1, dg1, bp2, dg2, q, phi1, phi2, gam1, gam2, ee1, ee2, xi1, xi2))
 
-    def _body_5(j, _c):
+    def _body_6(j, _c):
         ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _c
 
-        def _body_4(fc, _c):
+        def _true_5(_c):
             ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _c
 
-            def _true_3(_c):
+            def _body_4(fc, _c):
                 ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _c
-                ci = filter[fc - 1]
-                bp1 = b1[ci - bounds__begc, j - lbj] - a1[ci - bounds__begc, j - lbj] * phi1[ci - bounds__begc, j - 1 - lbj]
-                dg1 = d1[ci - bounds__begc, j - lbj] - a1[ci - bounds__begc, j - lbj] * gam1[ci - bounds__begc, j - 1 - lbj]
-                bp2 = b2[ci - bounds__begc, j - lbj] - a2[ci - bounds__begc, j - lbj] * phi2[ci - bounds__begc, j - 1 - lbj]
-                dg2 = d2[ci - bounds__begc, j - lbj] - a2[ci - bounds__begc, j - lbj] * gam2[ci - bounds__begc, j - 1 - lbj]
-                q = 1.0 / (bp1 * bp2 - dg1 * dg2)
-                ee1 = e1[ci - bounds__begc, j - lbj] - a1[ci - bounds__begc, j - lbj] * xi1[ci - bounds__begc, j - 1 - lbj]
-                ee2 = e2[ci - bounds__begc, j - lbj] - a2[ci - bounds__begc, j - lbj] * xi2[ci - bounds__begc, j - 1 - lbj]
-                phi1 = phi1.at[ci - bounds__begc, j - lbj].set(q * bp2 * c1[ci - bounds__begc, j - lbj])
-                phi2 = phi2.at[ci - bounds__begc, j - lbj].set(q * bp1 * c2[ci - bounds__begc, j - lbj])
-                gam1 = gam1.at[ci - bounds__begc, j - lbj].set(-(q * dg1 * c2[ci - bounds__begc, j - lbj]))
-                gam2 = gam2.at[ci - bounds__begc, j - lbj].set(-(q * dg2 * c1[ci - bounds__begc, j - lbj]))
-                xi1 = xi1.at[ci - bounds__begc, j - lbj].set(q * (bp2 * ee1 + dg1 * ee2))
-                xi2 = xi2.at[ci - bounds__begc, j - lbj].set(q * (dg2 * ee1 + bp1 * ee2))
-                return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2)
 
-            def _false_3(_c):
-                ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _c
+                def _true_3(_c):
+                    ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _c
+                    ci = filter[fc - 1]
+                    bp1 = b1[ci - bounds__begc, j - lbj] - a1[ci - bounds__begc, j - lbj] * phi1[ci - bounds__begc, j - 1 - lbj]
+                    dg1 = d1[ci - bounds__begc, j - lbj] - a1[ci - bounds__begc, j - lbj] * gam1[ci - bounds__begc, j - 1 - lbj]
+                    bp2 = b2[ci - bounds__begc, j - lbj] - a2[ci - bounds__begc, j - lbj] * phi2[ci - bounds__begc, j - 1 - lbj]
+                    dg2 = d2[ci - bounds__begc, j - lbj] - a2[ci - bounds__begc, j - lbj] * gam2[ci - bounds__begc, j - 1 - lbj]
+                    q = 1.0 / (bp1 * bp2 - dg1 * dg2)
+                    ee1 = e1[ci - bounds__begc, j - lbj] - a1[ci - bounds__begc, j - lbj] * xi1[ci - bounds__begc, j - 1 - lbj]
+                    ee2 = e2[ci - bounds__begc, j - lbj] - a2[ci - bounds__begc, j - lbj] * xi2[ci - bounds__begc, j - 1 - lbj]
+                    phi1 = phi1.at[ci - bounds__begc, j - lbj].set(q * bp2 * c1[ci - bounds__begc, j - lbj])
+                    phi2 = phi2.at[ci - bounds__begc, j - lbj].set(q * bp1 * c2[ci - bounds__begc, j - lbj])
+                    gam1 = gam1.at[ci - bounds__begc, j - lbj].set(-(q * dg1 * c2[ci - bounds__begc, j - lbj]))
+                    gam2 = gam2.at[ci - bounds__begc, j - lbj].set(-(q * dg2 * c1[ci - bounds__begc, j - lbj]))
+                    xi1 = xi1.at[ci - bounds__begc, j - lbj].set(q * (bp2 * ee1 + dg1 * ee2))
+                    xi2 = xi2.at[ci - bounds__begc, j - lbj].set(q * (dg2 * ee1 + bp1 * ee2))
+                    return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2)
+
+                def _false_3(_c):
+                    ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _c
+                    return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2)
+                ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = lax.cond(fc < numf + 1, _true_3, _false_3, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2))
                 return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2)
-            ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = lax.cond(fc < numf + 1, _true_3, _false_3, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2))
+            ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _f_fori(1, filter.shape[0] + 1, _body_4, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2))
             return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2)
-        ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _f_fori(1, filter.shape[0] + 1, _body_4, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2))
+
+        def _false_5(_c):
+            ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _c
+            return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2)
+        ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = lax.cond(jnp.logical_and(j >= lbj + 2, j < l1 + 1), _true_5, _false_5, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2))
         return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2)
-    ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _f_fori(lbj + 2, l1 + 1, _body_5, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2))
+    ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2 = _f_fori(lbj, lbj + b1.shape[1], _body_6, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, phi1, phi2, gam1, gam2, xi1, xi2))
     j = jnp.int32(m)
 
-    def _body_7(fc, _c):
+    def _body_8(fc, _c):
         ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2 = _c
 
-        def _true_6(_c):
+        def _true_7(_c):
             ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2 = _c
             ci = filter[fc - 1]
             bp1 = b1[ci - bounds__begc, j - lbj] - a1[ci - bounds__begc, j - lbj] * phi1[ci - bounds__begc, j - 1 - lbj]
@@ -461,36 +488,36 @@ def _trisim_flat_k_impl(lbj, ubj, numf, filter, a1, b1, c1, d1, e1, a2, b2, c2, 
             w2 = w2.at[ci - bounds__begc, m - 1 - lbj].set(xi2[ci - bounds__begc, m - lbj])
             return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2)
 
-        def _false_6(_c):
+        def _false_7(_c):
             ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2 = _c
             return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2)
-        ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2 = lax.cond(fc < numf + 1, _true_6, _false_6, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2))
+        ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2 = lax.cond(fc < numf + 1, _true_7, _false_7, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2))
         return (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2)
-    ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2 = _f_fori(1, filter.shape[0] + 1, _body_7, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2))
+    ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2 = _f_fori(1, filter.shape[0] + 1, _body_8, (ci, bp1, dg1, bp2, dg2, q, ee1, ee2, xi1, xi2, w1, w2))
 
-    def _body_10(j2, _c):
+    def _body_11(j2, _c):
         j, k, ci, w1, w2 = _c
         j = m + 1 - j2
         k = jnp.int32(j - 1)
 
-        def _body_9(fc, _c):
+        def _body_10(fc, _c):
             ci, w1, w2 = _c
 
-            def _true_8(_c):
+            def _true_9(_c):
                 ci, w1, w2 = _c
                 ci = filter[fc - 1]
                 w1 = w1.at[ci - bounds__begc, k - lbj].set(-(phi1[ci - bounds__begc, j - lbj] * w1[ci - bounds__begc, k + 1 - lbj]) + gam1[ci - bounds__begc, j - lbj] * w2[ci - bounds__begc, k + 1 - lbj] + xi1[ci - bounds__begc, j - lbj])
                 w2 = w2.at[ci - bounds__begc, k - lbj].set(-(phi2[ci - bounds__begc, j - lbj] * w2[ci - bounds__begc, k + 1 - lbj]) + gam2[ci - bounds__begc, j - lbj] * w1[ci - bounds__begc, k + 1 - lbj] + xi2[ci - bounds__begc, j - lbj])
                 return (ci, w1, w2)
 
-            def _false_8(_c):
+            def _false_9(_c):
                 ci, w1, w2 = _c
                 return (ci, w1, w2)
-            ci, w1, w2 = lax.cond(fc < numf + 1, _true_8, _false_8, (ci, w1, w2))
+            ci, w1, w2 = lax.cond(fc < numf + 1, _true_9, _false_9, (ci, w1, w2))
             return (ci, w1, w2)
-        ci, w1, w2 = _f_fori(1, filter.shape[0] + 1, _body_9, (ci, w1, w2))
+        ci, w1, w2 = _f_fori(1, filter.shape[0] + 1, _body_10, (ci, w1, w2))
         return (j, k, ci, w1, w2)
-    j, k, ci, w1, w2 = _f_fori(lbj + 1, l1 + 1, _body_10, (j, k, ci, w1, w2))
+    j, k, ci, w1, w2 = _f_fori(lbj + 1, l1 + 1, _body_11, (j, k, ci, w1, w2))
     return (w1, w2)
 
 
@@ -541,98 +568,107 @@ def _tridiagonal_sr_with_var_bottom_flat_k_impl(lbj, ubj, jtop, jbot, numf, filt
         return (ci, bet)
     ci, bet = _f_fori(1, filter.shape[0] + 1, _body_3, (ci, bet))
 
-    def _body_9(j, _c):
+    def _body_10(j, _c):
         ci, u, gam, bet = _c
 
-        def _body_8(fc, _c):
+        def _true_9(_c):
             ci, u, gam, bet = _c
 
-            def _true_7(_c):
+            def _body_8(fc, _c):
                 ci, u, gam, bet = _c
-                ci = filter[fc - 1]
 
-                def _true_6(_c):
-                    u, gam, bet = _c
+                def _true_7(_c):
+                    ci, u, gam, bet = _c
+                    ci = filter[fc - 1]
 
-                    def _true_5(_c):
+                    def _true_6(_c):
                         u, gam, bet = _c
 
-                        def _true_4(_c):
+                        def _true_5(_c):
                             u, gam, bet = _c
-                            u = u.at[ci - bounds__begc, j - lbj].set(r[ci - bounds__begc, j - lbj] / bet[ci - bounds__begc])
+
+                            def _true_4(_c):
+                                u, gam, bet = _c
+                                u = u.at[ci - bounds__begc, j - lbj].set(r[ci - bounds__begc, j - lbj] / bet[ci - bounds__begc])
+                                return (u, gam, bet)
+
+                            def _false_4(_c):
+                                u, gam, bet = _c
+                                gam = gam.at[ci - bounds__begc, j - lbj].set(c[ci - bounds__begc, j - 1 - lbj] / bet[ci - bounds__begc])
+                                bet = bet.at[ci - bounds__begc].set(b[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * gam[ci - bounds__begc, j - lbj])
+                                u = u.at[ci - bounds__begc, j - lbj].set((r[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * u[ci - bounds__begc, j - 1 - lbj]) / bet[ci - bounds__begc])
+                                return (u, gam, bet)
+                            u, gam, bet = lax.cond(j == jtop[ci - bounds__begc], _true_4, _false_4, (u, gam, bet))
                             return (u, gam, bet)
 
-                        def _false_4(_c):
+                        def _false_5(_c):
                             u, gam, bet = _c
-                            gam = gam.at[ci - bounds__begc, j - lbj].set(c[ci - bounds__begc, j - 1 - lbj] / bet[ci - bounds__begc])
-                            bet = bet.at[ci - bounds__begc].set(b[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * gam[ci - bounds__begc, j - lbj])
-                            u = u.at[ci - bounds__begc, j - lbj].set((r[ci - bounds__begc, j - lbj] - a[ci - bounds__begc, j - lbj] * u[ci - bounds__begc, j - 1 - lbj]) / bet[ci - bounds__begc])
                             return (u, gam, bet)
-                        u, gam, bet = lax.cond(j == jtop[ci - bounds__begc], _true_4, _false_4, (u, gam, bet))
+                        u, gam, bet = lax.cond(jnp.logical_and(j >= jtop[ci - bounds__begc], j <= jbot[ci - bounds__begc]), _true_5, _false_5, (u, gam, bet))
                         return (u, gam, bet)
 
-                    def _false_5(_c):
+                    def _false_6(_c):
                         u, gam, bet = _c
                         return (u, gam, bet)
-                    u, gam, bet = lax.cond(jnp.logical_and(j >= jtop[ci - bounds__begc], j <= jbot[ci - bounds__begc]), _true_5, _false_5, (u, gam, bet))
-                    return (u, gam, bet)
+                    u, gam, bet = lax.cond(l_is_col_active[ci - bounds__begc], _true_6, _false_6, (u, gam, bet))
+                    return (ci, u, gam, bet)
 
-                def _false_6(_c):
-                    u, gam, bet = _c
-                    return (u, gam, bet)
-                u, gam, bet = lax.cond(l_is_col_active[ci - bounds__begc], _true_6, _false_6, (u, gam, bet))
+                def _false_7(_c):
+                    ci, u, gam, bet = _c
+                    return (ci, u, gam, bet)
+                ci, u, gam, bet = lax.cond(fc < numf + 1, _true_7, _false_7, (ci, u, gam, bet))
                 return (ci, u, gam, bet)
-
-            def _false_7(_c):
-                ci, u, gam, bet = _c
-                return (ci, u, gam, bet)
-            ci, u, gam, bet = lax.cond(fc < numf + 1, _true_7, _false_7, (ci, u, gam, bet))
+            ci, u, gam, bet = _f_fori(1, filter.shape[0] + 1, _body_8, (ci, u, gam, bet))
             return (ci, u, gam, bet)
-        ci, u, gam, bet = _f_fori(1, filter.shape[0] + 1, _body_8, (ci, u, gam, bet))
+
+        def _false_9(_c):
+            ci, u, gam, bet = _c
+            return (ci, u, gam, bet)
+        ci, u, gam, bet = lax.cond(j < ubj + 1, _true_9, _false_9, (ci, u, gam, bet))
         return (ci, u, gam, bet)
-    ci, u, gam, bet = _f_fori(lbj, ubj + 1, _body_9, (ci, u, gam, bet))
-    _hi_14 = ubj - 1
-    _cnt_14 = _hi_14 - (lbj - 1)
+    ci, u, gam, bet = _f_fori(lbj, lbj + u.shape[1], _body_10, (ci, u, gam, bet))
+    _hi_15 = ubj - 1
+    _cnt_15 = _hi_15 - (lbj - 1)
 
-    def _body_14(_r, _c):
+    def _body_15(_r, _c):
         ci, u = _c
-        j = _hi_14 - _r
+        j = _hi_15 - _r
 
-        def _body_13(fc, _c):
+        def _body_14(fc, _c):
             ci, u = _c
 
-            def _true_12(_c):
+            def _true_13(_c):
                 ci, u = _c
                 ci = filter[fc - 1]
 
-                def _true_11(_c):
+                def _true_12(_c):
                     u, = _c
 
-                    def _true_10(_c):
+                    def _true_11(_c):
                         u, = _c
                         u = u.at[ci - bounds__begc, j - lbj].set(u[ci - bounds__begc, j - lbj] - gam[ci - bounds__begc, j + 1 - lbj] * u[ci - bounds__begc, j + 1 - lbj])
                         return (u,)
 
-                    def _false_10(_c):
+                    def _false_11(_c):
                         u, = _c
                         return (u,)
-                    u, = lax.cond(jnp.logical_and(j >= jtop[ci - bounds__begc], j <= jbot[ci - bounds__begc] - 1), _true_10, _false_10, (u,))
+                    u, = lax.cond(jnp.logical_and(j >= jtop[ci - bounds__begc], j <= jbot[ci - bounds__begc] - 1), _true_11, _false_11, (u,))
                     return (u,)
 
-                def _false_11(_c):
+                def _false_12(_c):
                     u, = _c
                     return (u,)
-                u, = lax.cond(l_is_col_active[ci - bounds__begc], _true_11, _false_11, (u,))
+                u, = lax.cond(l_is_col_active[ci - bounds__begc], _true_12, _false_12, (u,))
                 return (ci, u)
 
-            def _false_12(_c):
+            def _false_13(_c):
                 ci, u = _c
                 return (ci, u)
-            ci, u = lax.cond(fc < numf + 1, _true_12, _false_12, (ci, u))
+            ci, u = lax.cond(fc < numf + 1, _true_13, _false_13, (ci, u))
             return (ci, u)
-        ci, u = _f_fori(1, filter.shape[0] + 1, _body_13, (ci, u))
+        ci, u = _f_fori(1, filter.shape[0] + 1, _body_14, (ci, u))
         return (ci, u)
-    ci, u = _f_fori(0, _cnt_14, _body_14, (ci, u))
+    ci, u = _f_fori(0, _cnt_15, _body_15, (ci, u))
     return u
 
 

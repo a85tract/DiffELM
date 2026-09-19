@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from elmfatesinterfacemod_use_constants import *  # noqa: F401,F403 (use-imported params: 11)
+
 # ----- module-level parameters
 SOURCEFILE = '/Users/yueqichen/agent/e3sm/E3SM/components/elm/src/main/elmfates_interfaceMod.F90'  # elmfates_interfaceMod.f90:312 (CHARACTER)
 NUM_LANDUSE_PFT_VARS = np.int32(4)  # elmfates_interfaceMod.f90:315 (INTEGER)

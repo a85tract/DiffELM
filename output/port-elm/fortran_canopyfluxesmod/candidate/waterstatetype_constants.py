@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from waterstatetype_use_constants import *  # noqa: F401,F403 (use-imported params: 10)
+
 # ----- module-level parameters
 SNW_RDS_MIN = np.float64('54.526')  # WaterStateType.f90:147 (REAL)
 

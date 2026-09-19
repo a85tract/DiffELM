@@ -112,7 +112,7 @@ def _calc_effective_soilporosity_flat_k_impl(ubj, numf, filter, watsat, h2osoi_i
             return (c, vol_ice, eff_por)
         c, vol_ice, eff_por = lax.cond(j < ubj + 1, _true_3, _false_3, (c, vol_ice, eff_por))
         return (c, vol_ice, eff_por)
-    c, vol_ice, eff_por = _f_fori(1, eff_por.shape[1] + 1, _body_4, (c, vol_ice, eff_por))
+    c, vol_ice, eff_por = _f_fori(1, _f_pymax(watsat.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_4, (c, vol_ice, eff_por))
     return eff_por
 
 
@@ -141,36 +141,45 @@ def _calc_effective_snowporosity_flat_k_impl(lbj, jtop, numf, filter, h2osoi_ice
     vol_ice = jnp.float64(0.0)
     ubj = 0
 
-    def _body_4(j, _c):
+    def _body_5(j, _c):
         c, vol_ice, eff_por = _c
 
-        def _body_3(fc, _c):
+        def _true_4(_c):
             c, vol_ice, eff_por = _c
 
-            def _true_2(_c):
+            def _body_3(fc, _c):
                 c, vol_ice, eff_por = _c
-                c = filter[fc - 1]
 
-                def _true_1(_c):
-                    vol_ice, eff_por = _c
-                    vol_ice = _f_min(1.0, h2osoi_ice[c - bounds__begc, j - lbj] / (denice * col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]))
-                    eff_por = eff_por.at[c - bounds__begc, j - lbj].set(1.0 - vol_ice)
-                    return (vol_ice, eff_por)
+                def _true_2(_c):
+                    c, vol_ice, eff_por = _c
+                    c = filter[fc - 1]
 
-                def _false_1(_c):
-                    vol_ice, eff_por = _c
-                    return (vol_ice, eff_por)
-                vol_ice, eff_por = lax.cond(j >= jtop[c - bounds__begc], _true_1, _false_1, (vol_ice, eff_por))
+                    def _true_1(_c):
+                        vol_ice, eff_por = _c
+                        vol_ice = _f_min(1.0, h2osoi_ice[c - bounds__begc, j - lbj] / (denice * col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]))
+                        eff_por = eff_por.at[c - bounds__begc, j - lbj].set(1.0 - vol_ice)
+                        return (vol_ice, eff_por)
+
+                    def _false_1(_c):
+                        vol_ice, eff_por = _c
+                        return (vol_ice, eff_por)
+                    vol_ice, eff_por = lax.cond(j >= jtop[c - bounds__begc], _true_1, _false_1, (vol_ice, eff_por))
+                    return (c, vol_ice, eff_por)
+
+                def _false_2(_c):
+                    c, vol_ice, eff_por = _c
+                    return (c, vol_ice, eff_por)
+                c, vol_ice, eff_por = lax.cond(fc < numf + 1, _true_2, _false_2, (c, vol_ice, eff_por))
                 return (c, vol_ice, eff_por)
-
-            def _false_2(_c):
-                c, vol_ice, eff_por = _c
-                return (c, vol_ice, eff_por)
-            c, vol_ice, eff_por = lax.cond(fc < numf + 1, _true_2, _false_2, (c, vol_ice, eff_por))
+            c, vol_ice, eff_por = _f_fori(1, filter.shape[0] + 1, _body_3, (c, vol_ice, eff_por))
             return (c, vol_ice, eff_por)
-        c, vol_ice, eff_por = _f_fori(1, filter.shape[0] + 1, _body_3, (c, vol_ice, eff_por))
+
+        def _false_4(_c):
+            c, vol_ice, eff_por = _c
+            return (c, vol_ice, eff_por)
+        c, vol_ice, eff_por = lax.cond(j < 0 + 1, _true_4, _false_4, (c, vol_ice, eff_por))
         return (c, vol_ice, eff_por)
-    c, vol_ice, eff_por = _f_fori(lbj, 0 + 1, _body_4, (c, vol_ice, eff_por))
+    c, vol_ice, eff_por = _f_fori(lbj, _f_pymax(lbj + h2osoi_ice.shape[1], -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_5, (c, vol_ice, eff_por))
     return eff_por
 
 
@@ -196,35 +205,44 @@ def _calc_volumetric_h2oliq_flat_k_impl(jtop, lbj, ubj, numf, filter, eff_porosi
     j = jnp.int32(0)
     fc = jnp.int32(0)
 
-    def _body_4(j, _c):
+    def _body_5(j, _c):
         c, vol_liq = _c
 
-        def _body_3(fc, _c):
+        def _true_4(_c):
             c, vol_liq = _c
 
-            def _true_2(_c):
+            def _body_3(fc, _c):
                 c, vol_liq = _c
-                c = filter[fc - 1]
 
-                def _true_1(_c):
-                    vol_liq, = _c
-                    vol_liq = vol_liq.at[c - bounds__begc, j - lbj].set(_f_min(eff_porosity[c - bounds__begc, j - lbj], h2osoi_liq[c - bounds__begc, j - lbj] / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] * denh2o)))
-                    return (vol_liq,)
+                def _true_2(_c):
+                    c, vol_liq = _c
+                    c = filter[fc - 1]
 
-                def _false_1(_c):
-                    vol_liq, = _c
-                    return (vol_liq,)
-                vol_liq, = lax.cond(j >= jtop[c - bounds__begc], _true_1, _false_1, (vol_liq,))
+                    def _true_1(_c):
+                        vol_liq, = _c
+                        vol_liq = vol_liq.at[c - bounds__begc, j - lbj].set(_f_min(eff_porosity[c - bounds__begc, j - lbj], h2osoi_liq[c - bounds__begc, j - lbj] / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] * denh2o)))
+                        return (vol_liq,)
+
+                    def _false_1(_c):
+                        vol_liq, = _c
+                        return (vol_liq,)
+                    vol_liq, = lax.cond(j >= jtop[c - bounds__begc], _true_1, _false_1, (vol_liq,))
+                    return (c, vol_liq)
+
+                def _false_2(_c):
+                    c, vol_liq = _c
+                    return (c, vol_liq)
+                c, vol_liq = lax.cond(fc < numf + 1, _true_2, _false_2, (c, vol_liq))
                 return (c, vol_liq)
-
-            def _false_2(_c):
-                c, vol_liq = _c
-                return (c, vol_liq)
-            c, vol_liq = lax.cond(fc < numf + 1, _true_2, _false_2, (c, vol_liq))
+            c, vol_liq = _f_fori(1, filter.shape[0] + 1, _body_3, (c, vol_liq))
             return (c, vol_liq)
-        c, vol_liq = _f_fori(1, filter.shape[0] + 1, _body_3, (c, vol_liq))
+
+        def _false_4(_c):
+            c, vol_liq = _c
+            return (c, vol_liq)
+        c, vol_liq = lax.cond(j < ubj + 1, _true_4, _false_4, (c, vol_liq))
         return (c, vol_liq)
-    c, vol_liq = _f_fori(lbj, ubj + 1, _body_4, (c, vol_liq))
+    c, vol_liq = _f_fori(lbj, _f_pymax(lbj + vol_liq.shape[1], -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_5, (c, vol_liq))
     return vol_liq
 
 
@@ -341,7 +359,7 @@ def _normalize_unfrozen_rootfr_flat_k_impl(ubj, fn, filterp, rootfr_unf, np_, bo
                     return (p, c, rootfr_unf)
                 p, c, rootfr_unf = lax.cond(j < ubj + 1, _true_9, _false_9, (p, c, rootfr_unf))
                 return (p, c, rootfr_unf)
-            p, c, rootfr_unf = _f_fori(1, rootfr_unf.shape[1] + 1, _body_10, (p, c, rootfr_unf))
+            p, c, rootfr_unf = _f_fori(1, _f_pymax(-elm_varpar__nlevsno + 1 + col_es__t_soisno.shape[1], rootfr_unf.shape[1] + 1), _body_10, (p, c, rootfr_unf))
             return (p, c, rootfr_unf)
         p, c, rootfr_unf = lax.cond(perchroot_alt, _true_11, _false_11, (p, c, rootfr_unf))
         return (p, c, rootfr_unf)
@@ -458,7 +476,7 @@ def _calc_root_moist_stress_clm45default_flat_k_impl(nlevgrnd, fn, filterp, root
             return (p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch)
         p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch = lax.cond(j < nlevgrnd + 1, _true_6, _false_6, (p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch))
         return (p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch)
-    p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch = _f_fori(1, soilstate_vars__rootr_patch.shape[1] + 1, _body_7, (p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch))
+    p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch = _f_fori(1, _f_pymax(-elm_varpar__nlevsno + 1 + col_ws__h2osoi_liqvol.shape[1], soilstate_vars__rootr_patch.shape[1] + 1), _body_7, (p, c, l, soilstate_vars__rootr_patch, s_node, smp_node, energyflux_vars__rresis_patch, energyflux_vars__btran_patch, smp_node_lf, energyflux_vars__btran2_patch))
 
     def _body_12(j, _c):
         p, soilstate_vars__rootr_patch = _c

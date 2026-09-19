@@ -41,3 +41,9 @@ allocparamsinst = _Record()
 
 nu_com_leaf_physiology = False
 
+def __getattr__(name):
+    raise AttributeError(
+        f'allocationmod.{name}: not carried by this stand-in -- a stub module answers '
+        'only its resolved constants, the framework table, and the recorded '
+        'argument-less functions of the plan (RecastEngine #96)'
+    )

@@ -415,56 +415,74 @@ def _array_normalization_2d_filter_k_impl(lbj1, ubj1, lbj2, ubj2, numf, filter, 
     arr_sum = jnp.zeros((ubj1 - lbj1 + 1,), dtype=np.float64)
     arr_sum = arr_sum.at[:].set(0.0)
 
-    def _body_3(j2, _c):
+    def _body_4(j2, _c):
         p, arr_sum = _c
 
-        def _body_2(f, _c):
+        def _true_3(_c):
             p, arr_sum = _c
 
-            def _true_1(_c):
+            def _body_2(f, _c):
                 p, arr_sum = _c
-                p = filter[f - 1]
-                arr_sum = arr_sum.at[p - lbj1].set(arr_sum[p - lbj1] + arr2d_inout[p - lbj1, j2 - lbj2])
-                return (p, arr_sum)
 
-            def _false_1(_c):
-                p, arr_sum = _c
+                def _true_1(_c):
+                    p, arr_sum = _c
+                    p = filter[f - 1]
+                    arr_sum = arr_sum.at[p - lbj1].set(arr_sum[p - lbj1] + arr2d_inout[p - lbj1, j2 - lbj2])
+                    return (p, arr_sum)
+
+                def _false_1(_c):
+                    p, arr_sum = _c
+                    return (p, arr_sum)
+                p, arr_sum = lax.cond(f < numf + 1, _true_1, _false_1, (p, arr_sum))
                 return (p, arr_sum)
-            p, arr_sum = lax.cond(f < numf + 1, _true_1, _false_1, (p, arr_sum))
+            p, arr_sum = _f_fori(1, filter.shape[0] + 1, _body_2, (p, arr_sum))
             return (p, arr_sum)
-        p, arr_sum = _f_fori(1, filter.shape[0] + 1, _body_2, (p, arr_sum))
-        return (p, arr_sum)
-    p, arr_sum = _f_fori(lbj2, ubj2 + 1, _body_3, (p, arr_sum))
 
-    def _body_7(j2, _c):
+        def _false_3(_c):
+            p, arr_sum = _c
+            return (p, arr_sum)
+        p, arr_sum = lax.cond(j2 < ubj2 + 1, _true_3, _false_3, (p, arr_sum))
+        return (p, arr_sum)
+    p, arr_sum = _f_fori(lbj2, lbj2 + arr2d_inout.shape[1], _body_4, (p, arr_sum))
+
+    def _body_9(j2, _c):
         p, arr2d_inout = _c
 
-        def _body_6(f, _c):
+        def _true_8(_c):
             p, arr2d_inout = _c
 
-            def _true_5(_c):
+            def _body_7(f, _c):
                 p, arr2d_inout = _c
-                p = filter[f - 1]
 
-                def _true_4(_c):
-                    arr2d_inout, = _c
-                    arr2d_inout = arr2d_inout.at[p - lbj1, j2 - lbj2].set(arr2d_inout[p - lbj1, j2 - lbj2] / arr_sum[p - lbj1])
-                    return (arr2d_inout,)
+                def _true_6(_c):
+                    p, arr2d_inout = _c
+                    p = filter[f - 1]
 
-                def _false_4(_c):
-                    arr2d_inout, = _c
-                    return (arr2d_inout,)
-                arr2d_inout, = lax.cond(jnp.logical_or(arr_sum[p - lbj1] > 0.0, arr_sum[p - lbj1] < 0.0), _true_4, _false_4, (arr2d_inout,))
+                    def _true_5(_c):
+                        arr2d_inout, = _c
+                        arr2d_inout = arr2d_inout.at[p - lbj1, j2 - lbj2].set(arr2d_inout[p - lbj1, j2 - lbj2] / arr_sum[p - lbj1])
+                        return (arr2d_inout,)
+
+                    def _false_5(_c):
+                        arr2d_inout, = _c
+                        return (arr2d_inout,)
+                    arr2d_inout, = lax.cond(jnp.logical_or(arr_sum[p - lbj1] > 0.0, arr_sum[p - lbj1] < 0.0), _true_5, _false_5, (arr2d_inout,))
+                    return (p, arr2d_inout)
+
+                def _false_6(_c):
+                    p, arr2d_inout = _c
+                    return (p, arr2d_inout)
+                p, arr2d_inout = lax.cond(f < numf + 1, _true_6, _false_6, (p, arr2d_inout))
                 return (p, arr2d_inout)
-
-            def _false_5(_c):
-                p, arr2d_inout = _c
-                return (p, arr2d_inout)
-            p, arr2d_inout = lax.cond(f < numf + 1, _true_5, _false_5, (p, arr2d_inout))
+            p, arr2d_inout = _f_fori(1, filter.shape[0] + 1, _body_7, (p, arr2d_inout))
             return (p, arr2d_inout)
-        p, arr2d_inout = _f_fori(1, filter.shape[0] + 1, _body_6, (p, arr2d_inout))
+
+        def _false_8(_c):
+            p, arr2d_inout = _c
+            return (p, arr2d_inout)
+        p, arr2d_inout = lax.cond(j2 < ubj2 + 1, _true_8, _false_8, (p, arr2d_inout))
         return (p, arr2d_inout)
-    p, arr2d_inout = _f_fori(lbj2, ubj2 + 1, _body_7, (p, arr2d_inout))
+    p, arr2d_inout = _f_fori(lbj2, lbj2 + arr2d_inout.shape[1], _body_9, (p, arr2d_inout))
     return arr2d_inout
 
 
@@ -483,36 +501,45 @@ def _array_div_vector_filter_k_impl(lbj1, ubj1, lbj2, ubj2, arr1d_in, fn, filter
     f = jnp.int32(0)
     p = jnp.int32(0)
 
-    def _body_4(j, _c):
+    def _body_5(j, _c):
         p, arr2d_inout = _c
 
-        def _body_3(f, _c):
+        def _true_4(_c):
             p, arr2d_inout = _c
 
-            def _true_2(_c):
+            def _body_3(f, _c):
                 p, arr2d_inout = _c
-                p = filter[f - 1]
 
-                def _true_1(_c):
-                    arr2d_inout, = _c
-                    arr2d_inout = arr2d_inout.at[p - lbj1, j - lbj2].set(arr2d_inout[p - lbj1, j - lbj2] / arr1d_in[p - lbj1])
-                    return (arr2d_inout,)
+                def _true_2(_c):
+                    p, arr2d_inout = _c
+                    p = filter[f - 1]
 
-                def _false_1(_c):
-                    arr2d_inout, = _c
-                    arr2d_inout = arr2d_inout.at[p - lbj1, j - lbj2].set(0.0)
-                    return (arr2d_inout,)
-                arr2d_inout, = lax.cond(jnp.logical_or(arr1d_in[p - lbj1] > 0.0, arr1d_in[p - lbj1] < 0.0), _true_1, _false_1, (arr2d_inout,))
+                    def _true_1(_c):
+                        arr2d_inout, = _c
+                        arr2d_inout = arr2d_inout.at[p - lbj1, j - lbj2].set(arr2d_inout[p - lbj1, j - lbj2] / arr1d_in[p - lbj1])
+                        return (arr2d_inout,)
+
+                    def _false_1(_c):
+                        arr2d_inout, = _c
+                        arr2d_inout = arr2d_inout.at[p - lbj1, j - lbj2].set(0.0)
+                        return (arr2d_inout,)
+                    arr2d_inout, = lax.cond(jnp.logical_or(arr1d_in[p - lbj1] > 0.0, arr1d_in[p - lbj1] < 0.0), _true_1, _false_1, (arr2d_inout,))
+                    return (p, arr2d_inout)
+
+                def _false_2(_c):
+                    p, arr2d_inout = _c
+                    return (p, arr2d_inout)
+                p, arr2d_inout = lax.cond(f < fn + 1, _true_2, _false_2, (p, arr2d_inout))
                 return (p, arr2d_inout)
-
-            def _false_2(_c):
-                p, arr2d_inout = _c
-                return (p, arr2d_inout)
-            p, arr2d_inout = lax.cond(f < fn + 1, _true_2, _false_2, (p, arr2d_inout))
+            p, arr2d_inout = _f_fori(1, filter.shape[0] + 1, _body_3, (p, arr2d_inout))
             return (p, arr2d_inout)
-        p, arr2d_inout = _f_fori(1, filter.shape[0] + 1, _body_3, (p, arr2d_inout))
+
+        def _false_4(_c):
+            p, arr2d_inout = _c
+            return (p, arr2d_inout)
+        p, arr2d_inout = lax.cond(j < ubj2 + 1, _true_4, _false_4, (p, arr2d_inout))
         return (p, arr2d_inout)
-    p, arr2d_inout = _f_fori(lbj2, ubj2 + 1, _body_4, (p, arr2d_inout))
+    p, arr2d_inout = _f_fori(lbj2, lbj2 + arr2d_inout.shape[1], _body_5, (p, arr2d_inout))
     return arr2d_inout
 
 
@@ -610,7 +637,7 @@ def _array_div_vector_nofilter_k_impl(arr1d_in, which_dim, arr2d_inout):
                     return (arr2d_inout,)
                 arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_9, _false_9, (arr2d_inout,))
                 return (arr2d_inout,)
-            arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_10, (arr2d_inout,))
+            arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_10, (arr2d_inout,))
     else:
 
         def _true_11(_c):
@@ -694,7 +721,7 @@ def _array_div_vector_nofilter_k_impl(arr1d_in, which_dim, arr2d_inout):
                     return (arr2d_inout,)
                 arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_9, _false_9, (arr2d_inout,))
                 return (arr2d_inout,)
-            arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_10, (arr2d_inout,))
+            arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_10, (arr2d_inout,))
             return (arr2d_inout,)
         arr2d_inout, = lax.cond(which_dim == 1, _true_11, _false_11, (arr2d_inout,))
     return arr2d_inout
@@ -777,11 +804,20 @@ def _matvec_acc_k_impl(start, end_, res, a, x):
     row = 0
     transa = transa.at[...].set(jnp.asarray(a.T))
 
-    def _body_1(col, _c):
+    def _body_2(col, _c):
         res, = _c
-        res = res.at[col - start].set(_f_vdot(transa[start - start:end_ - start + 1, col - start], x[start - start:end_ - start + 1]))
+
+        def _true_1(_c):
+            res, = _c
+            res = res.at[col - start].set(_f_vdot(transa[start - start:end_ - start + 1, col - start], x[start - start:end_ - start + 1]))
+            return (res,)
+
+        def _false_1(_c):
+            res, = _c
+            return (res,)
+        res, = lax.cond(col < end_ + 1, _true_1, _false_1, (res,))
         return (res,)
-    res, = _f_fori(start, end_ + 1, _body_1, (res,))
+    res, = _f_fori(start, start + res.shape[0], _body_2, (res,))
     return res
 
 

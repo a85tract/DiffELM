@@ -24,7 +24,7 @@ _DEVICE = str(jax.devices()[0])
 from shr_spfn_mod_use_constants import *  # noqa: F401,F403
 import shr_const_mod_numpy as _shr_const_mod
 
-_SIGNATURES = {'shr_spfn_erf_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erf_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_scaled_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_scaled_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_gamma_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'calerf_r8': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'calerf_r4': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'shr_spfn_gamma_nonintrinsic_r8': {'kind': 'function', 'public': False, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'gamma', 'result_dtype': 'float64'}, 'shr_spfn_igamma': {'kind': 'function', 'public': True, 'args': [{'name': 'a', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'shr_spfn_igamma', 'result_dtype': 'float64'}}
+_SIGNATURES = {'shr_spfn_erf_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erf_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_scaled_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_scaled_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_gamma_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'calerf_r8': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'calerf_r4': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'float32', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'float32', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'shr_spfn_gamma_nonintrinsic_r8': {'kind': 'function', 'public': False, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'gamma', 'result_dtype': 'float64'}, 'shr_spfn_igamma': {'kind': 'function', 'public': True, 'args': [{'name': 'a', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'shr_spfn_igamma', 'result_dtype': 'float64'}}
 
 
 def _shr_spfn_erf_r4_k_impl(x):
@@ -135,6 +135,7 @@ def shr_spfn_gamma_r8(x):
 def _calerf_r8_k_impl(arg, jint):
     _skip_1 = False
     'L343-L496 subroutine (machine-translated).'
+    result = jnp.float64(0.0)
     rk = R8
     zero = np.float64('0.0E0')
     four = np.float64('4.0E0')
@@ -154,6 +155,12 @@ def _calerf_r8_k_impl(arg, jint):
     p = jnp.array([0.30532663496123236, 0.36034489994980445, 0.12578172611122926, 0.016083785148742275, 0.0006587491615298378, 0.016315387137302097])
     q = jnp.array([2.568520192289822, 1.8729528499234604, 0.5279051029514285, 0.06051834131244132, 0.0023352049762686918])
     i = 0
+    x = jnp.float64(0.0)
+    y = jnp.float64(0.0)
+    ysq = jnp.float64(0.0)
+    xnum = 0.0
+    xden = 0.0
+    del_ = jnp.float64(0.0)
     x = arg
     y = abs(x)
     _skip_1 = False
@@ -190,7 +197,7 @@ def _calerf_r8_k_impl(arg, jint):
 
                     def _true_3(_c):
                         result, ysq, del_, y = _c
-                        result = XINFR8
+                        result = jnp.float64(XINFR8)
                         return (result, ysq, del_, y)
 
                     def _false_3(_c):
@@ -231,7 +238,7 @@ def _calerf_r8_k_impl(arg, jint):
 
                     def _true_3(_c):
                         result, ysq, del_, y = _c
-                        result = XINFR8
+                        result = jnp.float64(XINFR8)
                         return (result, ysq, del_, y)
 
                     def _false_3(_c):
@@ -288,7 +295,7 @@ def _calerf_r8_k_impl(arg, jint):
 
                         def _true_3(_c):
                             result, ysq, del_, y = _c
-                            result = XINFR8
+                            result = jnp.float64(XINFR8)
                             return (result, ysq, del_, y)
 
                         def _false_3(_c):
@@ -329,7 +336,7 @@ def _calerf_r8_k_impl(arg, jint):
 
                         def _true_3(_c):
                             result, ysq, del_, y = _c
-                            result = XINFR8
+                            result = jnp.float64(XINFR8)
                             return (result, ysq, del_, y)
 
                         def _false_3(_c):
@@ -365,25 +372,6 @@ def calerf_r8(arg, jint):
 def _calerf_r4_k_impl(arg, jint):
     _skip_1 = False
     'L500-L653 subroutine (machine-translated).'
-    rk = R4
-    zero = np.float64('0.0E0')
-    four = np.float64('4.0E0')
-    one = np.float64('1.0E0')
-    half = np.float64('0.5E0')
-    two = np.float64('2.0E0')
-    sqrpi = np.float64('5.6418958354775628695E-1')
-    thresh = np.float64('0.46875E0')
-    sixten = np.float64('16.0E0')
-    xneg = np.float64('-9.382E0')
-    xbig = np.float64('9.194E0')
-    xhuge = np.float64('2.90E3')
-    a = jnp.array([3.1611237438705655, 113.86415415105016, 377.485237685302, 3209.3775891384694, 0.18577770618460315])
-    b = jnp.array([23.601290952344122, 244.02463793444417, 1282.6165260773723, 2844.236833439171])
-    c = jnp.array([0.5641884969886701, 8.883149794388377, 66.11919063714163, 298.6351381974001, 881.952221241769, 1712.0476126340707, 2051.0783778260716, 1230.3393547979972, 2.1531153547440383e-08])
-    d = jnp.array([15.744926110709835, 117.6939508913125, 537.1811018620099, 1621.3895745666903, 3290.7992357334597, 4362.619090143247, 3439.3676741437216, 1230.3393548037495])
-    p = jnp.array([0.30532663496123236, 0.36034489994980445, 0.12578172611122926, 0.016083785148742275, 0.0006587491615298378, 0.016315387137302097])
-    q = jnp.array([2.568520192289822, 1.8729528499234604, 0.5279051029514285, 0.06051834131244132, 0.0023352049762686918])
-    i = 0
     x = arg
     y = abs(x)
     _skip_1 = False

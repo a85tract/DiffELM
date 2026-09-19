@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from annualfluxdribbler_use_constants import *  # noqa: F401,F403 (use-imported params: 3)
+
 # ----- module-level parameters
 NAME_MAXLEN = np.int32(128)  # AnnualFluxDribbler.f90:80 (INTEGER)
 UNITS_MAXLEN = np.int32(64)  # AnnualFluxDribbler.f90:81 (INTEGER)

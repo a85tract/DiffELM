@@ -14,7 +14,6 @@ import numpy as np
 
 from gridcelltype_constants import *  # noqa: F401,F403
 from gridcelltype_use_constants import *  # noqa: F401,F403
-import landunit_varcon_numpy as _lan
 
 _RUNTIME = {'abort_msg': None}
 
@@ -1758,7 +1757,7 @@ def grc_pp_init(this, begg, endg):
     # B068 <- L140-L140
     this.maxelevation[:] = SPVAL
     # B069 <- L142-L142
-    this.landunit_indices = np.zeros((_lan.MAX_LUNIT, (endg) - (begg) + 1), dtype=np.float64)
+    this.landunit_indices = np.zeros((MAX_LUNIT, (endg) - (begg) + 1), dtype=np.float64)
     # B070 <- L142-L142
     this.landunit_indices[:, :] = ISPVAL
     return

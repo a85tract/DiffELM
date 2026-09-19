@@ -4,6 +4,8 @@ expressions as the Fortran stand-in (bit parity by construction)."""
 
 import numpy as np
 
+ISTSOIL = 1  # landunit_varcon.f90:23
+ISTCROP = 2  # landunit_varcon.f90:24
 SPVAL = np.float64('1.e36')  # elm_varcon.f90:86
 ISPVAL = (-9999)  # elm_varcon.f90:87
 NLEVCAN = 1  # elm_varpar.f90:45

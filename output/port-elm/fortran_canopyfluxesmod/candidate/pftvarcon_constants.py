@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from pftvarcon_use_constants import *  # noqa: F401,F403 (use-imported params: 5)
+
 # ----- module-level parameters
 PFTNAME_LEN = np.int32(40)  # pftvarcon.f90:220 (INTEGER)
 REINICKERP = np.float64('1.6')  # pftvarcon.f90:223 (REAL)

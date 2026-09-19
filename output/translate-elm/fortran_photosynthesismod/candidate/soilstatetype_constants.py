@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from soilstatetype_use_constants import *  # noqa: F401,F403 (use-imported params: 15)
+
 # ----- module-level parameters
 
 # ----- subprogram-local parameters

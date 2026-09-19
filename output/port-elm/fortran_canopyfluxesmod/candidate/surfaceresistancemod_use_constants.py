@@ -6,3 +6,8 @@ import numpy as np
 
 SHR_CONST_TKFRZ = np.float64('273.15')  # shr_const_mod.f90:43
 SHR_CONST_PI = np.float64('3.14159265358979323846')  # shr_const_mod.f90:18
+ISTICE = 3  # landunit_varcon.f90:25
+ISTICE_MEC = 4  # landunit_varcon.f90:26
+ISTWET = 6  # landunit_varcon.f90:28
+ISTSOIL = 1  # landunit_varcon.f90:23
+ISTCROP = 2  # landunit_varcon.f90:24

@@ -23,8 +23,25 @@ _DEVICE = str(jax.devices()[0])
 
 import shr_infnan_mod_numpy as _shr_infnan_mod
 import spmdmod_numpy as _spmdmod
+import spmdmod_numpy as _spmdmod
 
 _SIGNATURES = {'domain_init': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'domain', 'dtype': 'UNKNOWN(TYPE(DOMAIN_TYPE))', 'intent': 'INOUT', 'optional': False}, {'name': 'isgrid2d', 'dtype': 'bool', 'intent': 'IN', 'optional': False}, {'name': 'ni', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'nj', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'nbeg', 'dtype': 'int32', 'intent': 'IN', 'optional': True}, {'name': 'nend', 'dtype': 'int32', 'intent': 'IN', 'optional': True}, {'name': 'elmlevel', 'dtype': 'str', 'intent': 'IN', 'optional': True}], 'result': None, 'result_dtype': None}, 'domain_clean': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'domain', 'dtype': 'UNKNOWN(TYPE(DOMAIN_TYPE))', 'intent': 'INOUT', 'optional': False}], 'result': None, 'result_dtype': None}, 'domain_check': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'domain', 'dtype': 'UNKNOWN(TYPE(DOMAIN_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}}
+_SIGNATURES.update({'domain_check_flat': {'kind': 'subroutine', 'args': [{'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'domain__area', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__decomped', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__frac', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__glcmask', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__latc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__lonc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__mask', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__nbeg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__nend', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__ni', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__nj', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__ns', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__num_tunits_per_grd', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__pftm', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__set', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__sinsl_cosas', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__sinsl_sinas', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__sky_view', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__stdev_elev', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__terrain_config', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__topo', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'spmdmod__masterproc', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}], 'result': None, 'result_dtype': None}})
+
+
+def _domain_check_flat_k_impl(np_, domain__area, domain__decomped, domain__frac, domain__glcmask, domain__latc, domain__lonc, domain__mask, domain__nbeg, domain__nend, domain__ni, domain__nj, domain__ns, domain__num_tunits_per_grd, domain__pftm, domain__set, domain__sinsl_cosas, domain__sinsl_sinas, domain__sky_view, domain__stdev_elev, domain__terrain_config, domain__topo, spmdmod__masterproc):
+    """L273-L316 subroutine (machine-translated)."""
+    return ()
+
+
+_domain_check_flat_k = jax.jit(_domain_check_flat_k_impl, static_argnums=(0, 2, 8, 9, 10, 11, 12, 15, 22))
+
+
+def domain_check_flat(np_, domain__area, domain__decomped, domain__frac, domain__glcmask, domain__latc, domain__lonc, domain__mask, domain__nbeg, domain__nend, domain__ni, domain__nj, domain__ns, domain__num_tunits_per_grd, domain__pftm, domain__set, domain__sinsl_cosas, domain__sinsl_sinas, domain__sky_view, domain__stdev_elev, domain__terrain_config, domain__topo, spmdmod__masterproc):
+    """Host wrapper: state read from the validated numpy module."""
+    import spmdmod_numpy as _spmdmod
+    _spmdmod.masterproc = jnp.asarray(spmdmod__masterproc)
+    return _domain_check_flat_k(np_, domain__area, domain__decomped, domain__frac, domain__glcmask, domain__latc, domain__lonc, domain__mask, domain__nbeg, domain__nend, domain__ni, domain__nj, domain__ns, domain__num_tunits_per_grd, domain__pftm, domain__set, domain__sinsl_cosas, domain__sinsl_sinas, domain__sky_view, domain__stdev_elev, domain__terrain_config, domain__topo, spmdmod__masterproc)
 
 
 domain_init = _host.domain_init
@@ -36,4 +53,4 @@ domain_clean = _host.domain_clean
 domain_check = _host.domain_check
 
 
-_JAX_KERNELS = []
+_JAX_KERNELS = ['domain_check_flat']

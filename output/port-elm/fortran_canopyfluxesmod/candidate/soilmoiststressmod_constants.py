@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from soilmoiststressmod_use_constants import *  # noqa: F401,F403 (use-imported params: 1)
+
 # ----- module-level parameters
 MOIST_STRESS_CLM_DEFAULT = np.int32(0)  # SoilMoistStressMod.f90:34 (INTEGER)
 

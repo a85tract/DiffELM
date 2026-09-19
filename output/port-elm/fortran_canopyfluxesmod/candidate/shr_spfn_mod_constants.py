@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from shr_spfn_mod_use_constants import *  # noqa: F401,F403 (use-imported params: 1)
+
 # ----- module-level parameters
 SQRTPI = np.float64('1.77245385090551602729')  # shr_spfn_mod.f90:89 (REAL)
 EPSR8 = np.finfo(np.float64).eps  # shr_spfn_mod.f90:103 (REAL)
@@ -19,17 +21,17 @@ XBIG_GAMMA = np.float64('171.624')  # shr_spfn_mod.f90:130 (REAL)
 
 # ----- subprogram-local parameters
 # SKIPPED local CALERF_R8__RK = r8 (unknown name 'r8' in expression: r8)
-# SKIPPED local CALERF_R8__ZERO = 0.0E0_rk (real kind 'rk' is not one this fold knows: 0.0E0_rk)
-# SKIPPED local CALERF_R8__FOUR = 4.0E0_rk (real kind 'rk' is not one this fold knows: 4.0E0_rk)
-# SKIPPED local CALERF_R8__ONE = 1.0E0_rk (real kind 'rk' is not one this fold knows: 1.0E0_rk)
-# SKIPPED local CALERF_R8__HALF = 0.5E0_rk (real kind 'rk' is not one this fold knows: 0.5E0_rk)
-# SKIPPED local CALERF_R8__TWO = 2.0E0_rk (real kind 'rk' is not one this fold knows: 2.0E0_rk)
-# SKIPPED local CALERF_R8__SQRPI = 5.6418958354775628695E-1_rk (real kind 'rk' is not one this fold knows: 5.6418958354775628695E-1_rk)
-# SKIPPED local CALERF_R8__THRESH = 0.46875E0_rk (real kind 'rk' is not one this fold knows: 0.46875E0_rk)
-# SKIPPED local CALERF_R8__SIXTEN = 16.0E0_rk (real kind 'rk' is not one this fold knows: 16.0E0_rk)
-# SKIPPED local CALERF_R8__XNEG = - 26.628E0_r8 (declared kind is not one this fold knows the width of: - 26.628E0_r8)
-# SKIPPED local CALERF_R8__XBIG = 26.543E0_r8 (declared kind is not one this fold knows the width of: 26.543E0_r8)
-# SKIPPED local CALERF_R8__XHUGE = 6.71E7_r8 (declared kind is not one this fold knows the width of: 6.71E7_r8)
+CALERF_R8__ZERO = np.float64('0.0e0')  # local param zero in calerf_r8
+CALERF_R8__FOUR = np.float64('4.0e0')  # local param four in calerf_r8
+CALERF_R8__ONE = np.float64('1.0e0')  # local param one in calerf_r8
+CALERF_R8__HALF = np.float64('0.5e0')  # local param half in calerf_r8
+CALERF_R8__TWO = np.float64('2.0e0')  # local param two in calerf_r8
+CALERF_R8__SQRPI = np.float64('5.6418958354775628695e-1')  # local param sqrpi in calerf_r8
+CALERF_R8__THRESH = np.float64('0.46875e0')  # local param thresh in calerf_r8
+CALERF_R8__SIXTEN = np.float64('16.0e0')  # local param sixten in calerf_r8
+CALERF_R8__XNEG = np.float64('-26.628e0')  # local param xneg in calerf_r8
+CALERF_R8__XBIG = np.float64('26.543e0')  # local param xbig in calerf_r8
+CALERF_R8__XHUGE = np.float64('6.71e7')  # local param xhuge in calerf_r8
 CALERF_R8__A = np.array([np.float64('3.16112374387056560e00'), np.float64('1.13864154151050156e02'), np.float64('3.77485237685302021e02'), np.float64('3.20937758913846947e03'), np.float64('1.85777706184603153e-1')])  # local param a in calerf_r8
 CALERF_R8__B = np.array([np.float64('2.36012909523441209e01'), np.float64('2.44024637934444173e02'), np.float64('1.28261652607737228e03'), np.float64('2.84423683343917062e03')])  # local param b in calerf_r8
 CALERF_R8__C = np.array([np.float64('5.64188496988670089e-1'), np.float64('8.88314979438837594e00'), np.float64('6.61191906371416295e01'), np.float64('2.98635138197400131e02'), np.float64('8.81952221241769090e02'), np.float64('1.71204761263407058e03'), np.float64('2.05107837782607147e03'), np.float64('1.23033935479799725e03'), np.float64('2.15311535474403846e-8')])  # local param c in calerf_r8
@@ -37,23 +39,23 @@ CALERF_R8__D = np.array([np.float64('1.57449261107098347e01'), np.float64('1.176
 CALERF_R8__P = np.array([np.float64('3.05326634961232344e-1'), np.float64('3.60344899949804439e-1'), np.float64('1.25781726111229246e-1'), np.float64('1.60837851487422766e-2'), np.float64('6.58749161529837803e-4'), np.float64('1.63153871373020978e-2')])  # local param p in calerf_r8
 CALERF_R8__Q = np.array([np.float64('2.56852019228982242e00'), np.float64('1.87295284992346047e00'), np.float64('5.27905102951428412e-1'), np.float64('6.05183413124413191e-2'), np.float64('2.33520497626869185e-3')])  # local param q in calerf_r8
 # SKIPPED local CALERF_R4__RK = r4 (unknown name 'r4' in expression: r4)
-# SKIPPED local CALERF_R4__ZERO = 0.0E0_rk (real kind 'rk' is not one this fold knows: 0.0E0_rk)
-# SKIPPED local CALERF_R4__FOUR = 4.0E0_rk (real kind 'rk' is not one this fold knows: 4.0E0_rk)
-# SKIPPED local CALERF_R4__ONE = 1.0E0_rk (real kind 'rk' is not one this fold knows: 1.0E0_rk)
-# SKIPPED local CALERF_R4__HALF = 0.5E0_rk (real kind 'rk' is not one this fold knows: 0.5E0_rk)
-# SKIPPED local CALERF_R4__TWO = 2.0E0_rk (real kind 'rk' is not one this fold knows: 2.0E0_rk)
-# SKIPPED local CALERF_R4__SQRPI = 5.6418958354775628695E-1_rk (real kind 'rk' is not one this fold knows: 5.6418958354775628695E-1_rk)
-# SKIPPED local CALERF_R4__THRESH = 0.46875E0_rk (real kind 'rk' is not one this fold knows: 0.46875E0_rk)
-# SKIPPED local CALERF_R4__SIXTEN = 16.0E0_rk (real kind 'rk' is not one this fold knows: 16.0E0_rk)
-# SKIPPED local CALERF_R4__XNEG = - 9.382E0_r4 (declared kind is not one this fold knows the width of: - 9.382E0_r4)
-# SKIPPED local CALERF_R4__XBIG = 9.194E0_r4 (declared kind is not one this fold knows the width of: 9.194E0_r4)
-# SKIPPED local CALERF_R4__XHUGE = 2.90E3_r4 (declared kind is not one this fold knows the width of: 2.90E3_r4)
-CALERF_R4__A = np.array([np.float64('3.16112374387056560e00'), np.float64('1.13864154151050156e02'), np.float64('3.77485237685302021e02'), np.float64('3.20937758913846947e03'), np.float64('1.85777706184603153e-1')])  # local param a in calerf_r4
-CALERF_R4__B = np.array([np.float64('2.36012909523441209e01'), np.float64('2.44024637934444173e02'), np.float64('1.28261652607737228e03'), np.float64('2.84423683343917062e03')])  # local param b in calerf_r4
-CALERF_R4__C = np.array([np.float64('5.64188496988670089e-1'), np.float64('8.88314979438837594e00'), np.float64('6.61191906371416295e01'), np.float64('2.98635138197400131e02'), np.float64('8.81952221241769090e02'), np.float64('1.71204761263407058e03'), np.float64('2.05107837782607147e03'), np.float64('1.23033935479799725e03'), np.float64('2.15311535474403846e-8')])  # local param c in calerf_r4
-CALERF_R4__D = np.array([np.float64('1.57449261107098347e01'), np.float64('1.17693950891312499e02'), np.float64('5.37181101862009858e02'), np.float64('1.62138957456669019e03'), np.float64('3.29079923573345963e03'), np.float64('4.36261909014324716e03'), np.float64('3.43936767414372164e03'), np.float64('1.23033935480374942e03')])  # local param d in calerf_r4
-CALERF_R4__P = np.array([np.float64('3.05326634961232344e-1'), np.float64('3.60344899949804439e-1'), np.float64('1.25781726111229246e-1'), np.float64('1.60837851487422766e-2'), np.float64('6.58749161529837803e-4'), np.float64('1.63153871373020978e-2')])  # local param p in calerf_r4
-CALERF_R4__Q = np.array([np.float64('2.56852019228982242e00'), np.float64('1.87295284992346047e00'), np.float64('5.27905102951428412e-1'), np.float64('6.05183413124413191e-2'), np.float64('2.33520497626869185e-3')])  # local param q in calerf_r4
+CALERF_R4__ZERO = np.float64(np.float32('0.0e0'))  # local param zero in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__FOUR = np.float64(np.float32('4.0e0'))  # local param four in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__ONE = np.float64(np.float32('1.0e0'))  # local param one in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__HALF = np.float64(np.float32('0.5e0'))  # local param half in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__TWO = np.float64(np.float32('2.0e0'))  # local param two in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__SQRPI = np.float64(np.float32('5.6418958354775628695e-1'))  # local param sqrpi in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__THRESH = np.float64(np.float32('0.46875e0'))  # local param thresh in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__SIXTEN = np.float64(np.float32('16.0e0'))  # local param sixten in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__XNEG = np.float64(np.float32('-9.382e0'))  # local param xneg in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__XBIG = np.float64(np.float32('9.194e0'))  # local param xbig in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__XHUGE = np.float64(np.float32('2.90e3'))  # local param xhuge in calerf_r4 [unsuffixed default REAL]
+CALERF_R4__A = np.float64(np.float32(np.array([np.float64('3.16112374387056560e00'), np.float64('1.13864154151050156e02'), np.float64('3.77485237685302021e02'), np.float64('3.20937758913846947e03'), np.float64('1.85777706184603153e-1')])))  # local param a in calerf_r4
+CALERF_R4__B = np.float64(np.float32(np.array([np.float64('2.36012909523441209e01'), np.float64('2.44024637934444173e02'), np.float64('1.28261652607737228e03'), np.float64('2.84423683343917062e03')])))  # local param b in calerf_r4
+CALERF_R4__C = np.float64(np.float32(np.array([np.float64('5.64188496988670089e-1'), np.float64('8.88314979438837594e00'), np.float64('6.61191906371416295e01'), np.float64('2.98635138197400131e02'), np.float64('8.81952221241769090e02'), np.float64('1.71204761263407058e03'), np.float64('2.05107837782607147e03'), np.float64('1.23033935479799725e03'), np.float64('2.15311535474403846e-8')])))  # local param c in calerf_r4
+CALERF_R4__D = np.float64(np.float32(np.array([np.float64('1.57449261107098347e01'), np.float64('1.17693950891312499e02'), np.float64('5.37181101862009858e02'), np.float64('1.62138957456669019e03'), np.float64('3.29079923573345963e03'), np.float64('4.36261909014324716e03'), np.float64('3.43936767414372164e03'), np.float64('1.23033935480374942e03')])))  # local param d in calerf_r4
+CALERF_R4__P = np.float64(np.float32(np.array([np.float64('3.05326634961232344e-1'), np.float64('3.60344899949804439e-1'), np.float64('1.25781726111229246e-1'), np.float64('1.60837851487422766e-2'), np.float64('6.58749161529837803e-4'), np.float64('1.63153871373020978e-2')])))  # local param p in calerf_r4
+CALERF_R4__Q = np.float64(np.float32(np.array([np.float64('2.56852019228982242e00'), np.float64('1.87295284992346047e00'), np.float64('5.27905102951428412e-1'), np.float64('6.05183413124413191e-2'), np.float64('2.33520497626869185e-3')])))  # local param q in calerf_r4
 SHR_SPFN_GAMMA_NONINTRINSIC_R8__LOGSQRT2PI = np.float64('0.9189385332046727417803297e0')  # local param logsqrt2pi in shr_spfn_gamma_nonintrinsic_r8
 SHR_SPFN_GAMMA_NONINTRINSIC_R8__P = np.array([np.float64('-1.71618513886549492533811e+0'), np.float64('2.47656508055759199108314e+1'), np.float64('-3.79804256470945635097577e+2'), np.float64('6.29331155312818442661052e+2'), np.float64('8.66966202790413211295064e+2'), np.float64('-3.14512729688483675254357e+4'), np.float64('-3.61444134186911729807069e+4'), np.float64('6.64561438202405440627855e+4')])  # local param p in shr_spfn_gamma_nonintrinsic_r8
 SHR_SPFN_GAMMA_NONINTRINSIC_R8__Q = np.array([np.float64('-3.08402300119738975254353e+1'), np.float64('3.15350626979604161529144e+2'), np.float64('-1.01515636749021914166146e+3'), np.float64('-3.10777167157231109440444e+3'), np.float64('2.25381184209801510330112e+4'), np.float64('4.75584627752788110767815e+3'), np.float64('-1.34659959864969306392456e+5'), np.float64('-1.15132259675553483497211e+5')])  # local param q in shr_spfn_gamma_nonintrinsic_r8

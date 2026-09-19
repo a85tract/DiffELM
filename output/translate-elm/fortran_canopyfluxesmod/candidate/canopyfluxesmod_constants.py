@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from canopyfluxesmod_use_constants import *  # noqa: F401,F403 (use-imported params: 9)
+
 # ----- module-level parameters
 
 # ----- subprogram-local parameters
@@ -17,8 +19,8 @@ CANOPYFLUXES__ITMAX = np.int32(41)  # local param itmax in canopyfluxes
 CANOPYFLUXES__ITMIN = np.int32(3)  # local param itmin in canopyfluxes
 CANOPYFLUXES__IRRIG_MIN_LAI = np.float64('0.0')  # local param irrig_min_lai in canopyfluxes
 CANOPYFLUXES__IRRIG_BTRAN_THRESH = np.float64('0.999999')  # local param irrig_btran_thresh in canopyfluxes
-# SKIPPED local CANOPYFLUXES__IRRIG_START_TIME = isecspday / 4 (unknown name 'isecspday' in expression: isecspday / 4)
-# SKIPPED local CANOPYFLUXES__IRRIG_LENGTH = isecspday / 6 (unknown name 'isecspday' in expression: isecspday / 6)
+CANOPYFLUXES__IRRIG_START_TIME = ISECSPDAY / 4  # local param irrig_start_time in canopyfluxes
+CANOPYFLUXES__IRRIG_LENGTH = ISECSPDAY / 6  # local param irrig_length in canopyfluxes
 CANOPYFLUXES__IRRIG_FACTOR = np.float64('0.7')  # local param irrig_factor in canopyfluxes
 CANOPYFLUXES__LAI_DL = np.float64('0.5')  # local param lai_dl in canopyfluxes
 CANOPYFLUXES__Z_DL = np.float64('0.05')  # local param z_dl in canopyfluxes

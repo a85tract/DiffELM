@@ -2171,7 +2171,7 @@ def initcold(this, bounds):
     # B006 <- L400-L410
     for c in range(bounds.begc, bounds.endc + 1):
         l = _columntype.col_pp.landunit[c - 1]
-        if (_land.lun_pp.urbpoi[l - 1] and (_columntype.col_pp.itype[c - 1] == _col.icol_road_perv)):
+        if (_land.lun_pp.urbpoi[l - 1] and (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV)):
             for lev in range(1, _elm_varpar.nlevgrnd + 1):
                 this.rootfr_road_perv_col[c - 1, lev - 1] = 0.0
             for lev in range(1, _elm_varpar.nlevsoi + 1):

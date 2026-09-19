@@ -1,0 +1,10 @@
+{
+  "output": "output",
+  "oracle": "dump-replay",
+  "derivatives": true,
+  "stages": {
+    "dump-replay": {
+      "dumps": "output/recorded.blo_gswp3.july.fw/dumps/fortran_canopyfluxesmod"
+    }
+  }
+}

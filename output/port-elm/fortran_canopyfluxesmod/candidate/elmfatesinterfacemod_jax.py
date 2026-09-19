@@ -39,7 +39,6 @@ import fatesinterfacetypesmod_numpy as _fatesinterfacetypesmod
 import fatesiovariablekindmod_numpy as _fatesiovariablekindmod
 import fateslittermod_numpy as _fateslittermod
 import histfilemod_numpy as _histfilemod
-import landunit_varcon_numpy as _land
 import landunittype_numpy as _lan
 import prtgenericmod_numpy as _prtgenericmod
 import spmdmod_numpy as _spmdmod
@@ -98,32 +97,6 @@ def elmfatesglobals2():
     return _elmfatesglobals2_k()
 
 
-def _crossrefhistoryfields_k_impl():
-    """L760-L836 subroutine (machine-translated)."""
-    t = 0
-    f = 0
-    nh = 0
-    is_fates_field = False
-    found = False
-    fincl_name = ''
-    fincl = jnp.zeros((_histfilemod.max_flds, _histfilemod.max_tapes), dtype=object)
-    fincl = fincl.at[:, 0].set(_histfilemod.hist_fincl1(slice(None, None)))
-    fincl = fincl.at[:, 1].set(_histfilemod.hist_fincl2(slice(None, None)))
-    fincl = fincl.at[:, 2].set(_histfilemod.hist_fincl3(slice(None, None)))
-    fincl = fincl.at[:, I_4 - 1].set(_histfilemod.hist_fincl4(slice(None, None)))
-    fincl = fincl.at[:, I_5 - 1].set(_histfilemod.hist_fincl5(slice(None, None)))
-    fincl = fincl.at[:, I_6 - 1].set(_histfilemod.hist_fincl6(slice(None, None)))
-    return
-
-
-_crossrefhistoryfields_k = jax.jit(_crossrefhistoryfields_k_impl, static_argnums=())
-
-
-def crossrefhistoryfields():
-    """Host wrapper: state read from the validated numpy module."""
-    return _crossrefhistoryfields_k()
-
-
 def _wrapglobalseeddispersal_k_impl(this, is_restart_flag=None):
     """L2981-L3067 subroutine (machine-translated)."""
     numg = 0
@@ -174,53 +147,10 @@ def getandsettime():
     return _getandsettime_k()
 
 
-def _getlandusepftdata_flat_k_impl(landuse_pft_file, landuse_pft_map, landuse_bareground, np_, bounds__begg, bounds__endg, spmdmod__masterproc):
-    """L3922-L4023 subroutine (machine-translated)."""
-    dim_landuse_pft = 14
-    subname = GETLANDUSEPFTDATA__SUBNAME
-    varnum = jnp.int32(0)
-    dimid = 0
-    dimlen = 0
-    ier = 0
-    locfn = ''
-    ncid = _new_derived()
-    arraylocal = None
-    arraylocal_bareground = None
-    readvar = False
-    landuse_pft_map = jnp.zeros((bounds__endg - bounds__begg + 1, dim_landuse_pft, NUM_LANDUSE_PFT_VARS), dtype=np.float64)
-    landuse_pft_map = landuse_pft_map.at[...].set(_fatesconstantsmod.fates_unset_r8)
-    landuse_bareground = jnp.zeros((bounds__endg - bounds__begg + 1,), dtype=np.float64)
-    landuse_bareground = landuse_bareground.at[...].set(_fatesconstantsmod.fates_unset_r8)
-    pass
-    pass
-    arraylocal = jnp.zeros((bounds__endg - bounds__begg + 1, dim_landuse_pft), dtype=np.float64)
-    arraylocal_bareground = jnp.zeros((bounds__endg - bounds__begg + 1,), dtype=np.float64)
-
-    def _body_1(varnum, _c):
-        landuse_pft_map, = _c
-        pass
-        landuse_pft_map = landuse_pft_map.at[bounds__begg - bounds__begg:bounds__endg - bounds__begg + 1, :, varnum - 1].set(arraylocal[bounds__begg - bounds__begg:bounds__endg - bounds__begg + 1, :])
-        return (landuse_pft_map,)
-    landuse_pft_map, = _f_fori(1, NUM_LANDUSE_PFT_VARS + 1, _body_1, (landuse_pft_map,))
-    pass
-    landuse_bareground = landuse_bareground.at[bounds__begg - bounds__begg:bounds__endg - bounds__begg + 1].set(arraylocal_bareground[bounds__begg - bounds__begg:bounds__endg - bounds__begg + 1])
-    arraylocal = None
-    arraylocal_bareground = None
-    pass
-    return (landuse_pft_map, landuse_bareground)
-
-
-_getlandusepftdata_flat_k = jax.jit(_getlandusepftdata_flat_k_impl, static_argnums=(0, 3, 4, 5, 6))
-
-
-def getlandusepftdata_flat(landuse_pft_file, landuse_pft_map, landuse_bareground, np_, bounds__begg, bounds__endg, spmdmod__masterproc):
-    """Host wrapper: state read from the validated numpy module."""
-    import spmdmod_numpy as _spmdmod
-    _spmdmod.masterproc = jnp.asarray(spmdmod__masterproc)
-    return _getlandusepftdata_flat_k(landuse_pft_file, landuse_pft_map, landuse_bareground, np_, bounds__begg, bounds__endg, spmdmod__masterproc)
-
-
 elmfatesglobals1 = _host.elmfatesglobals1
+
+
+crossrefhistoryfields = _host.crossrefhistoryfields
 
 
 elmfatestimesteps = _host.elmfatestimesteps
@@ -319,4 +249,4 @@ hlm_bounds_to_fates_bounds = _host.hlm_bounds_to_fates_bounds
 getlandusepftdata = _host.getlandusepftdata
 
 
-_JAX_KERNELS = ['crossrefhistoryfields', 'elmfatesglobals2', 'getandsettime', 'getlandusepftdata_flat', 'wrapglobalseeddispersal']
+_JAX_KERNELS = ['elmfatesglobals2', 'getandsettime', 'wrapglobalseeddispersal']

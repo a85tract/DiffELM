@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from ch4mod_use_constants import *  # noqa: F401,F403 (use-imported params: 9)
+
 # ----- module-level parameters
 RGASLATM = np.float64('0.0821')  # CH4Mod.f90:51 (REAL)
 

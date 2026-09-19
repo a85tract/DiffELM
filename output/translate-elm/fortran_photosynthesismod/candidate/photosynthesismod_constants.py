@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from photosynthesismod_use_constants import *  # noqa: F401,F403 (use-imported params: 5)
+
 # ----- module-level parameters
 SUN = np.int32(1)  # PhotosynthesisMod.f90:80 (INTEGER)
 SHA = np.int32(2)  # PhotosynthesisMod.f90:81 (INTEGER)

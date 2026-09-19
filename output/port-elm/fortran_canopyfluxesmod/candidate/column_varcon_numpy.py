@@ -13,7 +13,7 @@ from typing import Any
 import numpy as np
 
 from column_varcon_constants import *  # noqa: F401,F403
-import landunit_varcon_numpy as _lan
+from column_varcon_use_constants import *  # noqa: F401,F403
 
 _RUNTIME = {'abort_msg': None}
 
@@ -1583,7 +1583,7 @@ def is_hydrologically_active(col_itype, lun_itype):
     # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
     subname = IS_HYDROLOGICALLY_ACTIVE__SUBNAME
     # B001 <- L67-L73
-    if ((lun_itype == _lan.ISTSOIL) or (lun_itype == _lan.ISTCROP)):
+    if ((lun_itype == ISTSOIL) or (lun_itype == ISTCROP)):
         hydrologically_active = True
     elif (col_itype == ICOL_ROAD_PERV):
         hydrologically_active = True
@@ -1597,7 +1597,7 @@ def icemec_class_to_col_itype(icemec_class):
     # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
     subname = ICEMEC_CLASS_TO_COL_ITYPE__SUBNAME
     # B001 <- L98-L98
-    col_itype = _f_int(((_lan.ISTICE_MEC * I_100) + icemec_class))
+    col_itype = _f_int(((ISTICE_MEC * I_100) + icemec_class))
     return col_itype
 
 def col_itype_to_icemec_class(col_itype):
@@ -1606,5 +1606,5 @@ def col_itype_to_icemec_class(col_itype):
     # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
     subname = COL_ITYPE_TO_ICEMEC_CLASS__SUBNAME
     # B001 <- L121-L121
-    icemec_class = _f_int((col_itype - (_lan.ISTICE_MEC * I_100)))
+    icemec_class = _f_int((col_itype - (ISTICE_MEC * I_100)))
     return icemec_class

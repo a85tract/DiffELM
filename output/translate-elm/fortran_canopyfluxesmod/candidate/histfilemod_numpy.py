@@ -90,3 +90,9 @@ tape = _Record()
 nfid = _Record()
 ncid_hist = _Record()
 
+def __getattr__(name):
+    raise AttributeError(
+        f'histfilemod.{name}: not carried by this stand-in -- a stub module answers '
+        'only its resolved constants, the framework table, and the recorded '
+        'argument-less functions of the plan (RecastEngine #96)'
+    )

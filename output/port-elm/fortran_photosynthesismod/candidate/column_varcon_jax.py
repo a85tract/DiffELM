@@ -21,7 +21,7 @@ import column_varcon_numpy as _host
 # module says rather than importing an accelerator to find out.
 _DEVICE = str(jax.devices()[0])
 
-import landunit_varcon_numpy as _lan
+from column_varcon_use_constants import *  # noqa: F401,F403
 
 _SIGNATURES = {'is_hydrologically_active': {'kind': 'function', 'public': True, 'args': [{'name': 'col_itype', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'lun_itype', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': 'hydrologically_active', 'result_dtype': 'bool'}, 'icemec_class_to_col_itype': {'kind': 'function', 'public': True, 'args': [{'name': 'icemec_class', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': 'col_itype', 'result_dtype': 'int32'}, 'col_itype_to_icemec_class': {'kind': 'function', 'public': True, 'args': [{'name': 'col_itype', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': 'icemec_class', 'result_dtype': 'int32'}}
 
@@ -30,8 +30,8 @@ def _is_hydrologically_active_k_impl(col_itype, lun_itype):
     """L40-L75 function (machine-translated)."""
     hydrologically_active = False
     subname = IS_HYDROLOGICALLY_ACTIVE__SUBNAME
-    if _f_concrete(lun_itype == _lan.ISTSOIL, lun_itype == _lan.ISTCROP):
-        if lun_itype == _lan.ISTSOIL or lun_itype == _lan.ISTCROP:
+    if _f_concrete(lun_itype == ISTSOIL, lun_itype == ISTCROP):
+        if lun_itype == ISTSOIL or lun_itype == ISTCROP:
             hydrologically_active = True
         elif _f_concrete(col_itype == ICOL_ROAD_PERV):
             if col_itype == ICOL_ROAD_PERV:
@@ -77,7 +77,7 @@ def _is_hydrologically_active_k_impl(col_itype, lun_itype):
                     return (hydrologically_active,)
                 hydrologically_active, = lax.cond(col_itype == ICOL_ROAD_PERV, _true_1, _false_1, (hydrologically_active,))
             return (hydrologically_active,)
-        hydrologically_active, = lax.cond(jnp.logical_or(lun_itype == _lan.ISTSOIL, lun_itype == _lan.ISTCROP), _true_2, _false_2, (hydrologically_active,))
+        hydrologically_active, = lax.cond(jnp.logical_or(lun_itype == ISTSOIL, lun_itype == ISTCROP), _true_2, _false_2, (hydrologically_active,))
     return hydrologically_active
 
 
@@ -93,7 +93,7 @@ def _icemec_class_to_col_itype_k_impl(icemec_class):
     """L78-L100 function (machine-translated)."""
     col_itype = 0
     subname = ICEMEC_CLASS_TO_COL_ITYPE__SUBNAME
-    col_itype = _f_pyint(int(_lan.ISTICE_MEC * I_100 + icemec_class))
+    col_itype = _f_pyint(int(ISTICE_MEC * I_100 + icemec_class))
     return col_itype
 
 
@@ -109,7 +109,7 @@ def _col_itype_to_icemec_class_k_impl(col_itype):
     """L103-L127 function (machine-translated)."""
     icemec_class = 0
     subname = COL_ITYPE_TO_ICEMEC_CLASS__SUBNAME
-    icemec_class = _f_pyint(int(col_itype - _lan.ISTICE_MEC * I_100))
+    icemec_class = _f_pyint(int(col_itype - ISTICE_MEC * I_100))
     return icemec_class
 
 

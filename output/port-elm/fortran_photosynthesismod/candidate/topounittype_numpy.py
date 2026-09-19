@@ -14,7 +14,6 @@ import numpy as np
 
 from topounittype_constants import *  # noqa: F401,F403
 from topounittype_use_constants import *  # noqa: F401,F403
-import landunit_varcon_numpy as _lan
 
 _RUNTIME = {'abort_msg': None}
 
@@ -1668,7 +1667,7 @@ def init_top_pp(this, begt, endt):
     # B028 <- L95-L95
     this.npfts[:] = ISPVAL
     # B029 <- L97-L97
-    this.landunit_indices = np.zeros((_lan.MAX_LUNIT, (endt) - (begt) + 1), dtype=np.float64)
+    this.landunit_indices = np.zeros((MAX_LUNIT, (endt) - (begt) + 1), dtype=np.float64)
     # B030 <- L97-L97
     this.landunit_indices[:, :] = ISPVAL
     # B031 <- L98-L98

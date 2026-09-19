@@ -31,7 +31,6 @@ import elm_varcon_numpy as _elm_varcon
 import elm_varctl_numpy as _elm_varctl
 import elm_varpar_numpy as _elm_varpar
 import gridcelltype_numpy as _gri
-import landunit_varcon_numpy as _lan
 import landunittype_numpy as _land
 import mathfuncmod_numpy as _mathfuncmod
 import pftvarcon_numpy as _pftvarcon

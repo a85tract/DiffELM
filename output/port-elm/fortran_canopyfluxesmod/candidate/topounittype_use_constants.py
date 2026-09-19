@@ -4,6 +4,7 @@ expressions as the Fortran stand-in (bit parity by construction)."""
 
 import numpy as np
 
+MAX_LUNIT = 12  # landunit_varcon.f90:39
 ISPVAL = (-9999)  # elm_varcon.f90:87
 SPVAL = np.float64('1.e36')  # elm_varcon.f90:86
 NUMRAD = 2  # elm_varpar.f90:48

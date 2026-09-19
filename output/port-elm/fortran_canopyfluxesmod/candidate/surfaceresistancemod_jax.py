@@ -28,7 +28,6 @@ import columntype_numpy as _columntype
 import elm_varcon_numpy as _elm_varcon
 import elm_varctl_numpy as _elm_varctl
 import elm_varpar_numpy as _elm_varpar
-import landunit_varcon_numpy as _land
 import landunittype_numpy as _lan
 import columndatatype_numpy as _columndatatype
 import columntype_numpy as _columntype
@@ -312,11 +311,11 @@ def _calc_beta_leepielke1992_flat_k_impl(num_nolakec, filter_nolakec, soilbeta, 
                             def _false_7(_c):
                                 soilbeta, = _c
                                 return (soilbeta,)
-                            soilbeta, = lax.cond(jnp.logical_or(col_pp__itype[c - 1] == _colu.icol_roof, col_pp__itype[c - 1] == _colu.icol_road_imperv), _true_7, _false_7, (soilbeta,))
+                            soilbeta, = lax.cond(jnp.logical_or(col_pp__itype[c - 1] == _colu.ICOL_ROOF, col_pp__itype[c - 1] == _colu.ICOL_ROAD_IMPERV), _true_7, _false_7, (soilbeta,))
                             return (soilbeta,)
-                        soilbeta, = lax.cond(jnp.logical_or(col_pp__itype[c - 1] == _colu.icol_sunwall, col_pp__itype[c - 1] == _colu.icol_shadewall), _true_8, _false_8, (soilbeta,))
+                        soilbeta, = lax.cond(jnp.logical_or(col_pp__itype[c - 1] == _colu.ICOL_SUNWALL, col_pp__itype[c - 1] == _colu.ICOL_SHADEWALL), _true_8, _false_8, (soilbeta,))
                         return (soilbeta, wx, fac, fac_fc)
-                    soilbeta, wx, fac, fac_fc = lax.cond(col_pp__itype[c - 1] == _colu.icol_road_perv, _true_9, _false_9, (soilbeta, wx, fac, fac_fc))
+                    soilbeta, wx, fac, fac_fc = lax.cond(col_pp__itype[c - 1] == _colu.ICOL_ROAD_PERV, _true_9, _false_9, (soilbeta, wx, fac, fac_fc))
                     return (wx, fac, fac_fc, soilbeta)
                 wx, fac, fac_fc, soilbeta = lax.cond(jnp.logical_or(col_pp__is_soil[c - 1], col_pp__is_crop[c - 1]), _true_10, _false_10, (wx, fac, fac_fc, soilbeta))
                 return (wx, fac, fac_fc, soilbeta)
@@ -325,7 +324,7 @@ def _calc_beta_leepielke1992_flat_k_impl(num_nolakec, filter_nolakec, soilbeta, 
                 wx, fac, fac_fc, soilbeta = _c
                 soilbeta = soilbeta.at[c - bounds__begc].set(1.0)
                 return (wx, fac, fac_fc, soilbeta)
-            wx, fac, fac_fc, soilbeta = lax.cond(jnp.logical_and(jnp.logical_and(lun_pp__itype[l - 1] != _land.ISTWET, lun_pp__itype[l - 1] != _land.ISTICE), lun_pp__itype[l - 1] != _land.ISTICE_MEC), _true_11, _false_11, (wx, fac, fac_fc, soilbeta))
+            wx, fac, fac_fc, soilbeta = lax.cond(jnp.logical_and(jnp.logical_and(lun_pp__itype[l - 1] != ISTWET, lun_pp__itype[l - 1] != ISTICE), lun_pp__itype[l - 1] != ISTICE_MEC), _true_11, _false_11, (wx, fac, fac_fc, soilbeta))
             return (c, l, wx, fac, fac_fc, soilbeta)
 
         def _false_12(_c):

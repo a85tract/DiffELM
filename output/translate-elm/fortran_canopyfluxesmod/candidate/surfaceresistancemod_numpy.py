@@ -20,7 +20,6 @@ import columntype_numpy as _columntype
 import elm_varcon_numpy as _elm_varcon
 import elm_varctl_numpy as _elm_varctl
 import elm_varpar_numpy as _elm_varpar
-import landunit_varcon_numpy as _land
 import landunittype_numpy as _lan
 
 _RUNTIME = {'abort_msg': None}
@@ -2689,7 +2688,7 @@ def calc_beta_leepielke1992(bounds, num_nolakec, filter_nolakec, soilstate_vars,
     for fc in range(1, num_nolakec + 1):
         c = filter_nolakec[fc - 1]
         l = _columntype.col_pp.landunit[c - 1]
-        if (((_lan.lun_pp.itype[l - 1] != _land.ISTWET) and (_lan.lun_pp.itype[l - 1] != _land.ISTICE)) and (_lan.lun_pp.itype[l - 1] != _land.ISTICE_MEC)):
+        if (((_lan.lun_pp.itype[l - 1] != ISTWET) and (_lan.lun_pp.itype[l - 1] != ISTICE)) and (_lan.lun_pp.itype[l - 1] != ISTICE_MEC)):
             if (_columntype.col_pp.is_soil[c - 1] or _columntype.col_pp.is_crop[c - 1]):
                 wx = ((((h2osoi_liq[c - 1, (1) - (- _elm_varpar.nlevsno + 1)] / _elm_varcon.denh2o) + (h2osoi_ice[c - 1, (1) - (- _elm_varpar.nlevsno + 1)] / _elm_varcon.denice))) / _columntype.col_pp.dz[c - 1, (1) - (- _elm_varpar.nlevsno + 1)])
                 fac = _f_min(1.0, (wx / watsat[c - 1, 0]))
@@ -2703,7 +2702,7 @@ def calc_beta_leepielke1992(bounds, num_nolakec, filter_nolakec, soilstate_vars,
                 if _elm_varctl.use_vsfm:
                     if (((wx < watmin[c - 1, 0])) or ((soilp_col[c - 1, 0] < sucmin[c - 1, 0]))):
                         soilbeta[(c) - (bounds.begc)] = 0.0
-            elif (_columntype.col_pp.itype[c - 1] == _colu.icol_road_perv):
+            elif (_columntype.col_pp.itype[c - 1] == _colu.ICOL_ROAD_PERV):
                 if (not _elm_varctl.use_vsfm):
                     soilbeta[(c) - (bounds.begc)] = 0.0
                 else:
@@ -2719,9 +2718,9 @@ def calc_beta_leepielke1992(bounds, num_nolakec, filter_nolakec, soilstate_vars,
                             soilbeta[(c) - (bounds.begc)] = 0.0
                     else:
                         soilbeta[(c) - (bounds.begc)] = 1.0
-            elif ((_columntype.col_pp.itype[c - 1] == _colu.icol_sunwall) or (_columntype.col_pp.itype[c - 1] == _colu.icol_shadewall)):
+            elif ((_columntype.col_pp.itype[c - 1] == _colu.ICOL_SUNWALL) or (_columntype.col_pp.itype[c - 1] == _colu.ICOL_SHADEWALL)):
                 soilbeta[(c) - (bounds.begc)] = 0.0
-            elif ((_columntype.col_pp.itype[c - 1] == _colu.icol_roof) or (_columntype.col_pp.itype[c - 1] == _colu.icol_road_imperv)):
+            elif ((_columntype.col_pp.itype[c - 1] == _colu.ICOL_ROOF) or (_columntype.col_pp.itype[c - 1] == _colu.ICOL_ROAD_IMPERV)):
                 soilbeta[(c) - (bounds.begc)] = 0.0
         else:
             soilbeta[(c) - (bounds.begc)] = 1.0

@@ -22,11 +22,16 @@ import topounit_varcon_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from topounit_varcon_use_constants import *  # noqa: F401,F403
+import spmdmod_numpy as _spmdmod
 
 _SIGNATURES = {'topounit_varcon_init': {'kind': 'subroutine', 'public': True, 'args': [{'name': 'begg', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'endg', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'lfsurdat', 'dtype': 'str', 'intent': 'IN', 'optional': False}, {'name': 'ldomain', 'dtype': 'UNKNOWN(TYPE(DOMAIN_TYPE))', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}}
+_SIGNATURES.update({'topounit_varcon_init_flat': {'kind': 'subroutine', 'args': [{'name': 'begg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'endg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'lfsurdat', 'dtype': 'str', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'ldomain__mask', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'ldomain__num_tunits_per_grd', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'spmdmod__masterproc', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}], 'result': None, 'result_dtype': None}})
 
 
 topounit_varcon_init = _host.topounit_varcon_init
+
+
+topounit_varcon_init_flat = _host.topounit_varcon_init_flat
 
 
 _JAX_KERNELS = []

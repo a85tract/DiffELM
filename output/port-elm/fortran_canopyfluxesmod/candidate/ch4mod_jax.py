@@ -179,7 +179,7 @@ def _siteoxaere_k_impl(is_vegetated, watsat, h2osoi_vol, t_soisno, conc_ch4, roo
             return (h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere)
         h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere = lax.cond(j < elm_varpar__nlevsoi + 1, _true_7, _false_7, (h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere))
         return (h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere)
-    h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere = _f_fori(1, tranloss.shape[0] + 1, _body_8, (h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere))
+    h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere = _f_fori(1, t_soisno.shape[0] + 1, _body_8, (h2osoi_vol_min, k_h_inv, k_h_cc, conc_ch4_wat, tranloss, anpp, nppratio, m_tiller, n_tiller, poros_tiller, area_tiller, aerecond, aere, oxdiffus, oxaere))
     return (poros_tiller, tranloss, aere, oxaere)
 
 
@@ -1547,7 +1547,7 @@ def _ch4_prod_flat_k_impl(num_methc, filter_methc, num_methp, filter_methp, jwt,
             return (c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth)
         c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth = lax.cond(j < elm_varpar__nlevsoi + 1, _true_47, _false_47, (c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth))
         return (c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth)
-    c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth = _f_fori(1, o2_decomp_depth.shape[1] + 1, _body_48, (c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth))
+    c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth = _f_fori(1, _f_pymax(ch4_vars__lake_soilc_col.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_48, (c, g, base_decomp, ch4_vars__sif_col, seasonalfin, partition_z, f_ch4_adj, t_fact_ch4, ph_fact_ch4, o2_decomp_depth, ch4_prod_depth))
     ch4_vars__ch4_prod_depth_unsat_col = jnp.where(sat == 0, ch4_prod_depth, ch4_vars__ch4_prod_depth_unsat_col)
     ch4_vars__ch4_prod_depth_sat_col = jnp.where(jnp.logical_not(sat == 0), ch4_prod_depth, ch4_vars__ch4_prod_depth_sat_col)
     ch4_vars__o2_decomp_depth_unsat_col = jnp.where(sat == 0, o2_decomp_depth, ch4_vars__o2_decomp_depth_unsat_col)
@@ -1791,7 +1791,7 @@ def _ch4_oxid_flat_k_impl(num_methc, filter_methc, jwt, sat, lake, dtime, np_, b
             return (c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth)
         c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth = lax.cond(j < elm_varpar__nlevsoi + 1, _true_8, _false_8, (c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth))
         return (c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth)
-    c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth = _f_fori(1, ch4_oxid_depth.shape[1] + 1, _body_9, (c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth))
+    c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth = _f_fori(1, _f_pymax(soilstate_vars__watsat_col.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_es__t_soisno.shape[1]), _body_9, (c, k_m_eff, vmax_eff, porevol, h2osoi_vol_min, smp_fact, k_h_inv, k_h_cc, conc_ch4_rel, conc_o2_rel, oxid_a, ch4_oxid_depth, o2_oxid_depth))
     ch4_vars__ch4_oxid_depth_unsat_col = jnp.where(sat == 0, ch4_oxid_depth, ch4_vars__ch4_oxid_depth_unsat_col)
     ch4_vars__ch4_oxid_depth_sat_col = jnp.where(jnp.logical_not(sat == 0), ch4_oxid_depth, ch4_vars__ch4_oxid_depth_sat_col)
     ch4_vars__o2_oxid_depth_unsat_col = jnp.where(sat == 0, o2_oxid_depth, ch4_vars__o2_oxid_depth_unsat_col)
@@ -2037,7 +2037,7 @@ def _ch4_aere_flat_k_impl(num_methc, filter_methc, num_methp, filter_methp, jwt,
                             return (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth)
                         aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth = lax.cond(j < elm_varpar__nlevsoi + 1, _true_10, _false_10, (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth))
                         return (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth)
-                    aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth = _f_fori(1, ch4_aere_depth.shape[1] + 1, _body_11, (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth))
+                    aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth = _f_fori(1, aere.shape[0] + 1, _body_11, (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth))
                     return (p, c, g, is_vegetated, poros_tiller, annsum_npp_ptr, annavg_agnpp_ptr, annavg_bgnpp_ptr, frootc_ptr, rootfr_vr, pf, s, wfrac, nlevsoil_f, tranloss, aere, oxaere, aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth)
 
                 def _false_12(_c):
@@ -2138,7 +2138,7 @@ def _ch4_aere_flat_k_impl(num_methc, filter_methc, num_methp, filter_methp, jwt,
                             return (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth)
                         aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth = lax.cond(j < elm_varpar__nlevsoi + 1, _true_10, _false_10, (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth))
                         return (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth)
-                    aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth = _f_fori(1, ch4_aere_depth.shape[1] + 1, _body_11, (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth))
+                    aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth = _f_fori(1, aere.shape[0] + 1, _body_11, (aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth))
                     return (p, c, g, is_vegetated, poros_tiller, annsum_npp_ptr, annavg_agnpp_ptr, annavg_bgnpp_ptr, frootc_ptr, rootfr_vr, pf, s, wfrac, nlevsoil_f, tranloss, aere, oxaere, aeretran, ch4_aere_depth, ch4_tran_depth, o2_aere_depth)
 
                 def _false_12(_c):
@@ -2397,7 +2397,7 @@ def _ch4_ebul_flat_k_impl(num_methc, filter_methc, jwt, sat, lake, dtime, np_, b
             return (c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth)
         c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth = lax.cond(j < elm_varpar__nlevsoi + 1, _true_9, _false_9, (c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth))
         return (c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth)
-    c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth = _f_fori(1, ch4_ebul_depth.shape[1] + 1, _body_10, (c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth))
+    c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth = _f_fori(1, _f_pymax(-elm_varpar__nlevsno + 1 + col_es__t_soisno.shape[1], conc_ch4.shape[1] + 1), _body_10, (c, t, k_h_inv, k_h, k_h_cc, pressure, vgc, ch4_ebul_depth))
     ch4_vars__ch4_ebul_depth_unsat_col = jnp.where(sat == 0, ch4_ebul_depth, ch4_vars__ch4_ebul_depth_unsat_col)
     ch4_vars__ch4_ebul_depth_sat_col = jnp.where(jnp.logical_not(sat == 0), ch4_ebul_depth, ch4_vars__ch4_ebul_depth_sat_col)
     return (ch4_vars__ch4_ebul_depth_sat_col, ch4_vars__ch4_ebul_depth_unsat_col)
@@ -2727,7 +2727,7 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
             return (c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth)
         c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth = lax.cond(j < elm_varpar__nlevsoi + 1, _true_12, _false_12, (c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth))
         return (c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth)
-    c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth = _f_fori(1, ch4_aere_depth.shape[1] + 1, _body_13, (c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth))
+    c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth = _f_fori(1, o2_decomp_depth.shape[1] + 1, _body_13, (c, o2demand, o2stress, ch4demand, ch4stress, ch4_oxid_depth, o2_oxid_depth, ch4_aere_depth, ch4_ebul_depth, o2_decomp_depth))
 
     def _body_18(j, _c):
         c, ch4_ebul_total = _c
@@ -2767,7 +2767,7 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
             return (c, ch4_ebul_total)
         c, ch4_ebul_total = lax.cond(j < elm_varpar__nlevsoi + 1, _true_17, _false_17, (c, ch4_ebul_total))
         return (c, ch4_ebul_total)
-    c, ch4_ebul_total = _f_fori(1, ch4_ebul_depth.shape[1] + 1, _body_18, (c, ch4_ebul_total))
+    c, ch4_ebul_total = _f_fori(1, _f_pymax(ch4_ebul_depth.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_18, (c, ch4_ebul_total))
 
     def _body_24(j, _c):
         c, k_h_inv, k_h_cc = _c
@@ -2814,7 +2814,7 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
             return (c, k_h_inv, k_h_cc)
         c, k_h_inv, k_h_cc = lax.cond(j < elm_varpar__nlevsoi + 1, _true_23, _false_23, (c, k_h_inv, k_h_cc))
         return (c, k_h_inv, k_h_cc)
-    c, k_h_inv, k_h_cc = _f_fori(0, k_h_cc.shape[1], _body_24, (c, k_h_inv, k_h_cc))
+    c, k_h_inv, k_h_cc = _f_fori(0, _f_pymax(k_h_cc.shape[1], -elm_varpar__nlevsno + 1 + col_es__t_soisno.shape[1]), _body_24, (c, k_h_inv, k_h_cc))
 
     def _body_33(j, _c):
         c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef = _c
@@ -2905,7 +2905,7 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
             return (c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef)
         c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef = lax.cond(j < elm_varpar__nlevsoi + 1, _true_32, _false_32, (c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef))
         return (c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef)
-    c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef = _f_fori(1, source.shape[1] + 1, _body_33, (c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef))
+    c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef = _f_fori(1, ch4_oxid_depth.shape[1] + 1, _body_33, (c, ch4_oxid_depth, ch4_aere_depth, source, g, conc_ch4_bef))
 
     def _body_38(j, _c):
         c, ch4_surf_aere = _c
@@ -2945,7 +2945,7 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
             return (c, ch4_surf_aere)
         c, ch4_surf_aere = lax.cond(j < elm_varpar__nlevsoi + 1, _true_37, _false_37, (c, ch4_surf_aere))
         return (c, ch4_surf_aere)
-    c, ch4_surf_aere = _f_fori(1, ch4_aere_depth.shape[1] + 1, _body_38, (c, ch4_surf_aere))
+    c, ch4_surf_aere = _f_fori(1, _f_pymax(ch4_aere_depth.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_38, (c, ch4_surf_aere))
 
     def _body_41(fc, _c):
         c, source = _c
@@ -3046,162 +3046,171 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
             return (c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t)
         c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t = lax.cond(j < elm_varpar__nlevsoi + 1, _true_49, _false_49, (c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t))
         return (c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t)
-    c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t = _f_fori(0, conc_ch4_rel.shape[1], _body_50, (c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t))
+    c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t = _f_fori(0, _f_pymax(conc_ch4_rel.shape[1], h2osoi_vol_min.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_ws__h2osoi_liq.shape[1]), _body_50, (c, g, conc_ch4_rel, conc_o2_rel, h2osoi_vol_min, liqfrac, epsilon_t))
 
-    def _body_126(s, _c):
+    def _body_127(s, _c):
         c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond, g, om_frac, diffus, dm1_zm1, dp1_zp1, conc_ch4_rel_old, dzj, at, bt, ct, rt, jtop, source_old, epsilon_t_old, conc_ch4_rel, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel = _c
 
-        def _body_63(j, _c):
+        def _body_64(j, _c):
             c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _c
 
-            def _body_62(fc, _c):
+            def _true_63(_c):
                 c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _c
 
-                def _true_61(_c):
+                def _body_62(fc, _c):
                     c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _c
-                    c = filter_methc[fc - 1]
 
-                    def _true_52(_c):
-                        ch4_vars__grnd_ch4_cond_col, snowres = _c
+                    def _true_61(_c):
+                        c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _c
+                        c = filter_methc[fc - 1]
 
-                        def _true_51(_c):
-                            ch4_vars__grnd_ch4_cond_col, = _c
-                            ch4_vars__grnd_ch4_cond_col = ch4_vars__grnd_ch4_cond_col.at[c - 1].set(smallnumber)
-                            return (ch4_vars__grnd_ch4_cond_col,)
+                        def _true_52(_c):
+                            ch4_vars__grnd_ch4_cond_col, snowres = _c
 
-                        def _false_51(_c):
-                            ch4_vars__grnd_ch4_cond_col, = _c
-                            return (ch4_vars__grnd_ch4_cond_col,)
-                        ch4_vars__grnd_ch4_cond_col, = lax.cond(jnp.logical_and(ch4_vars__grnd_ch4_cond_col[c - 1] < smallnumber, s == 1), _true_51, _false_51, (ch4_vars__grnd_ch4_cond_col,))
-                        snowres = snowres.at[c - bounds__begc].set(0.0)
-                        return (ch4_vars__grnd_ch4_cond_col, snowres)
+                            def _true_51(_c):
+                                ch4_vars__grnd_ch4_cond_col, = _c
+                                ch4_vars__grnd_ch4_cond_col = ch4_vars__grnd_ch4_cond_col.at[c - 1].set(smallnumber)
+                                return (ch4_vars__grnd_ch4_cond_col,)
 
-                    def _false_52(_c):
-                        ch4_vars__grnd_ch4_cond_col, snowres = _c
-                        return (ch4_vars__grnd_ch4_cond_col, snowres)
-                    ch4_vars__grnd_ch4_cond_col, snowres = lax.cond(j == -elm_varpar__nlevsno + 1, _true_52, _false_52, (ch4_vars__grnd_ch4_cond_col, snowres))
+                            def _false_51(_c):
+                                ch4_vars__grnd_ch4_cond_col, = _c
+                                return (ch4_vars__grnd_ch4_cond_col,)
+                            ch4_vars__grnd_ch4_cond_col, = lax.cond(jnp.logical_and(ch4_vars__grnd_ch4_cond_col[c - 1] < smallnumber, s == 1), _true_51, _false_51, (ch4_vars__grnd_ch4_cond_col,))
+                            snowres = snowres.at[c - bounds__begc].set(0.0)
+                            return (ch4_vars__grnd_ch4_cond_col, snowres)
 
-                    def _true_54(_c):
-                        t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres = _c
-                        t_soisno_c = col_es__t_soisno[c - 1, j - (-elm_varpar__nlevsno + 1)] - TFRZ
-                        icefrac = col_ws__h2osoi_ice[c - 1, j - (-elm_varpar__nlevsno + 1)] / elm_varcon__denice / col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
-                        waterfrac = col_ws__h2osoi_liq[c - 1, j - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o / col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
-                        airfrac = _f_max(1.0 - icefrac - waterfrac, 0.0)
+                        def _false_52(_c):
+                            ch4_vars__grnd_ch4_cond_col, snowres = _c
+                            return (ch4_vars__grnd_ch4_cond_col, snowres)
+                        ch4_vars__grnd_ch4_cond_col, snowres = lax.cond(j == -elm_varpar__nlevsno + 1, _true_52, _false_52, (ch4_vars__grnd_ch4_cond_col, snowres))
 
-                        def _true_53(_c):
-                            f_a, eps, snowdiff = _c
-                            f_a = airfrac / (airfrac + waterfrac)
-                            eps = airfrac
-                            snowdiff = (elm_varcon__d_con_g(s, 1) + elm_varcon__d_con_g(s, 2) * t_soisno_c) * F_1PEM4 * f_a ** (F_10P / F_3P) / ((airfrac + waterfrac) * (airfrac + waterfrac)) * ch4paramsinst__scale_factor_gasdiff
-                            return (f_a, eps, snowdiff)
+                        def _true_54(_c):
+                            t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres = _c
+                            t_soisno_c = col_es__t_soisno[c - 1, j - (-elm_varpar__nlevsno + 1)] - TFRZ
+                            icefrac = col_ws__h2osoi_ice[c - 1, j - (-elm_varpar__nlevsno + 1)] / elm_varcon__denice / col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
+                            waterfrac = col_ws__h2osoi_liq[c - 1, j - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o / col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
+                            airfrac = _f_max(1.0 - icefrac - waterfrac, 0.0)
 
-                        def _false_53(_c):
-                            f_a, eps, snowdiff = _c
-                            eps = waterfrac
-                            snowdiff = jnp.where(eps > 0.0, eps, 1.0) ** ch4paramsinst__satpow * jnp.where(eps > 0.0, 1.0, 0.0) * (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * ch4paramsinst__scale_factor_liqdiff
-                            return (f_a, eps, snowdiff)
-                        f_a, eps, snowdiff = lax.cond(airfrac > F_0P05, _true_53, _false_53, (f_a, eps, snowdiff))
-                        snowdiff = _f_max(snowdiff, smallnumber)
-                        snowres = snowres.at[c - bounds__begc].set(snowres[c - bounds__begc] + col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / snowdiff)
-                        return (t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres)
+                            def _true_53(_c):
+                                f_a, eps, snowdiff = _c
+                                f_a = airfrac / (airfrac + waterfrac)
+                                eps = airfrac
+                                snowdiff = (elm_varcon__d_con_g(s, 1) + elm_varcon__d_con_g(s, 2) * t_soisno_c) * F_1PEM4 * f_a ** (F_10P / F_3P) / ((airfrac + waterfrac) * (airfrac + waterfrac)) * ch4paramsinst__scale_factor_gasdiff
+                                return (f_a, eps, snowdiff)
 
-                    def _false_54(_c):
-                        t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres = _c
-                        return (t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres)
-                    t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres = lax.cond(j >= col_pp__snl[c - 1] + 1, _true_54, _false_54, (t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres))
+                            def _false_53(_c):
+                                f_a, eps, snowdiff = _c
+                                eps = waterfrac
+                                snowdiff = jnp.where(eps > 0.0, eps, 1.0) ** ch4paramsinst__satpow * jnp.where(eps > 0.0, 1.0, 0.0) * (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * ch4paramsinst__scale_factor_liqdiff
+                                return (f_a, eps, snowdiff)
+                            f_a, eps, snowdiff = lax.cond(airfrac > F_0P05, _true_53, _false_53, (f_a, eps, snowdiff))
+                            snowdiff = _f_max(snowdiff, smallnumber)
+                            snowres = snowres.at[c - bounds__begc].set(snowres[c - bounds__begc] + col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / snowdiff)
+                            return (t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres)
 
-                    def _true_60(_c):
-                        pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond = _c
-                        pondres = jnp.float64(0.0)
+                        def _false_54(_c):
+                            t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres = _c
+                            return (t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres)
+                        t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres = lax.cond(j >= col_pp__snl[c - 1] + 1, _true_54, _false_54, (t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, snowres))
 
-                        def _true_56(_c):
-                            t_soisno_c, ponddiff, pondz, pondres = _c
-                            t_soisno_c = col_es__t_soisno[c - 1, 1 - (-elm_varpar__nlevsno + 1)] - TFRZ
+                        def _true_60(_c):
+                            pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond = _c
+                            pondres = jnp.float64(0.0)
 
-                            def _true_55(_c):
-                                ponddiff, = _c
-                                ponddiff = (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * (col_ws__h2osoi_liq[c - 1, 1 - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o + smallnumber) / (col_ws__h2osoi_liq[c - 1, 1 - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o + col_ws__h2osoi_ice[c - 1, 1 - (-elm_varpar__nlevsno + 1)] / elm_varcon__denice + smallnumber) * ch4paramsinst__scale_factor_liqdiff
-                                return (ponddiff,)
+                            def _true_56(_c):
+                                t_soisno_c, ponddiff, pondz, pondres = _c
+                                t_soisno_c = col_es__t_soisno[c - 1, 1 - (-elm_varpar__nlevsno + 1)] - TFRZ
 
-                            def _false_55(_c):
-                                ponddiff, = _c
+                                def _true_55(_c):
+                                    ponddiff, = _c
+                                    ponddiff = (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * (col_ws__h2osoi_liq[c - 1, 1 - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o + smallnumber) / (col_ws__h2osoi_liq[c - 1, 1 - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o + col_ws__h2osoi_ice[c - 1, 1 - (-elm_varpar__nlevsno + 1)] / elm_varcon__denice + smallnumber) * ch4paramsinst__scale_factor_liqdiff
+                                    return (ponddiff,)
+
+                                def _false_55(_c):
+                                    ponddiff, = _c
+                                    ponddiff = (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * ch4paramsinst__scale_factor_liqdiff
+                                    return (ponddiff,)
+                                ponddiff, = lax.cond(col_es__t_soisno[c - 1, 1 - (-elm_varpar__nlevsno + 1)] <= TFRZ, _true_55, _false_55, (ponddiff,))
+                                pondz = col_pp__dz[c - 1, 1 - (-elm_varpar__nlevsno + 1)] * (col_ws__h2osoi_vol[c - 1, 0] - soilstate_vars__watsat_col[c - 1, 0])
+                                pondres = pondz / ponddiff
+                                return (t_soisno_c, ponddiff, pondz, pondres)
+
+                            def _false_56(_c):
+                                t_soisno_c, ponddiff, pondz, pondres = _c
+                                return (t_soisno_c, ponddiff, pondz, pondres)
+                            t_soisno_c, ponddiff, pondz, pondres = lax.cond(jnp.logical_and(jnp.logical_and(jnp.logical_not(lake), col_pp__snl[c - 1] == 0), col_ws__h2osoi_vol[c - 1, 0] > soilstate_vars__watsat_col[c - 1, 0]), _true_56, _false_56, (t_soisno_c, ponddiff, pondz, pondres))
+
+                            def _true_59(_c):
+                                t_soisno_c, ponddiff, pondz, pondres = _c
+                                t_soisno_c = col_es__t_h2osfc[c - 1] - TFRZ
                                 ponddiff = (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * ch4paramsinst__scale_factor_liqdiff
-                                return (ponddiff,)
-                            ponddiff, = lax.cond(col_es__t_soisno[c - 1, 1 - (-elm_varpar__nlevsno + 1)] <= TFRZ, _true_55, _false_55, (ponddiff,))
-                            pondz = col_pp__dz[c - 1, 1 - (-elm_varpar__nlevsno + 1)] * (col_ws__h2osoi_vol[c - 1, 0] - soilstate_vars__watsat_col[c - 1, 0])
-                            pondres = pondz / ponddiff
-                            return (t_soisno_c, ponddiff, pondz, pondres)
+                                pondz = col_ws__h2osfc[c - 1] / F_1000P / col_ws__frac_h2osfc[c - 1]
+                                pondres = pondres + pondz / ponddiff
+                                return (t_soisno_c, ponddiff, pondz, pondres)
 
-                        def _false_56(_c):
-                            t_soisno_c, ponddiff, pondz, pondres = _c
-                            return (t_soisno_c, ponddiff, pondz, pondres)
-                        t_soisno_c, ponddiff, pondz, pondres = lax.cond(jnp.logical_and(jnp.logical_and(jnp.logical_not(lake), col_pp__snl[c - 1] == 0), col_ws__h2osoi_vol[c - 1, 0] > soilstate_vars__watsat_col[c - 1, 0]), _true_56, _false_56, (t_soisno_c, ponddiff, pondz, pondres))
+                            def _false_59(_c):
+                                t_soisno_c, ponddiff, pondz, pondres = _c
 
-                        def _true_59(_c):
-                            t_soisno_c, ponddiff, pondz, pondres = _c
-                            t_soisno_c = col_es__t_h2osfc[c - 1] - TFRZ
-                            ponddiff = (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * ch4paramsinst__scale_factor_liqdiff
-                            pondz = col_ws__h2osfc[c - 1] / F_1000P / col_ws__frac_h2osfc[c - 1]
-                            pondres = pondres + pondz / ponddiff
-                            return (t_soisno_c, ponddiff, pondz, pondres)
-
-                        def _false_59(_c):
-                            t_soisno_c, ponddiff, pondz, pondres = _c
-
-                            def _true_58(_c):
-                                pondres, = _c
-
-                                def _true_57(_c):
+                                def _true_58(_c):
                                     pondres, = _c
-                                    pondres = 1 / smallnumber
+
+                                    def _true_57(_c):
+                                        pondres, = _c
+                                        pondres = 1 / smallnumber
+                                        return (pondres,)
+
+                                    def _false_57(_c):
+                                        pondres, = _c
+                                        return (pondres,)
+                                    pondres, = lax.cond(col_ws__h2osfc[c - 1] / col_ws__frac_h2osfc[c - 1] > ch4paramsinst__capthick, _true_57, _false_57, (pondres,))
                                     return (pondres,)
 
-                                def _false_57(_c):
+                                def _false_58(_c):
                                     pondres, = _c
                                     return (pondres,)
-                                pondres, = lax.cond(col_ws__h2osfc[c - 1] / col_ws__frac_h2osfc[c - 1] > ch4paramsinst__capthick, _true_57, _false_57, (pondres,))
-                                return (pondres,)
+                                pondres, = lax.cond(jnp.logical_and(jnp.logical_and(jnp.logical_not(lake), sat == 1), col_ws__frac_h2osfc[c - 1] > 0.0), _true_58, _false_58, (pondres,))
+                                return (t_soisno_c, ponddiff, pondz, pondres)
+                            t_soisno_c, ponddiff, pondz, pondres = lax.cond(jnp.logical_and(jnp.logical_and(jnp.logical_and(jnp.logical_not(lake), sat == 1), col_ws__frac_h2osfc[c - 1] > 0.0), col_es__t_h2osfc[c - 1] >= TFRZ), _true_59, _false_59, (t_soisno_c, ponddiff, pondz, pondres))
+                            spec_grnd_cond = spec_grnd_cond.at[c - bounds__begc, s - 1].set(1.0 / (1.0 / ch4_vars__grnd_ch4_cond_col[c - 1] + snowres[c - bounds__begc] + pondres))
+                            return (pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond)
 
-                            def _false_58(_c):
-                                pondres, = _c
-                                return (pondres,)
-                            pondres, = lax.cond(jnp.logical_and(jnp.logical_and(jnp.logical_not(lake), sat == 1), col_ws__frac_h2osfc[c - 1] > 0.0), _true_58, _false_58, (pondres,))
-                            return (t_soisno_c, ponddiff, pondz, pondres)
-                        t_soisno_c, ponddiff, pondz, pondres = lax.cond(jnp.logical_and(jnp.logical_and(jnp.logical_and(jnp.logical_not(lake), sat == 1), col_ws__frac_h2osfc[c - 1] > 0.0), col_es__t_h2osfc[c - 1] >= TFRZ), _true_59, _false_59, (t_soisno_c, ponddiff, pondz, pondres))
-                        spec_grnd_cond = spec_grnd_cond.at[c - bounds__begc, s - 1].set(1.0 / (1.0 / ch4_vars__grnd_ch4_cond_col[c - 1] + snowres[c - bounds__begc] + pondres))
-                        return (pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond)
+                        def _false_60(_c):
+                            pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond = _c
+                            return (pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond)
+                        pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond = lax.cond(j == 0, _true_60, _false_60, (pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond))
+                        return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
 
-                    def _false_60(_c):
-                        pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond = _c
-                        return (pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond)
-                    pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond = lax.cond(j == 0, _true_60, _false_60, (pondres, t_soisno_c, ponddiff, pondz, spec_grnd_cond))
+                    def _false_61(_c):
+                        c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _c
+                        return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
+                    c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = lax.cond(fc < num_methc + 1, _true_61, _false_61, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond))
                     return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
-
-                def _false_61(_c):
-                    c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _c
-                    return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
-                c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = lax.cond(fc < num_methc + 1, _true_61, _false_61, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond))
+                c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _f_fori(1, filter_methc.shape[0] + 1, _body_62, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond))
                 return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
-            c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _f_fori(1, filter_methc.shape[0] + 1, _body_62, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond))
-            return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
-        c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _f_fori(-elm_varpar__nlevsno + 1, 0 + 1, _body_63, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond), ceiling=min(col_es__t_soisno.shape[1], col_ws__h2osoi_ice.shape[1], col_pp__dz.shape[1], col_ws__h2osoi_liq.shape[1]))
 
-        def _body_70(j, _c):
+            def _false_63(_c):
+                c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _c
+                return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
+            c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = lax.cond(j < 0 + 1, _true_63, _false_63, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond))
+            return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond)
+        c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond = _f_fori(-elm_varpar__nlevsno + 1, -elm_varpar__nlevsno + 1 + col_es__t_soisno.shape[1], _body_64, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond))
+
+        def _body_71(j, _c):
             c, g, t_soisno_c, f_a, eps, om_frac, diffus = _c
 
-            def _true_69(_c):
+            def _true_70(_c):
                 c, g, t_soisno_c, f_a, eps, om_frac, diffus = _c
 
-                def _body_68(fc, _c):
+                def _body_69(fc, _c):
                     c, g, t_soisno_c, f_a, eps, om_frac, diffus = _c
 
-                    def _true_67(_c):
+                    def _true_68(_c):
                         c, g, t_soisno_c, f_a, eps, om_frac, diffus = _c
                         c = filter_methc[fc - 1]
                         g = col_pp__gridcell[c - 1]
                         t_soisno_c = col_es__t_soisno[c - 1, j - (-elm_varpar__nlevsno + 1)] - TFRZ
 
-                        def _true_66(_c):
+                        def _true_67(_c):
                             f_a, eps, om_frac, diffus = _c
                             f_a = 1.0 - h2osoi_vol_min[c - bounds__begc, j - 1] / soilstate_vars__watsat_col[c - 1, j - 1]
                             eps = soilstate_vars__watsat_col[c - 1, j - 1] - h2osoi_vol_min[c - bounds__begc, j - 1]
@@ -3212,185 +3221,185 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
                                     om_frac = jnp.float64(1.0)
                             else:
 
-                                def _true_64(_c):
+                                def _true_65(_c):
                                     om_frac, = _c
                                     om_frac = _f_min(soilstate_vars__cellorg_col[c - 1, j - 1] / paramsshareinst__organic_max, 1.0)
                                     return (om_frac,)
 
-                                def _false_64(_c):
+                                def _false_65(_c):
                                     om_frac, = _c
                                     om_frac = jnp.float64(1.0)
                                     return (om_frac,)
-                                om_frac, = lax.cond(paramsshareinst__organic_max > 0.0, _true_64, _false_64, (om_frac,))
+                                om_frac, = lax.cond(paramsshareinst__organic_max > 0.0, _true_65, _false_65, (om_frac,))
                             diffus = diffus.at[c - bounds__begc, j - 0].set((elm_varcon__d_con_g(s, 1) + elm_varcon__d_con_g(s, 2) * t_soisno_c) * F_1PEM4 * (om_frac * f_a ** (F_10P / F_3P) / (soilstate_vars__watsat_col[c - 1, j - 1] * soilstate_vars__watsat_col[c - 1, j - 1]) + (1.0 - om_frac) * (eps * eps) * f_a ** (F_3P / soilstate_vars__bsw_col[c - 1, j - 1])) * ch4paramsinst__scale_factor_gasdiff)
                             return (f_a, eps, om_frac, diffus)
 
-                        def _false_66(_c):
+                        def _false_67(_c):
                             f_a, eps, om_frac, diffus = _c
                             eps = soilstate_vars__watsat_col[c - 1, j - 1]
                             diffus = diffus.at[c - bounds__begc, j - 0].set(jnp.where(eps > 0.0, eps, 1.0) ** ch4paramsinst__satpow * jnp.where(eps > 0.0, 1.0, 0.0) * (elm_varcon__d_con_w(s, 1) + elm_varcon__d_con_w(s, 2) * t_soisno_c + elm_varcon__d_con_w(s, I_3) * (t_soisno_c * t_soisno_c)) * F_1PEM9 * ch4paramsinst__scale_factor_liqdiff)
 
-                            def _true_65(_c):
+                            def _true_66(_c):
                                 diffus, = _c
                                 diffus = diffus.at[c - bounds__begc, j - 0].set(diffus[c - bounds__begc, j - 0] * (col_ws__h2osoi_liq[c - 1, j - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o + smallnumber) / (col_ws__h2osoi_liq[c - 1, j - (-elm_varpar__nlevsno + 1)] / elm_varcon__denh2o + col_ws__h2osoi_ice[c - 1, j - (-elm_varpar__nlevsno + 1)] / elm_varcon__denice + smallnumber))
                                 return (diffus,)
 
-                            def _false_65(_c):
+                            def _false_66(_c):
                                 diffus, = _c
                                 return (diffus,)
-                            diffus, = lax.cond(col_es__t_soisno[c - 1, j - (-elm_varpar__nlevsno + 1)] <= TFRZ, _true_65, _false_65, (diffus,))
+                            diffus, = lax.cond(col_es__t_soisno[c - 1, j - (-elm_varpar__nlevsno + 1)] <= TFRZ, _true_66, _false_66, (diffus,))
                             return (f_a, eps, om_frac, diffus)
-                        f_a, eps, om_frac, diffus = lax.cond(j <= jwt[c - bounds__begc], _true_66, _false_66, (f_a, eps, om_frac, diffus))
+                        f_a, eps, om_frac, diffus = lax.cond(j <= jwt[c - bounds__begc], _true_67, _false_67, (f_a, eps, om_frac, diffus))
                         diffus = diffus.at[c - bounds__begc, j - 0].set(_f_max(diffus[c - bounds__begc, j - 0], smallnumber))
                         return (c, g, t_soisno_c, f_a, eps, om_frac, diffus)
 
-                    def _false_67(_c):
+                    def _false_68(_c):
                         c, g, t_soisno_c, f_a, eps, om_frac, diffus = _c
                         return (c, g, t_soisno_c, f_a, eps, om_frac, diffus)
-                    c, g, t_soisno_c, f_a, eps, om_frac, diffus = lax.cond(fc < num_methc + 1, _true_67, _false_67, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
+                    c, g, t_soisno_c, f_a, eps, om_frac, diffus = lax.cond(fc < num_methc + 1, _true_68, _false_68, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
                     return (c, g, t_soisno_c, f_a, eps, om_frac, diffus)
-                c, g, t_soisno_c, f_a, eps, om_frac, diffus = _f_fori(1, filter_methc.shape[0] + 1, _body_68, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
+                c, g, t_soisno_c, f_a, eps, om_frac, diffus = _f_fori(1, filter_methc.shape[0] + 1, _body_69, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
                 return (c, g, t_soisno_c, f_a, eps, om_frac, diffus)
 
-            def _false_69(_c):
+            def _false_70(_c):
                 c, g, t_soisno_c, f_a, eps, om_frac, diffus = _c
                 return (c, g, t_soisno_c, f_a, eps, om_frac, diffus)
-            c, g, t_soisno_c, f_a, eps, om_frac, diffus = lax.cond(j < elm_varpar__nlevsoi + 1, _true_69, _false_69, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
+            c, g, t_soisno_c, f_a, eps, om_frac, diffus = lax.cond(j < elm_varpar__nlevsoi + 1, _true_70, _false_70, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
             return (c, g, t_soisno_c, f_a, eps, om_frac, diffus)
-        c, g, t_soisno_c, f_a, eps, om_frac, diffus = _f_fori(1, diffus.shape[1], _body_70, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
+        c, g, t_soisno_c, f_a, eps, om_frac, diffus = _f_fori(1, _f_pymax(-elm_varpar__nlevsno + 1 + col_es__t_soisno.shape[1], h2osoi_vol_min.shape[1] + 1, diffus.shape[1]), _body_71, (c, g, t_soisno_c, f_a, eps, om_frac, diffus))
 
-        def _body_81(j, _c):
+        def _body_82(j, _c):
             c, dm1_zm1, dp1_zp1 = _c
 
-            def _true_80(_c):
+            def _true_81(_c):
                 c, dm1_zm1, dp1_zp1 = _c
 
-                def _body_79(fc, _c):
+                def _body_80(fc, _c):
                     c, dm1_zm1, dp1_zp1 = _c
 
-                    def _true_78(_c):
+                    def _true_79(_c):
                         c, dm1_zm1, dp1_zp1 = _c
                         c = filter_methc[fc - 1]
 
-                        def _true_77(_c):
+                        def _true_78(_c):
                             dm1_zm1, dp1_zp1 = _c
                             dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(1.0 / (1.0 / spec_grnd_cond[c - bounds__begc, s - 1] + col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / (diffus[c - bounds__begc, j - 0] * F_2P)))
                             dp1_zp1 = dp1_zp1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j + 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j + 1 - 0]))
                             return (dm1_zm1, dp1_zp1)
 
-                        def _false_77(_c):
+                        def _false_78(_c):
                             dm1_zm1, dp1_zp1 = _c
 
-                            def _true_76(_c):
+                            def _true_77(_c):
                                 dm1_zm1, dp1_zp1 = _c
                                 dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(1.0 / (1.0 / spec_grnd_cond[c - bounds__begc, s - 1] + col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / (diffus[c - bounds__begc, j - 0] * F_2P)))
                                 dp1_zp1 = dp1_zp1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] * k_h_cc[c - bounds__begc, j - 0, s - 1] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j + 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j + 1 - 0]))
                                 return (dm1_zm1, dp1_zp1)
 
-                            def _false_76(_c):
+                            def _false_77(_c):
                                 dm1_zm1, dp1_zp1 = _c
 
-                                def _true_75(_c):
+                                def _true_76(_c):
                                     dm1_zm1, dp1_zp1 = _c
                                     dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(1.0 / (k_h_cc[c - bounds__begc, j - 1 - 0, s - 1] / spec_grnd_cond[c - bounds__begc, s - 1] + col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / (diffus[c - bounds__begc, j - 0] * F_2P)))
                                     dp1_zp1 = dp1_zp1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j + 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j + 1 - 0]))
                                     return (dm1_zm1, dp1_zp1)
 
-                                def _false_75(_c):
+                                def _false_76(_c):
                                     dm1_zm1, dp1_zp1 = _c
 
-                                    def _true_74(_c):
+                                    def _true_75(_c):
                                         dm1_zm1, dp1_zp1 = _c
                                         dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j - 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 1 - 0]))
                                         dp1_zp1 = dp1_zp1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j + 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j + 1 - 0]))
                                         return (dm1_zm1, dp1_zp1)
 
-                                    def _false_74(_c):
+                                    def _false_75(_c):
                                         dm1_zm1, dp1_zp1 = _c
 
-                                        def _true_73(_c):
+                                        def _true_74(_c):
                                             dm1_zm1, dp1_zp1 = _c
                                             dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j - 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 1 - 0]))
                                             dp1_zp1 = dp1_zp1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] * k_h_cc[c - bounds__begc, j - 0, s - 1] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j + 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j + 1 - 0]))
                                             return (dm1_zm1, dp1_zp1)
 
-                                        def _false_73(_c):
+                                        def _false_74(_c):
                                             dm1_zm1, dp1_zp1 = _c
 
-                                            def _true_72(_c):
+                                            def _true_73(_c):
                                                 dm1_zm1, dp1_zp1 = _c
                                                 dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j - 1 - (-elm_varpar__nlevsno + 1)] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1] / diffus[c - bounds__begc, j - 1 - 0]))
                                                 dp1_zp1 = dp1_zp1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j + 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j + 1 - 0]))
                                                 return (dm1_zm1, dp1_zp1)
 
-                                            def _false_72(_c):
+                                            def _false_73(_c):
                                                 dm1_zm1, dp1_zp1 = _c
 
-                                                def _true_71(_c):
+                                                def _true_72(_c):
                                                     dm1_zm1, = _c
                                                     dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j - 1 - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 1 - 0]))
                                                     return (dm1_zm1,)
 
-                                                def _false_71(_c):
+                                                def _false_72(_c):
                                                     dm1_zm1, = _c
                                                     dm1_zm1 = dm1_zm1.at[c - bounds__begc, j - 0].set(F_2P / (col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] / diffus[c - bounds__begc, j - 0] + col_pp__dz[c - 1, j - 1 - (-elm_varpar__nlevsno + 1)] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1] / diffus[c - bounds__begc, j - 1 - 0]))
                                                     return (dm1_zm1,)
-                                                dm1_zm1, = lax.cond(j != jwt[c - bounds__begc] + 1, _true_71, _false_71, (dm1_zm1,))
+                                                dm1_zm1, = lax.cond(j != jwt[c - bounds__begc] + 1, _true_72, _false_72, (dm1_zm1,))
                                                 return (dm1_zm1, dp1_zp1)
-                                            dm1_zm1, dp1_zp1 = lax.cond(j <= elm_varpar__nlevsoi - 1, _true_72, _false_72, (dm1_zm1, dp1_zp1))
+                                            dm1_zm1, dp1_zp1 = lax.cond(j <= elm_varpar__nlevsoi - 1, _true_73, _false_73, (dm1_zm1, dp1_zp1))
                                             return (dm1_zm1, dp1_zp1)
-                                        dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(j <= elm_varpar__nlevsoi - 1, j == jwt[c - bounds__begc]), _true_73, _false_73, (dm1_zm1, dp1_zp1))
+                                        dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(j <= elm_varpar__nlevsoi - 1, j == jwt[c - bounds__begc]), _true_74, _false_74, (dm1_zm1, dp1_zp1))
                                         return (dm1_zm1, dp1_zp1)
-                                    dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(jnp.logical_and(j <= elm_varpar__nlevsoi - 1, j != jwt[c - bounds__begc]), j != jwt[c - bounds__begc] + 1), _true_74, _false_74, (dm1_zm1, dp1_zp1))
+                                    dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(jnp.logical_and(j <= elm_varpar__nlevsoi - 1, j != jwt[c - bounds__begc]), j != jwt[c - bounds__begc] + 1), _true_75, _false_75, (dm1_zm1, dp1_zp1))
                                     return (dm1_zm1, dp1_zp1)
-                                dm1_zm1, dp1_zp1 = lax.cond(j == 1, _true_75, _false_75, (dm1_zm1, dp1_zp1))
+                                dm1_zm1, dp1_zp1 = lax.cond(j == 1, _true_76, _false_76, (dm1_zm1, dp1_zp1))
                                 return (dm1_zm1, dp1_zp1)
-                            dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(j == 1, j == jwt[c - bounds__begc]), _true_76, _false_76, (dm1_zm1, dp1_zp1))
+                            dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(j == 1, j == jwt[c - bounds__begc]), _true_77, _false_77, (dm1_zm1, dp1_zp1))
                             return (dm1_zm1, dp1_zp1)
-                        dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(jnp.logical_and(j == 1, j != jwt[c - bounds__begc]), j != jwt[c - bounds__begc] + 1), _true_77, _false_77, (dm1_zm1, dp1_zp1))
+                        dm1_zm1, dp1_zp1 = lax.cond(jnp.logical_and(jnp.logical_and(j == 1, j != jwt[c - bounds__begc]), j != jwt[c - bounds__begc] + 1), _true_78, _false_78, (dm1_zm1, dp1_zp1))
                         return (c, dm1_zm1, dp1_zp1)
 
-                    def _false_78(_c):
+                    def _false_79(_c):
                         c, dm1_zm1, dp1_zp1 = _c
                         return (c, dm1_zm1, dp1_zp1)
-                    c, dm1_zm1, dp1_zp1 = lax.cond(fc < num_methc + 1, _true_78, _false_78, (c, dm1_zm1, dp1_zp1))
+                    c, dm1_zm1, dp1_zp1 = lax.cond(fc < num_methc + 1, _true_79, _false_79, (c, dm1_zm1, dp1_zp1))
                     return (c, dm1_zm1, dp1_zp1)
-                c, dm1_zm1, dp1_zp1 = _f_fori(1, filter_methc.shape[0] + 1, _body_79, (c, dm1_zm1, dp1_zp1))
+                c, dm1_zm1, dp1_zp1 = _f_fori(1, filter_methc.shape[0] + 1, _body_80, (c, dm1_zm1, dp1_zp1))
                 return (c, dm1_zm1, dp1_zp1)
 
-            def _false_80(_c):
+            def _false_81(_c):
                 c, dm1_zm1, dp1_zp1 = _c
                 return (c, dm1_zm1, dp1_zp1)
-            c, dm1_zm1, dp1_zp1 = lax.cond(j < elm_varpar__nlevsoi + 1, _true_80, _false_80, (c, dm1_zm1, dp1_zp1))
+            c, dm1_zm1, dp1_zp1 = lax.cond(j < elm_varpar__nlevsoi + 1, _true_81, _false_81, (c, dm1_zm1, dp1_zp1))
             return (c, dm1_zm1, dp1_zp1)
-        c, dm1_zm1, dp1_zp1 = _f_fori(1, dm1_zm1.shape[1], _body_81, (c, dm1_zm1, dp1_zp1))
+        c, dm1_zm1, dp1_zp1 = _f_fori(1, _f_pymax(dm1_zm1.shape[1], -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_82, (c, dm1_zm1, dp1_zp1))
 
-        def _body_91(j, _c):
+        def _body_92(j, _c):
             c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _c
 
-            def _true_90(_c):
+            def _true_91(_c):
                 c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _c
 
-                def _body_89(fc, _c):
+                def _body_90(fc, _c):
                     c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _c
 
-                    def _true_88(_c):
+                    def _true_89(_c):
                         c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _c
                         c = filter_methc[fc - 1]
                         g = col_pp__gridcell[c - 1]
                         conc_ch4_rel_old = conc_ch4_rel_old.at[c - bounds__begc, j - 0].set(conc_ch4_rel[c - bounds__begc, j - 0])
 
-                        def _true_82(_c):
+                        def _true_83(_c):
                             dzj, = _c
                             dzj = col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
                             return (dzj,)
 
-                        def _false_82(_c):
+                        def _false_83(_c):
                             dzj, = _c
                             return (dzj,)
-                        dzj, = lax.cond(j > 0, _true_82, _false_82, (dzj,))
+                        dzj, = lax.cond(j > 0, _true_83, _false_83, (dzj,))
 
-                        def _true_87(_c):
+                        def _true_88(_c):
                             at, bt, ct, rt = _c
                             at = at.at[c - bounds__begc, j - 0].set(0.0)
                             bt = bt.at[c - bounds__begc, j - 0].set(1.0)
@@ -3398,224 +3407,224 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
                             rt = rt.at[c - bounds__begc, j - 0].set(ch4_vars__c_atm_grc[g - 1, s - 1])
                             return (at, bt, ct, rt)
 
-                        def _false_87(_c):
+                        def _false_88(_c):
                             at, bt, ct, rt = _c
 
-                            def _true_86(_c):
+                            def _true_87(_c):
                                 at, bt, ct = _c
                                 at = at.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dm1_zm1[c - bounds__begc, j - 0]))
                                 bt = bt.at[c - bounds__begc, j - 0].set(epsilon_t[c - bounds__begc, j - 1, s - 1] / dtime_ch4 + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] * k_h_cc[c - bounds__begc, j - 0, s - 1] + dm1_zm1[c - bounds__begc, j - 0]))
                                 ct = ct.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dp1_zp1[c - bounds__begc, j - 0]))
                                 return (at, bt, ct)
 
-                            def _false_86(_c):
+                            def _false_87(_c):
                                 at, bt, ct = _c
 
-                                def _true_85(_c):
+                                def _true_86(_c):
                                     at, bt, ct = _c
                                     at = at.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dm1_zm1[c - bounds__begc, j - 0] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1]))
                                     bt = bt.at[c - bounds__begc, j - 0].set(epsilon_t[c - bounds__begc, j - 1, s - 1] / dtime_ch4 + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] + dm1_zm1[c - bounds__begc, j - 0]))
                                     ct = ct.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dp1_zp1[c - bounds__begc, j - 0]))
                                     return (at, bt, ct)
 
-                                def _false_85(_c):
+                                def _false_86(_c):
                                     at, bt, ct = _c
 
-                                    def _true_84(_c):
+                                    def _true_85(_c):
                                         at, bt, ct = _c
                                         at = at.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dm1_zm1[c - bounds__begc, j - 0]))
                                         bt = bt.at[c - bounds__begc, j - 0].set(epsilon_t[c - bounds__begc, j - 1, s - 1] / dtime_ch4 + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] + dm1_zm1[c - bounds__begc, j - 0]))
                                         ct = ct.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dp1_zp1[c - bounds__begc, j - 0]))
                                         return (at, bt, ct)
 
-                                    def _false_84(_c):
+                                    def _false_85(_c):
                                         at, bt, ct = _c
 
-                                        def _true_83(_c):
+                                        def _true_84(_c):
                                             at, bt, ct = _c
                                             at = at.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dm1_zm1[c - bounds__begc, j - 0] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1]))
                                             bt = bt.at[c - bounds__begc, j - 0].set(epsilon_t[c - bounds__begc, j - 1, s - 1] / dtime_ch4 + 0.5 / dzj * dm1_zm1[c - bounds__begc, j - 0])
                                             ct = ct.at[c - bounds__begc, j - 0].set(0.0)
                                             return (at, bt, ct)
 
-                                        def _false_83(_c):
+                                        def _false_84(_c):
                                             at, bt, ct = _c
                                             at = at.at[c - bounds__begc, j - 0].set(-(0.5 / dzj * dm1_zm1[c - bounds__begc, j - 0]))
                                             bt = bt.at[c - bounds__begc, j - 0].set(epsilon_t[c - bounds__begc, j - 1, s - 1] / dtime_ch4 + 0.5 / dzj * dm1_zm1[c - bounds__begc, j - 0])
                                             ct = ct.at[c - bounds__begc, j - 0].set(0.0)
                                             return (at, bt, ct)
-                                        at, bt, ct = lax.cond(jnp.logical_and(j == elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_83, _false_83, (at, bt, ct))
+                                        at, bt, ct = lax.cond(jnp.logical_and(j == elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_84, _false_84, (at, bt, ct))
                                         return (at, bt, ct)
-                                    at, bt, ct = lax.cond(j < elm_varpar__nlevsoi, _true_84, _false_84, (at, bt, ct))
+                                    at, bt, ct = lax.cond(j < elm_varpar__nlevsoi, _true_85, _false_85, (at, bt, ct))
                                     return (at, bt, ct)
-                                at, bt, ct = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_85, _false_85, (at, bt, ct))
+                                at, bt, ct = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_86, _false_86, (at, bt, ct))
                                 return (at, bt, ct)
-                            at, bt, ct = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc]), _true_86, _false_86, (at, bt, ct))
+                            at, bt, ct = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc]), _true_87, _false_87, (at, bt, ct))
                             return (at, bt, ct, rt)
-                        at, bt, ct, rt = lax.cond(j == 0, _true_87, _false_87, (at, bt, ct, rt))
+                        at, bt, ct, rt = lax.cond(j == 0, _true_88, _false_88, (at, bt, ct, rt))
                         return (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt)
 
-                    def _false_88(_c):
+                    def _false_89(_c):
                         c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _c
                         return (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt)
-                    c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = lax.cond(fc < num_methc + 1, _true_88, _false_88, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
+                    c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = lax.cond(fc < num_methc + 1, _true_89, _false_89, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
                     return (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt)
-                c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _f_fori(1, filter_methc.shape[0] + 1, _body_89, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
+                c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _f_fori(1, filter_methc.shape[0] + 1, _body_90, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
                 return (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt)
 
-            def _false_90(_c):
+            def _false_91(_c):
                 c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _c
                 return (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt)
-            c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = lax.cond(j < elm_varpar__nlevsoi + 1, _true_90, _false_90, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
+            c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = lax.cond(j < elm_varpar__nlevsoi + 1, _true_91, _false_91, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
             return (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt)
-        c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _f_fori(0, conc_ch4_rel_old.shape[1], _body_91, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
+        c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt = _f_fori(0, _f_pymax(conc_ch4_rel_old.shape[1], -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1], epsilon_t.shape[1] + 1), _body_92, (c, g, conc_ch4_rel_old, dzj, at, bt, ct, rt))
 
-        def _body_93(fc, _c):
+        def _body_94(fc, _c):
             c, jtop = _c
 
-            def _true_92(_c):
+            def _true_93(_c):
                 c, jtop = _c
                 c = filter_methc[fc - 1]
                 jtop = jtop.at[c - bounds__begc].set(0)
                 return (c, jtop)
 
-            def _false_92(_c):
+            def _false_93(_c):
                 c, jtop = _c
                 return (c, jtop)
-            c, jtop = lax.cond(fc < num_methc + 1, _true_92, _false_92, (c, jtop))
+            c, jtop = lax.cond(fc < num_methc + 1, _true_93, _false_93, (c, jtop))
             return (c, jtop)
-        c, jtop = _f_fori(1, filter_methc.shape[0] + 1, _body_93, (c, jtop))
+        c, jtop = _f_fori(1, filter_methc.shape[0] + 1, _body_94, (c, jtop))
 
-        def _true_125(_c):
+        def _true_126(_c):
             c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel = _c
 
-            def _body_101(j, _c):
+            def _body_102(j, _c):
                 c, source_old, epsilon_t_old, dzj, rt = _c
 
-                def _true_100(_c):
+                def _true_101(_c):
                     c, source_old, epsilon_t_old, dzj, rt = _c
 
-                    def _body_99(fc, _c):
+                    def _body_100(fc, _c):
                         c, source_old, epsilon_t_old, dzj, rt = _c
 
-                        def _true_98(_c):
+                        def _true_99(_c):
                             c, source_old, epsilon_t_old, dzj, rt = _c
                             c = filter_methc[fc - 1]
                             source_old = source_old.at[c - bounds__begc, j - 1, s - 1].set(source[c - bounds__begc, j - 1, s - 1])
                             epsilon_t_old = epsilon_t_old.at[c - bounds__begc, j - 1, s - 1].set(epsilon_t[c - bounds__begc, j - 1, s - 1])
                             dzj = col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
 
-                            def _true_97(_c):
+                            def _true_98(_c):
                                 rt, = _c
                                 rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_ch4_rel[c - bounds__begc, j - 0] + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j + 1 - 0] - conc_ch4_rel[c - bounds__begc, j - 0] * k_h_cc[c - bounds__begc, j - 0, s - 1]) - dm1_zm1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j - 0] - conc_ch4_rel[c - bounds__begc, j - 1 - 0])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                 return (rt,)
 
-                            def _false_97(_c):
+                            def _false_98(_c):
                                 rt, = _c
 
-                                def _true_96(_c):
+                                def _true_97(_c):
                                     rt, = _c
                                     rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_ch4_rel[c - bounds__begc, j - 0] + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j + 1 - 0] - conc_ch4_rel[c - bounds__begc, j - 0]) - dm1_zm1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j - 0] - conc_ch4_rel[c - bounds__begc, j - 1 - 0] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                     return (rt,)
 
-                                def _false_96(_c):
+                                def _false_97(_c):
                                     rt, = _c
 
-                                    def _true_95(_c):
+                                    def _true_96(_c):
                                         rt, = _c
                                         rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_ch4_rel[c - bounds__begc, j - 0] + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j + 1 - 0] - conc_ch4_rel[c - bounds__begc, j - 0]) - dm1_zm1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j - 0] - conc_ch4_rel[c - bounds__begc, j - 1 - 0])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                         return (rt,)
 
-                                    def _false_95(_c):
+                                    def _false_96(_c):
                                         rt, = _c
 
-                                        def _true_94(_c):
+                                        def _true_95(_c):
                                             rt, = _c
                                             rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_ch4_rel[c - bounds__begc, j - 0] + 0.5 / dzj * -(dm1_zm1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j - 0] - conc_ch4_rel[c - bounds__begc, j - 1 - 0] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                             return (rt,)
 
-                                        def _false_94(_c):
+                                        def _false_95(_c):
                                             rt, = _c
                                             rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_ch4_rel[c - bounds__begc, j - 0] + 0.5 / dzj * -(dm1_zm1[c - bounds__begc, j - 0] * (conc_ch4_rel[c - bounds__begc, j - 0] - conc_ch4_rel[c - bounds__begc, j - 1 - 0])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                             return (rt,)
-                                        rt, = lax.cond(jnp.logical_and(j == elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_94, _false_94, (rt,))
+                                        rt, = lax.cond(jnp.logical_and(j == elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_95, _false_95, (rt,))
                                         return (rt,)
-                                    rt, = lax.cond(j < elm_varpar__nlevsoi, _true_95, _false_95, (rt,))
+                                    rt, = lax.cond(j < elm_varpar__nlevsoi, _true_96, _false_96, (rt,))
                                     return (rt,)
-                                rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_96, _false_96, (rt,))
+                                rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_97, _false_97, (rt,))
                                 return (rt,)
-                            rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc]), _true_97, _false_97, (rt,))
+                            rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc]), _true_98, _false_98, (rt,))
                             epsilon_t_old = epsilon_t_old.at[c - bounds__begc, j - 1, s - 1].set(epsilon_t[c - bounds__begc, j - 1, s - 1])
                             source_old = source_old.at[c - bounds__begc, j - 1, s - 1].set(source[c - bounds__begc, j - 1, s - 1])
                             return (c, source_old, epsilon_t_old, dzj, rt)
 
-                        def _false_98(_c):
+                        def _false_99(_c):
                             c, source_old, epsilon_t_old, dzj, rt = _c
                             return (c, source_old, epsilon_t_old, dzj, rt)
-                        c, source_old, epsilon_t_old, dzj, rt = lax.cond(fc < num_methc + 1, _true_98, _false_98, (c, source_old, epsilon_t_old, dzj, rt))
+                        c, source_old, epsilon_t_old, dzj, rt = lax.cond(fc < num_methc + 1, _true_99, _false_99, (c, source_old, epsilon_t_old, dzj, rt))
                         return (c, source_old, epsilon_t_old, dzj, rt)
-                    c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, filter_methc.shape[0] + 1, _body_99, (c, source_old, epsilon_t_old, dzj, rt))
+                    c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, filter_methc.shape[0] + 1, _body_100, (c, source_old, epsilon_t_old, dzj, rt))
                     return (c, source_old, epsilon_t_old, dzj, rt)
 
-                def _false_100(_c):
+                def _false_101(_c):
                     c, source_old, epsilon_t_old, dzj, rt = _c
                     return (c, source_old, epsilon_t_old, dzj, rt)
-                c, source_old, epsilon_t_old, dzj, rt = lax.cond(j < elm_varpar__nlevsoi + 1, _true_100, _false_100, (c, source_old, epsilon_t_old, dzj, rt))
+                c, source_old, epsilon_t_old, dzj, rt = lax.cond(j < elm_varpar__nlevsoi + 1, _true_101, _false_101, (c, source_old, epsilon_t_old, dzj, rt))
                 return (c, source_old, epsilon_t_old, dzj, rt)
-            c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, source_old.shape[1] + 1, _body_101, (c, source_old, epsilon_t_old, dzj, rt))
+            c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, _f_pymax(source_old.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1], rt.shape[1]), _body_102, (c, source_old, epsilon_t_old, dzj, rt))
             _t1 = _tri_jax._tridiagonal_sr_flat_k_impl(0, elm_varpar__nlevsoi, jtop[bounds__begc - bounds__begc:], num_methc, filter_methc, at[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], bt[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], ct[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], rt[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], conc_ch4_rel[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, 0 - 0:elm_varpar__nlevsoi - 0 + 1], np_, bounds__begc, bounds__endc)
             conc_ch4_rel = conc_ch4_rel.at[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, 0 - 0:elm_varpar__nlevsoi - 0 + 1].set(_t1)
 
-            def _body_104(fc, _c):
+            def _body_105(fc, _c):
                 c, g, ch4_surf_diff, ch4_surf_ebul = _c
 
-                def _true_103(_c):
+                def _true_104(_c):
                     c, g, ch4_surf_diff, ch4_surf_ebul = _c
                     c = filter_methc[fc - 1]
                     g = col_pp__gridcell[c - 1]
 
-                    def _true_102(_c):
+                    def _true_103(_c):
                         ch4_surf_diff, ch4_surf_ebul = _c
                         ch4_surf_diff = ch4_surf_diff.at[c - 1].set(dm1_zm1[c - bounds__begc, 1 - 0] * ((conc_ch4_rel[c - bounds__begc, 1 - 0] + conc_ch4_rel_old[c - bounds__begc, 1 - 0]) / F_2P - ch4_vars__c_atm_grc[g - 1, s - 1]))
                         ch4_surf_ebul = ch4_surf_ebul.at[c - 1].set(0.0)
                         return (ch4_surf_diff, ch4_surf_ebul)
 
-                    def _false_102(_c):
+                    def _false_103(_c):
                         ch4_surf_diff, ch4_surf_ebul = _c
                         ch4_surf_diff = ch4_surf_diff.at[c - 1].set(dm1_zm1[c - bounds__begc, 1 - 0] * ((conc_ch4_rel[c - bounds__begc, 1 - 0] + conc_ch4_rel_old[c - bounds__begc, 1 - 0]) / F_2P - ch4_vars__c_atm_grc[g - 1, s - 1] * k_h_cc[c - bounds__begc, 0 - 0, s - 1]))
                         ch4_surf_ebul = ch4_surf_ebul.at[c - 1].set(ch4_ebul_total[c - 1])
                         return (ch4_surf_diff, ch4_surf_ebul)
-                    ch4_surf_diff, ch4_surf_ebul = lax.cond(jwt[c - bounds__begc] != 0, _true_102, _false_102, (ch4_surf_diff, ch4_surf_ebul))
+                    ch4_surf_diff, ch4_surf_ebul = lax.cond(jwt[c - bounds__begc] != 0, _true_103, _false_103, (ch4_surf_diff, ch4_surf_ebul))
                     return (c, g, ch4_surf_diff, ch4_surf_ebul)
 
-                def _false_103(_c):
+                def _false_104(_c):
                     c, g, ch4_surf_diff, ch4_surf_ebul = _c
                     return (c, g, ch4_surf_diff, ch4_surf_ebul)
-                c, g, ch4_surf_diff, ch4_surf_ebul = lax.cond(fc < num_methc + 1, _true_103, _false_103, (c, g, ch4_surf_diff, ch4_surf_ebul))
+                c, g, ch4_surf_diff, ch4_surf_ebul = lax.cond(fc < num_methc + 1, _true_104, _false_104, (c, g, ch4_surf_diff, ch4_surf_ebul))
                 return (c, g, ch4_surf_diff, ch4_surf_ebul)
-            c, g, ch4_surf_diff, ch4_surf_ebul = _f_fori(1, filter_methc.shape[0] + 1, _body_104, (c, g, ch4_surf_diff, ch4_surf_ebul))
+            c, g, ch4_surf_diff, ch4_surf_ebul = _f_fori(1, filter_methc.shape[0] + 1, _body_105, (c, g, ch4_surf_diff, ch4_surf_ebul))
 
-            def _body_111(j, _c):
+            def _body_112(j, _c):
                 c, deficit, g, conc_ch4_rel, ch4_surf_diff = _c
 
-                def _true_110(_c):
+                def _true_111(_c):
                     c, deficit, g, conc_ch4_rel, ch4_surf_diff = _c
 
-                    def _body_109(fc, _c):
+                    def _body_110(fc, _c):
                         c, deficit, g, conc_ch4_rel, ch4_surf_diff = _c
 
-                        def _true_108(_c):
+                        def _true_109(_c):
                             c, deficit, g, conc_ch4_rel, ch4_surf_diff = _c
                             c = filter_methc[fc - 1]
 
-                            def _true_107(_c):
+                            def _true_108(_c):
                                 deficit, g, conc_ch4_rel, ch4_surf_diff = _c
                                 deficit = -(conc_ch4_rel[c - bounds__begc, j - 0] * epsilon_t[c - bounds__begc, j - 1, 0] * col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)])
 
-                                def _true_106(_c):
+                                def _true_107(_c):
                                     g, = _c
 
-                                    def _true_105(_c):
+                                    def _true_106(_c):
                                         g, = _c
                                         pass
                                         g = col_pp__gridcell[c - 1]
@@ -3624,135 +3633,135 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
                                         pass
                                         return (g,)
 
-                                    def _false_105(_c):
+                                    def _false_106(_c):
                                         g, = _c
                                         return (g,)
-                                    g, = lax.cond(deficit > F_1PEM2, _true_105, _false_105, (g,))
+                                    g, = lax.cond(deficit > F_1PEM2, _true_106, _false_106, (g,))
                                     return (g,)
 
-                                def _false_106(_c):
+                                def _false_107(_c):
                                     g, = _c
                                     return (g,)
-                                g, = lax.cond(deficit > F_1PEM3 * ch4paramsinst__scale_factor_gasdiff, _true_106, _false_106, (g,))
+                                g, = lax.cond(deficit > F_1PEM3 * ch4paramsinst__scale_factor_gasdiff, _true_107, _false_107, (g,))
                                 conc_ch4_rel = conc_ch4_rel.at[c - bounds__begc, j - 0].set(0.0)
                                 ch4_surf_diff = ch4_surf_diff.at[c - 1].set(ch4_surf_diff[c - 1] - deficit / dtime_ch4)
                                 return (deficit, g, conc_ch4_rel, ch4_surf_diff)
 
-                            def _false_107(_c):
+                            def _false_108(_c):
                                 deficit, g, conc_ch4_rel, ch4_surf_diff = _c
                                 return (deficit, g, conc_ch4_rel, ch4_surf_diff)
-                            deficit, g, conc_ch4_rel, ch4_surf_diff = lax.cond(conc_ch4_rel[c - bounds__begc, j - 0] < 0.0, _true_107, _false_107, (deficit, g, conc_ch4_rel, ch4_surf_diff))
+                            deficit, g, conc_ch4_rel, ch4_surf_diff = lax.cond(conc_ch4_rel[c - bounds__begc, j - 0] < 0.0, _true_108, _false_108, (deficit, g, conc_ch4_rel, ch4_surf_diff))
                             return (c, deficit, g, conc_ch4_rel, ch4_surf_diff)
 
-                        def _false_108(_c):
+                        def _false_109(_c):
                             c, deficit, g, conc_ch4_rel, ch4_surf_diff = _c
                             return (c, deficit, g, conc_ch4_rel, ch4_surf_diff)
-                        c, deficit, g, conc_ch4_rel, ch4_surf_diff = lax.cond(fc < num_methc + 1, _true_108, _false_108, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
+                        c, deficit, g, conc_ch4_rel, ch4_surf_diff = lax.cond(fc < num_methc + 1, _true_109, _false_109, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
                         return (c, deficit, g, conc_ch4_rel, ch4_surf_diff)
-                    c, deficit, g, conc_ch4_rel, ch4_surf_diff = _f_fori(1, filter_methc.shape[0] + 1, _body_109, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
+                    c, deficit, g, conc_ch4_rel, ch4_surf_diff = _f_fori(1, filter_methc.shape[0] + 1, _body_110, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
                     return (c, deficit, g, conc_ch4_rel, ch4_surf_diff)
 
-                def _false_110(_c):
+                def _false_111(_c):
                     c, deficit, g, conc_ch4_rel, ch4_surf_diff = _c
                     return (c, deficit, g, conc_ch4_rel, ch4_surf_diff)
-                c, deficit, g, conc_ch4_rel, ch4_surf_diff = lax.cond(j < elm_varpar__nlevsoi + 1, _true_110, _false_110, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
+                c, deficit, g, conc_ch4_rel, ch4_surf_diff = lax.cond(j < elm_varpar__nlevsoi + 1, _true_111, _false_111, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
                 return (c, deficit, g, conc_ch4_rel, ch4_surf_diff)
-            c, deficit, g, conc_ch4_rel, ch4_surf_diff = _f_fori(1, conc_ch4_rel.shape[1], _body_111, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
+            c, deficit, g, conc_ch4_rel, ch4_surf_diff = _f_fori(1, _f_pymax(conc_ch4_rel.shape[1], epsilon_t.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_112, (c, deficit, g, conc_ch4_rel, ch4_surf_diff))
             return (c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel)
 
-        def _false_125(_c):
+        def _false_126(_c):
             c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel = _c
 
-            def _true_124(_c):
+            def _true_125(_c):
                 c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g = _c
 
-                def _body_119(j, _c):
+                def _body_120(j, _c):
                     c, source_old, epsilon_t_old, dzj, rt = _c
 
-                    def _true_118(_c):
+                    def _true_119(_c):
                         c, source_old, epsilon_t_old, dzj, rt = _c
 
-                        def _body_117(fc, _c):
+                        def _body_118(fc, _c):
                             c, source_old, epsilon_t_old, dzj, rt = _c
 
-                            def _true_116(_c):
+                            def _true_117(_c):
                                 c, source_old, epsilon_t_old, dzj, rt = _c
                                 c = filter_methc[fc - 1]
                                 source_old = source_old.at[c - bounds__begc, j - 1, s - 1].set(source[c - bounds__begc, j - 1, s - 1])
                                 epsilon_t_old = epsilon_t_old.at[c - bounds__begc, j - 1, s - 1].set(epsilon_t[c - bounds__begc, j - 1, s - 1])
                                 dzj = col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)]
 
-                                def _true_115(_c):
+                                def _true_116(_c):
                                     rt, = _c
                                     rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_o2_rel[c - bounds__begc, j - 0] + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j + 1 - 0] - conc_o2_rel[c - bounds__begc, j - 0] * k_h_cc[c - bounds__begc, j - 0, s - 1]) - dm1_zm1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j - 0] - conc_o2_rel[c - bounds__begc, j - 1 - 0])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                     return (rt,)
 
-                                def _false_115(_c):
+                                def _false_116(_c):
                                     rt, = _c
 
-                                    def _true_114(_c):
+                                    def _true_115(_c):
                                         rt, = _c
                                         rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_o2_rel[c - bounds__begc, j - 0] + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j + 1 - 0] - conc_o2_rel[c - bounds__begc, j - 0]) - dm1_zm1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j - 0] - conc_o2_rel[c - bounds__begc, j - 1 - 0] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                         return (rt,)
 
-                                    def _false_114(_c):
+                                    def _false_115(_c):
                                         rt, = _c
 
-                                        def _true_113(_c):
+                                        def _true_114(_c):
                                             rt, = _c
                                             rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_o2_rel[c - bounds__begc, j - 0] + 0.5 / dzj * (dp1_zp1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j + 1 - 0] - conc_o2_rel[c - bounds__begc, j - 0]) - dm1_zm1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j - 0] - conc_o2_rel[c - bounds__begc, j - 1 - 0])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                             return (rt,)
 
-                                        def _false_113(_c):
+                                        def _false_114(_c):
                                             rt, = _c
 
-                                            def _true_112(_c):
+                                            def _true_113(_c):
                                                 rt, = _c
                                                 rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_o2_rel[c - bounds__begc, j - 0] + 0.5 / dzj * -(dm1_zm1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j - 0] - conc_o2_rel[c - bounds__begc, j - 1 - 0] * k_h_cc[c - bounds__begc, j - 1 - 0, s - 1])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                                 return (rt,)
 
-                                            def _false_112(_c):
+                                            def _false_113(_c):
                                                 rt, = _c
                                                 rt = rt.at[c - bounds__begc, j - 0].set(epsilon_t_old[c - bounds__begc, j - 1, s - 1] / dtime_ch4 * conc_o2_rel[c - bounds__begc, j - 0] + 0.5 / dzj * -(dm1_zm1[c - bounds__begc, j - 0] * (conc_o2_rel[c - bounds__begc, j - 0] - conc_o2_rel[c - bounds__begc, j - 1 - 0])) + 0.5 * (source[c - bounds__begc, j - 1, s - 1] + source_old[c - bounds__begc, j - 1, s - 1]))
                                                 return (rt,)
-                                            rt, = lax.cond(jnp.logical_and(j == elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_112, _false_112, (rt,))
+                                            rt, = lax.cond(jnp.logical_and(j == elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_113, _false_113, (rt,))
                                             return (rt,)
-                                        rt, = lax.cond(j < elm_varpar__nlevsoi, _true_113, _false_113, (rt,))
+                                        rt, = lax.cond(j < elm_varpar__nlevsoi, _true_114, _false_114, (rt,))
                                         return (rt,)
-                                    rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_114, _false_114, (rt,))
+                                    rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc] + 1), _true_115, _false_115, (rt,))
                                     return (rt,)
-                                rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc]), _true_115, _false_115, (rt,))
+                                rt, = lax.cond(jnp.logical_and(j < elm_varpar__nlevsoi, j == jwt[c - bounds__begc]), _true_116, _false_116, (rt,))
                                 epsilon_t_old = epsilon_t_old.at[c - bounds__begc, j - 1, s - 1].set(epsilon_t[c - bounds__begc, j - 1, s - 1])
                                 source_old = source_old.at[c - bounds__begc, j - 1, s - 1].set(source[c - bounds__begc, j - 1, s - 1])
                                 return (c, source_old, epsilon_t_old, dzj, rt)
 
-                            def _false_116(_c):
+                            def _false_117(_c):
                                 c, source_old, epsilon_t_old, dzj, rt = _c
                                 return (c, source_old, epsilon_t_old, dzj, rt)
-                            c, source_old, epsilon_t_old, dzj, rt = lax.cond(fc < num_methc + 1, _true_116, _false_116, (c, source_old, epsilon_t_old, dzj, rt))
+                            c, source_old, epsilon_t_old, dzj, rt = lax.cond(fc < num_methc + 1, _true_117, _false_117, (c, source_old, epsilon_t_old, dzj, rt))
                             return (c, source_old, epsilon_t_old, dzj, rt)
-                        c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, filter_methc.shape[0] + 1, _body_117, (c, source_old, epsilon_t_old, dzj, rt))
+                        c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, filter_methc.shape[0] + 1, _body_118, (c, source_old, epsilon_t_old, dzj, rt))
                         return (c, source_old, epsilon_t_old, dzj, rt)
 
-                    def _false_118(_c):
+                    def _false_119(_c):
                         c, source_old, epsilon_t_old, dzj, rt = _c
                         return (c, source_old, epsilon_t_old, dzj, rt)
-                    c, source_old, epsilon_t_old, dzj, rt = lax.cond(j < elm_varpar__nlevsoi + 1, _true_118, _false_118, (c, source_old, epsilon_t_old, dzj, rt))
+                    c, source_old, epsilon_t_old, dzj, rt = lax.cond(j < elm_varpar__nlevsoi + 1, _true_119, _false_119, (c, source_old, epsilon_t_old, dzj, rt))
                     return (c, source_old, epsilon_t_old, dzj, rt)
-                c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, source_old.shape[1] + 1, _body_119, (c, source_old, epsilon_t_old, dzj, rt))
+                c, source_old, epsilon_t_old, dzj, rt = _f_fori(1, _f_pymax(source_old.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1], rt.shape[1]), _body_120, (c, source_old, epsilon_t_old, dzj, rt))
                 _t2 = _tri_jax._tridiagonal_sr_flat_k_impl(0, elm_varpar__nlevsoi, jtop[bounds__begc - bounds__begc:], num_methc, filter_methc, at[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], bt[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], ct[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], rt[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, :], conc_o2_rel[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, 0 - 0:elm_varpar__nlevsoi - 0 + 1], np_, bounds__begc, bounds__endc)
                 conc_o2_rel = conc_o2_rel.at[bounds__begc - bounds__begc:bounds__endc - bounds__begc + 1, 0 - 0:elm_varpar__nlevsoi - 0 + 1].set(_t2)
 
-                def _body_123(j, _c):
+                def _body_124(j, _c):
                     c, g, conc_o2_rel = _c
 
-                    def _true_122(_c):
+                    def _true_123(_c):
                         c, g, conc_o2_rel = _c
 
-                        def _body_121(fc, _c):
+                        def _body_122(fc, _c):
                             c, g, conc_o2_rel = _c
 
-                            def _true_120(_c):
+                            def _true_121(_c):
                                 c, g, conc_o2_rel = _c
                                 c = filter_methc[fc - 1]
                                 g = col_pp__gridcell[c - 1]
@@ -3760,133 +3769,133 @@ def _ch4_tran_flat_k_impl(num_methc, filter_methc, jwt, dtime_ch4, sat, lake, dt
                                 conc_o2_rel = conc_o2_rel.at[c - bounds__begc, j - 0].set(_f_min(conc_o2_rel[c - bounds__begc, j - 0], ch4_vars__c_atm_grc[g - 1, 1] / epsilon_t[c - bounds__begc, j - 1, 1]))
                                 return (c, g, conc_o2_rel)
 
-                            def _false_120(_c):
+                            def _false_121(_c):
                                 c, g, conc_o2_rel = _c
                                 return (c, g, conc_o2_rel)
-                            c, g, conc_o2_rel = lax.cond(fc < num_methc + 1, _true_120, _false_120, (c, g, conc_o2_rel))
+                            c, g, conc_o2_rel = lax.cond(fc < num_methc + 1, _true_121, _false_121, (c, g, conc_o2_rel))
                             return (c, g, conc_o2_rel)
-                        c, g, conc_o2_rel = _f_fori(1, filter_methc.shape[0] + 1, _body_121, (c, g, conc_o2_rel))
+                        c, g, conc_o2_rel = _f_fori(1, filter_methc.shape[0] + 1, _body_122, (c, g, conc_o2_rel))
                         return (c, g, conc_o2_rel)
 
-                    def _false_122(_c):
+                    def _false_123(_c):
                         c, g, conc_o2_rel = _c
                         return (c, g, conc_o2_rel)
-                    c, g, conc_o2_rel = lax.cond(j < elm_varpar__nlevsoi + 1, _true_122, _false_122, (c, g, conc_o2_rel))
+                    c, g, conc_o2_rel = lax.cond(j < elm_varpar__nlevsoi + 1, _true_123, _false_123, (c, g, conc_o2_rel))
                     return (c, g, conc_o2_rel)
-                c, g, conc_o2_rel = _f_fori(1, conc_o2_rel.shape[1], _body_123, (c, g, conc_o2_rel))
+                c, g, conc_o2_rel = _f_fori(1, _f_pymax(conc_o2_rel.shape[1], epsilon_t.shape[1] + 1), _body_124, (c, g, conc_o2_rel))
                 return (c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g)
 
-            def _false_124(_c):
+            def _false_125(_c):
                 c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g = _c
                 return (c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g)
-            c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g = lax.cond(s == 2, _true_124, _false_124, (c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g))
+            c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g = lax.cond(s == 2, _true_125, _false_125, (c, source_old, epsilon_t_old, dzj, rt, conc_o2_rel, g))
             return (c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel)
-        c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel = lax.cond(s == 1, _true_125, _false_125, (c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel))
+        c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel = lax.cond(s == 1, _true_126, _false_126, (c, source_old, epsilon_t_old, dzj, rt, conc_ch4_rel, g, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel))
         return (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond, g, om_frac, diffus, dm1_zm1, dp1_zp1, conc_ch4_rel_old, dzj, at, bt, ct, rt, jtop, source_old, epsilon_t_old, conc_ch4_rel, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel)
-    c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond, g, om_frac, diffus, dm1_zm1, dp1_zp1, conc_ch4_rel_old, dzj, at, bt, ct, rt, jtop, source_old, epsilon_t_old, conc_ch4_rel, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel = _f_fori(1, 2 + 1, _body_126, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond, g, om_frac, diffus, dm1_zm1, dp1_zp1, conc_ch4_rel_old, dzj, at, bt, ct, rt, jtop, source_old, epsilon_t_old, conc_ch4_rel, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel))
+    c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond, g, om_frac, diffus, dm1_zm1, dp1_zp1, conc_ch4_rel_old, dzj, at, bt, ct, rt, jtop, source_old, epsilon_t_old, conc_ch4_rel, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel = _f_fori(1, 2 + 1, _body_127, (c, ch4_vars__grnd_ch4_cond_col, snowres, t_soisno_c, icefrac, waterfrac, airfrac, f_a, eps, snowdiff, pondres, ponddiff, pondz, spec_grnd_cond, g, om_frac, diffus, dm1_zm1, dp1_zp1, conc_ch4_rel_old, dzj, at, bt, ct, rt, jtop, source_old, epsilon_t_old, conc_ch4_rel, ch4_surf_diff, ch4_surf_ebul, deficit, conc_o2_rel))
 
-    def _body_130(j, _c):
+    def _body_131(j, _c):
         c, conc_ch4, conc_o2 = _c
 
-        def _true_129(_c):
+        def _true_130(_c):
             c, conc_ch4, conc_o2 = _c
 
-            def _body_128(fc, _c):
+            def _body_129(fc, _c):
                 c, conc_ch4, conc_o2 = _c
 
-                def _true_127(_c):
+                def _true_128(_c):
                     c, conc_ch4, conc_o2 = _c
                     c = filter_methc[fc - 1]
                     conc_ch4 = conc_ch4.at[c - 1, j - 1].set(conc_ch4_rel[c - bounds__begc, j - 0] * epsilon_t[c - bounds__begc, j - 1, 0])
                     conc_o2 = conc_o2.at[c - 1, j - 1].set(conc_o2_rel[c - bounds__begc, j - 0] * epsilon_t[c - bounds__begc, j - 1, 1])
                     return (c, conc_ch4, conc_o2)
 
-                def _false_127(_c):
+                def _false_128(_c):
                     c, conc_ch4, conc_o2 = _c
                     return (c, conc_ch4, conc_o2)
-                c, conc_ch4, conc_o2 = lax.cond(fc < num_methc + 1, _true_127, _false_127, (c, conc_ch4, conc_o2))
+                c, conc_ch4, conc_o2 = lax.cond(fc < num_methc + 1, _true_128, _false_128, (c, conc_ch4, conc_o2))
                 return (c, conc_ch4, conc_o2)
-            c, conc_ch4, conc_o2 = _f_fori(1, filter_methc.shape[0] + 1, _body_128, (c, conc_ch4, conc_o2))
+            c, conc_ch4, conc_o2 = _f_fori(1, filter_methc.shape[0] + 1, _body_129, (c, conc_ch4, conc_o2))
             return (c, conc_ch4, conc_o2)
 
-        def _false_129(_c):
+        def _false_130(_c):
             c, conc_ch4, conc_o2 = _c
             return (c, conc_ch4, conc_o2)
-        c, conc_ch4, conc_o2 = lax.cond(j < elm_varpar__nlevsoi + 1, _true_129, _false_129, (c, conc_ch4, conc_o2))
+        c, conc_ch4, conc_o2 = lax.cond(j < elm_varpar__nlevsoi + 1, _true_130, _false_130, (c, conc_ch4, conc_o2))
         return (c, conc_ch4, conc_o2)
-    c, conc_ch4, conc_o2 = _f_fori(1, conc_ch4.shape[1] + 1, _body_130, (c, conc_ch4, conc_o2))
+    c, conc_ch4, conc_o2 = _f_fori(1, _f_pymax(conc_ch4.shape[1] + 1, conc_ch4_rel.shape[1]), _body_131, (c, conc_ch4, conc_o2))
 
-    def _body_135(j, _c):
+    def _body_136(j, _c):
         c, errch4 = _c
 
-        def _true_134(_c):
+        def _true_135(_c):
             c, errch4 = _c
 
-            def _body_133(fc, _c):
+            def _body_134(fc, _c):
                 c, errch4 = _c
 
-                def _true_132(_c):
+                def _true_133(_c):
                     c, errch4 = _c
                     c = filter_methc[fc - 1]
 
-                    def _true_131(_c):
+                    def _true_132(_c):
                         errch4, = _c
                         errch4 = errch4.at[c - bounds__begc].set(0.0)
                         return (errch4,)
 
-                    def _false_131(_c):
+                    def _false_132(_c):
                         errch4, = _c
                         return (errch4,)
-                    errch4, = lax.cond(j == 1, _true_131, _false_131, (errch4,))
+                    errch4, = lax.cond(j == 1, _true_132, _false_132, (errch4,))
                     errch4 = errch4.at[c - bounds__begc].set(errch4[c - bounds__begc] + (conc_ch4[c - 1, j - 1] - conc_ch4_bef[c - bounds__begc, j - 1]) * col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)])
                     errch4 = errch4.at[c - bounds__begc].set(errch4[c - bounds__begc] - ch4_prod_depth[c - 1, j - 1] * col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] * dtime)
                     errch4 = errch4.at[c - bounds__begc].set(errch4[c - bounds__begc] + ch4_oxid_depth[c - 1, j - 1] * col_pp__dz[c - 1, j - (-elm_varpar__nlevsno + 1)] * dtime)
                     return (c, errch4)
 
-                def _false_132(_c):
+                def _false_133(_c):
                     c, errch4 = _c
                     return (c, errch4)
-                c, errch4 = lax.cond(fc < num_methc + 1, _true_132, _false_132, (c, errch4))
+                c, errch4 = lax.cond(fc < num_methc + 1, _true_133, _false_133, (c, errch4))
                 return (c, errch4)
-            c, errch4 = _f_fori(1, filter_methc.shape[0] + 1, _body_133, (c, errch4))
+            c, errch4 = _f_fori(1, filter_methc.shape[0] + 1, _body_134, (c, errch4))
             return (c, errch4)
 
-        def _false_134(_c):
+        def _false_135(_c):
             c, errch4 = _c
             return (c, errch4)
-        c, errch4 = lax.cond(j < elm_varpar__nlevsoi + 1, _true_134, _false_134, (c, errch4))
+        c, errch4 = lax.cond(j < elm_varpar__nlevsoi + 1, _true_135, _false_135, (c, errch4))
         return (c, errch4)
-    c, errch4 = _f_fori(1, conc_ch4.shape[1] + 1, _body_135, (c, errch4))
+    c, errch4 = _f_fori(1, _f_pymax(conc_ch4.shape[1] + 1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1]), _body_136, (c, errch4))
 
-    def _body_138(fc, _c):
+    def _body_139(fc, _c):
         c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g = _c
 
-        def _true_137(_c):
+        def _true_138(_c):
             c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g = _c
             c = filter_methc[fc - 1]
             ch4_vars__grnd_ch4_cond_col = ch4_vars__grnd_ch4_cond_col.at[c - 1].set(spec_grnd_cond[c - bounds__begc, 0])
             errch4 = errch4.at[c - bounds__begc].set(errch4[c - bounds__begc] + (ch4_surf_aere[c - 1] + ch4_surf_ebul[c - 1] + ch4_surf_diff[c - 1]) * dtime)
 
-            def _true_136(_c):
+            def _true_137(_c):
                 ch4_surf_diff, g = _c
                 ch4_surf_diff = ch4_surf_diff.at[c - 1].set(ch4_surf_diff[c - 1] - errch4[c - bounds__begc] / dtime)
                 return (ch4_surf_diff, g)
 
-            def _false_136(_c):
+            def _false_137(_c):
                 ch4_surf_diff, g = _c
                 pass
                 g = col_pp__gridcell[c - 1]
                 pass
                 return (ch4_surf_diff, g)
-            ch4_surf_diff, g = lax.cond(abs(errch4[c - bounds__begc]) < F_1PEM8, _true_136, _false_136, (ch4_surf_diff, g))
+            ch4_surf_diff, g = lax.cond(abs(errch4[c - bounds__begc]) < F_1PEM8, _true_137, _false_137, (ch4_surf_diff, g))
             return (c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g)
 
-        def _false_137(_c):
+        def _false_138(_c):
             c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g = _c
             return (c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g)
-        c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g = lax.cond(fc < num_methc + 1, _true_137, _false_137, (c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g))
+        c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g = lax.cond(fc < num_methc + 1, _true_138, _false_138, (c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g))
         return (c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g)
-    c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g = _f_fori(1, filter_methc.shape[0] + 1, _body_138, (c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g))
+    c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g = _f_fori(1, filter_methc.shape[0] + 1, _body_139, (c, ch4_vars__grnd_ch4_cond_col, errch4, ch4_surf_diff, g))
     ch4_vars__ch4_oxid_depth_unsat_col = jnp.where(sat == 0, ch4_oxid_depth, ch4_vars__ch4_oxid_depth_unsat_col)
     ch4_vars__ch4_oxid_depth_sat_col = jnp.where(jnp.logical_not(sat == 0), ch4_oxid_depth, ch4_vars__ch4_oxid_depth_sat_col)
     ch4_vars__ch4_aere_depth_unsat_col = jnp.where(sat == 0, ch4_aere_depth, ch4_vars__ch4_aere_depth_unsat_col)
@@ -4373,9 +4382,6 @@ ch4_annualupdate = _host.ch4_annualupdate
 
 
 readch4params_flat = _host.readch4params_flat
-
-
-ch4_flat = _host.ch4_flat
 
 
 _JAX_KERNELS = ['ch4_aere_flat', 'ch4_annualupdate_flat', 'ch4_ebul_flat', 'ch4_oxid_flat', 'ch4_prod_flat', 'ch4_tran_flat', 'get_jwt_flat', 'siteoxaere']

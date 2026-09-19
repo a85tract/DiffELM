@@ -137,3 +137,9 @@ shr_const_vsmow_t = SHR_CONST_VSMOW_T
 shr_const_vsmow_h = SHR_CONST_VSMOW_H
 shr_const_rstd_h2odev = SHR_CONST_RSTD_H2ODEV
 
+def __getattr__(name):
+    raise AttributeError(
+        f'shr_const_mod.{name}: not carried by this stand-in -- a stub module answers '
+        'only its resolved constants, the framework table, and the recorded '
+        'argument-less functions of the plan (RecastEngine #96)'
+    )

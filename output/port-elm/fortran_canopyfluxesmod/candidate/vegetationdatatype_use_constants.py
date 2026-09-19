@@ -8,5 +8,7 @@ SHR_CONST_PDB = np.float64('0.0112372')  # shr_const_mod.f90:40
 NLEVCAN = 1  # elm_varpar.f90:45
 SPVAL = np.float64('1.e36')  # elm_varcon.f90:86
 ISPVAL = (-9999)  # elm_varcon.f90:87
+ISTSOIL = 1  # landunit_varcon.f90:23
+ISTCROP = 2  # landunit_varcon.f90:24
 SHR_CONST_CDAY = np.float64('86400.0')  # shr_const_mod.f90:19
 SHR_CONST_TKFRZ = np.float64('273.15')  # shr_const_mod.f90:43

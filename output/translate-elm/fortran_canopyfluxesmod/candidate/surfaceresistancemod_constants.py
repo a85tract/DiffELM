@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from surfaceresistancemod_use_constants import *  # noqa: F401,F403 (use-imported params: 7)
+
 # ----- module-level parameters
 LEEPIELKE_1992 = np.int32(0)  # SurfaceResistanceMod.f90:26 (INTEGER)
 

@@ -95,7 +95,7 @@ def _initsoilparvic_flat_k_impl(c, claycol, sandcol, om_fraccol, np_, soilhydrol
                 return (sandvic, clayvic, om_fracvic, temp_sum_frac)
             sandvic, clayvic, om_fracvic, temp_sum_frac = lax.cond(j < elm_varpar__nlevsoi + 1, _true_1, _false_1, (sandvic, clayvic, om_fracvic, temp_sum_frac))
             return (sandvic, clayvic, om_fracvic, temp_sum_frac)
-        sandvic, clayvic, om_fracvic, temp_sum_frac = _f_fori(1, soilhydrology_vars__vic_elm_fract_col.shape[2] + 1, _body_2, (sandvic, clayvic, om_fracvic, temp_sum_frac))
+        sandvic, clayvic, om_fracvic, temp_sum_frac = _f_fori(1, sandcol.shape[1] + 1, _body_2, (sandvic, clayvic, om_fracvic, temp_sum_frac))
         sandvic = sandvic.at[i - 1].set(sandvic[i - 1] / temp_sum_frac)
         clayvic = clayvic.at[i - 1].set(clayvic[i - 1] / temp_sum_frac)
         om_fracvic = om_fracvic.at[i - 1].set(om_fracvic[i - 1] / temp_sum_frac)
@@ -246,7 +246,7 @@ def _initelmvicmap_flat_k_impl(c, np_, col_pp__dz, col_pp__z, col_pp__zi, soilhy
                 return (temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac)
             temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac = lax.cond(j < elm_varpar__nlevsoi + 1, _true_7, _false_7, (temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac))
             return (temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac)
-        temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac = _f_fori(1, soilhydrology_vars__vic_elm_fract_col.shape[2] + 1, _body_8, (temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac))
+        temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac = _f_fori(1, -elm_varpar__nlevsno + 1 + col_pp__dz.shape[1], _body_8, (temp, soilhydrology_vars__vic_elm_fract_col, zsum, sum_frac))
         lsum = lsum + deltal[i - 1]
         return (zsum, sum_frac, temp, soilhydrology_vars__vic_elm_fract_col, lsum)
     zsum, sum_frac, temp, soilhydrology_vars__vic_elm_fract_col, lsum = _f_fori(1, NLAYER + 1, _body_9, (zsum, sum_frac, temp, soilhydrology_vars__vic_elm_fract_col, lsum))

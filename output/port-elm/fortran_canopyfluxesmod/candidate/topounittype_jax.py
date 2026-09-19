@@ -22,7 +22,6 @@ import topounittype_numpy as _host
 _DEVICE = str(jax.devices()[0])
 
 from topounittype_use_constants import *  # noqa: F401,F403
-import landunit_varcon_numpy as _lan
 
 _SIGNATURES = {'init_top_pp': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(TOPOUNIT_PHYSICAL_PROPERTIES))', 'intent': 'UNKNOWN', 'optional': False}, {'name': 'begt', 'dtype': 'int32', 'intent': 'IN', 'optional': False}, {'name': 'endt', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'clean_top_pp': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'this', 'dtype': 'UNKNOWN(CLASS(TOPOUNIT_PHYSICAL_PROPERTIES))', 'intent': 'UNKNOWN', 'optional': False}], 'result': None, 'result_dtype': None}}
 

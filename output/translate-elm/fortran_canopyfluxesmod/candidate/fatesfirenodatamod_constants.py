@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from fatesfirenodatamod_use_constants import *  # noqa: F401,F403 (use-imported params: 1)
+
 # ----- module-level parameters
 SOURCEFILE = '/Users/yueqichen/agent/e3sm/E3SM/components/elm/src/biogeochem/FATESFireNoDataMod.F90'  # FATESFireNoDataMod.f90:42 (CHARACTER)
 

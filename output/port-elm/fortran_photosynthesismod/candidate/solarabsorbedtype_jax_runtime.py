@@ -44,6 +44,8 @@ __all__ = [
     "_f_buffer",
     "_f_cfold",
     "_f_concrete",
+    "_f_dgbsv",
+    "_f_dgesv",
     "_f_dim",
     "_f_ecall",
     "_f_epsilon",
@@ -89,6 +91,7 @@ __all__ = [
     "_f_vsum",
     "_f_while",
     "_f_window",
+    "_f_window_shift",
     "_fstr_eq",
     "jax",
     "jnp",
@@ -382,11 +385,42 @@ def _f_ecall(fn, *args, **kw):
     return jax.tree_util.tree_map(lambda o: o.reshape(shape), outs)
 
 
+@jax.custom_jvp
+def _sqrt_real(x):
+    return jnp.sqrt(x)
+
+
+@_sqrt_real.defjvp
+def _sqrt_real_jvp(primals, tangents):
+    """d sqrt(x) = dx / (2 sqrt(x)) where x > 0, and 0 at x == 0.
+
+    jnp.sqrt's own rule gives inf at 0, and inf times the zero tangent that
+    a quantity vanishing quadratically carries is nan: ELM's co-limitation
+    quadratic reaches sqrt(b*b - 4ac) with b = c = 0 exactly whenever both
+    rates are zero (ci below the compensation point during the ci iteration,
+    seen at US-Blo under drought), the value is right, and every derivative
+    through it was nan. The one-sided derivative there is finite -- the
+    discriminant is quadratic in the vanishing rates -- but first-order AD
+    cannot see it, and the root the solver then picks changes branch at
+    the same point, so no local rule reproduces a finite difference. Zero
+    is the subgradient at the kink, as jnp.abs and relu choose at theirs;
+    it keeps the chain finite and the value untouched. Linear in the
+    tangent, so reverse mode transposes it."""
+    (x,), (t,) = primals, tangents
+    y = jnp.sqrt(x)
+    safe = jnp.where(x > 0, y, jnp.ones_like(y))
+    return y, jnp.where(x > 0, t / (2.0 * safe), jnp.zeros_like(y))
+
+
 def _f_sqrt(x):
     """Fortran SQRT: a NaN for a negative real, not an exception, and the
     correctly rounded root otherwise -- what the NumPy shim does with
-    math.sqrt, and what jnp.sqrt does by itself."""
-    return jnp.sqrt(x)
+    math.sqrt, and what jnp.sqrt does by itself. Real arguments take the
+    derivative rule above; complex ones go to jnp.sqrt as they are."""
+    x = jnp.asarray(x)
+    if jnp.issubdtype(x.dtype, jnp.complexfloating):
+        return jnp.sqrt(x)
+    return _sqrt_real(x)
 
 
 def _f_verf(x):
@@ -561,6 +595,192 @@ def _f_rstep_any(lo: Any, hi: Any, st: Any, lb: Any) -> Any:
     start = None if lo is None else lo - lb
     stop = None if hi is None else hi - lb + 1
     return slice(start, stop, st)
+
+
+def _f_window_shift(dst: Any, lo: Any, hi: Any, src: Any, start: Any) -> Any:
+    """``dst[lo:hi] = src[start:start + (hi - lo)]`` along one axis, the
+    edges traced or not: ``dst`` whole, with the cells of its window
+    replaced by the cells of ``src``'s window of the same length.
+
+    A copy between two traced windows with different edges -- ELM's
+    BandDiagonal assembling LAPACK band storage, ``ab(kl+ku-1, 3:n) =
+    b(ci, 1, jtop(ci):jbot(ci)-2)`` -- has no slice that jit can take on
+    either side and no single mask that says which cells of both were
+    meant. The offset into the window says it: cell ``lo + q`` of ``dst``
+    takes cell ``start + q`` of ``src`` for ``0 <= q < hi - lo``, a
+    gather at a clipped index under a mask, which is what both a forward
+    and a reverse pass can follow. Half-open edges, zero-based, as the
+    anchor's Python slices spell them."""
+    dst = jnp.asarray(dst)
+    src = jnp.asarray(src)
+    offset = jnp.arange(dst.shape[0]) - lo
+    inside = (offset >= 0) & (offset < hi - lo)
+    where = jnp.clip(start + offset, 0, src.shape[0] - 1)
+    return jnp.where(inside, jnp.take(src, where, axis=0), dst)
+
+
+def _ref_gepp(a: Any, b: Any, ipiv: Any, n: Any, kl: Any, kv: Any, dmax: int, emax: int) -> Any:
+    """Gaussian elimination with partial pivoting over the leading ``n`` rows
+    and columns of a dense ``a``, the right-hand sides ``b`` carried along,
+    the same operations in the same order as ``recast.references`` performs
+    them -- the pivot the first row of largest modulus, the elimination
+    right-looking column by column, the back substitution from the last
+    row up -- restricted to the band the matrix has: ``kl`` rows below the
+    diagonal hold multipliers and ``kv`` columns right of it hold U, and
+    outside them every operand the dense sweep touches is an exact zero,
+    so the results are the same bits. ``dmax``/``emax`` are the static
+    ceilings of those two widths (the loops' trip counts); ``n``, ``kl``
+    and ``kv`` may be tracers.
+
+    Returns ``(a, b, ipiv, info)``: the factors over ``a``, the solution
+    over ``b``, LAPACK's one-based pivot rows, and the first column with
+    no pivot (0 when there is none). Where the reference stops on that
+    column, this carries on with a unit divisor in its place, so the trace
+    stays finite; the caller's ``info`` check is what it always was.
+    Rows and columns past ``n`` are not read and not written, which is
+    what lets a kernel hand over a buffer padded to a static extent."""
+    size = a.shape[0]
+    rows = jnp.arange(size)
+
+    def eliminate(k: Any, carry: Any) -> Any:
+        a, b, ipiv, info = carry
+        active = k < n
+
+        def pick(d: Any, best: Any) -> Any:
+            # ``if (abs(a(i,k)) > amax)``: the first row of largest modulus.
+            i = k + d
+            ok = active & (d <= kl) & (i < n)
+            v = jnp.abs(a[jnp.minimum(i, size - 1), k])
+            better = ok & (v > best[1])
+            return jnp.where(better, i, best[0]), jnp.where(better, v, best[1])
+
+        p, _ = lax.fori_loop(1, dmax + 1, pick, (k, jnp.abs(a[k, k])))
+        ipiv = ipiv.at[k].set(jnp.where(active, p + 1, ipiv[k]))
+        pivot = a[p, k]
+        info = jnp.where(active & (pivot == 0.0) & (info == 0), k + 1, info)
+        # Rows k and p change places, whole: outside the band both hold
+        # exact zeros, so the swap of a full row is the swap of the band.
+        row_k, row_p = a[k], a[p]
+        a = a.at[k].set(row_p).at[p].set(row_k)
+        rhs_k, rhs_p = b[k], b[p]
+        b = b.at[k].set(rhs_p).at[p].set(rhs_k)
+        # The multipliers of the rows below, within the band; a zero pivot
+        # divides by one instead, so the trace and its transpose stay finite.
+        safe = jnp.where(pivot == 0.0, 1.0, pivot)
+        below = (rows > k) & (rows <= k + kl) & (rows < n)
+        multipliers = jnp.where(below, a[:, k] / safe, 0.0)
+        a = a.at[:, k].set(jnp.where(below, multipliers, a[:, k]))
+        # ``a(i,j) = a(i,j) - a(i,k) * a(k,j)`` over the block below and to
+        # the right; ``x - 0 * y`` is ``x`` exactly, so the update over the
+        # whole array is the update over the band.
+        right = (rows > k) & (rows <= k + kv) & (rows < n)
+        pivot_row = jnp.where(right, a[k, :], 0.0)
+        a = a - multipliers[:, None] * pivot_row[None, :]
+        b = b - multipliers[:, None] * b[k, :][None, :]
+        return a, b, ipiv, info
+
+    a, b, ipiv, info = lax.fori_loop(0, size, eliminate, (a, b, ipiv, jnp.int32(0)))
+
+    def substitute(ii: Any, b: Any) -> Any:
+        i = n - 1 - ii
+        active = i >= 0
+        at = jnp.maximum(i, 0)
+
+        def accumulate(e: Any, t: Any) -> Any:
+            # ``t = t - a(i,k) * b(k,j)``, k rising from i + 1.
+            k = at + e
+            ok = active & (e <= kv) & (k < n)
+            k = jnp.minimum(k, size - 1)
+            return jnp.where(ok, t - a[at, k] * b[k, :], t)
+
+        t = lax.fori_loop(1, emax + 1, accumulate, b[at, :])
+        diagonal = a[at, at]
+        safe = jnp.where(diagonal == 0.0, 1.0, diagonal)
+        return b.at[at, :].set(jnp.where(active, t / safe, b[at, :]))
+
+    b = lax.fori_loop(0, size, substitute, b)
+    return a, b, ipiv, info
+
+
+def _static_int(value: Any) -> int | None:
+    return int(value) if isinstance(value, (int, np.integer)) else None
+
+
+def _rhs_matrix(b: Any) -> tuple[Any, bool]:
+    """A right-hand side as ``(LDB, NRHS)``: a rank-1 actual is its one column."""
+    b = jnp.asarray(b)
+    return (b[:, None], True) if b.ndim == 1 else (b, False)
+
+
+def _f_dgesv(
+    n: Any, nrhs: Any, a: Any, lda: Any, ipiv: Any, b: Any, ldb: Any, info: Any = 0
+) -> Any:
+    """DGESV(N, NRHS, A, LDA, IPIV, B, LDB, INFO) for a kernel: returns the
+    three arguments LAPACK overwrites, ``(a, ipiv, b)``, in place of
+    writing them. The NumPy side's ``recast.references.dgesv`` is the same
+    arithmetic in the same order; a singular matrix stops there and comes
+    back finite but meaningless here (see ``_ref_gepp``). ``a`` is read as
+    square over its columns; ``n`` may be a tracer smaller than that."""
+    a = jnp.asarray(a)
+    size = a.shape[1]
+    if a.shape[0] != size:
+        raise ValueError(f"_f_dgesv: a has shape {a.shape}; the kernel's buffer is square")
+    rhs, column = _rhs_matrix(b)
+    if rhs.shape[0] != size:
+        raise ValueError(
+            f"_f_dgesv: b has {rhs.shape[0]} rows for a matrix of order {size}; "
+            "the kernel pads both to one extent"
+        )
+    widths = (size - 1, size - 1, size - 1, size - 1)
+    a, rhs, ipiv, _ = _ref_gepp(a, rhs, jnp.asarray(ipiv), n, *widths)
+    return a, ipiv, rhs[:, 0] if column else rhs
+
+
+def _f_dgbsv(
+    n: Any,
+    kl: Any,
+    ku: Any,
+    nrhs: Any,
+    ab: Any,
+    ldab: Any,
+    ipiv: Any,
+    b: Any,
+    ldb: Any,
+    info: Any = 0,
+) -> Any:
+    """DGBSV(N, KL, KU, NRHS, AB, LDAB, IPIV, B, LDB, INFO) for a kernel:
+    returns ``(ab, ipiv, b)``, the factors over the band storage, the pivot
+    rows, the solution over the right-hand sides. LAPACK's band storage,
+    ``A(i,j) = AB(kl+ku+1+i-j, j)``, is expanded to a dense matrix over
+    ``ab``'s columns, factored by ``_ref_gepp`` within its band, and the
+    factors are written back over the wider band the pivoting fills --
+    what ``recast.references.dgbsv`` does, so the two round alike. ``n``,
+    ``kl`` and ``ku`` may be tracers: the loops then run to the widths
+    ``ab``'s static leading extent admits (``ldab >= 2*kl + ku + 1``)."""
+    ab = jnp.asarray(ab)
+    width, size = ab.shape
+    rhs, column = _rhs_matrix(b)
+    if rhs.shape[0] != size:
+        raise ValueError(
+            f"_f_dgbsv: b has {rhs.shape[0]} rows for band storage of {size} columns; "
+            "the kernel pads both to one extent"
+        )
+    kv = kl + ku
+    static_kl, static_kv = _static_int(kl), _static_int(kv)
+    dmax = min(size - 1, (width - 1) // 2) if static_kl is None else min(static_kl, size - 1)
+    emax = min(size - 1, width - 1) if static_kv is None else min(static_kv, size - 1)
+    i = jnp.arange(size)[:, None]
+    j = jnp.arange(size)[None, :]
+    band_row = kv + i - j
+    inside = (i >= j - ku) & (i <= j + kl) & (i < n) & (j < n)
+    inside = inside & (band_row >= 0) & (band_row < width)
+    dense = jnp.where(inside, ab[jnp.clip(band_row, 0, width - 1), j], 0.0)
+    dense, rhs, ipiv, _ = _ref_gepp(dense, rhs, jnp.asarray(ipiv), n, kl, kv, dmax, emax)
+    r = jnp.arange(width)[:, None]
+    ii = r - kv + j
+    filled = (ii >= j - kv) & (ii <= j + kl) & (ii >= 0) & (ii < n) & (j < n)
+    ab = jnp.where(filled, dense[jnp.clip(ii, 0, size - 1), j], ab)
+    return ab, ipiv, rhs[:, 0] if column else rhs
 
 
 def _f_list_write(*items: Any) -> Any:

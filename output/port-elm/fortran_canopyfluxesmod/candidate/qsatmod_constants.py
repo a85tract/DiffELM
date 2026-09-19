@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from qsatmod_use_constants import *  # noqa: F401,F403 (use-imported params: 1)
+
 # ----- module-level parameters
 A0 = np.float64('6.11213476')  # QSatMod.f90:21 (REAL)
 A1 = np.float64('0.444007856')  # QSatMod.f90:22 (REAL)

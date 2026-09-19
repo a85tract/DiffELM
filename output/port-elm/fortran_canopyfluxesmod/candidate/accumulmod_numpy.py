@@ -29,3 +29,9 @@ naccflds = NACCFLDS
 
 accum = _Record()
 
+def __getattr__(name):
+    raise AttributeError(
+        f'accumulmod.{name}: not carried by this stand-in -- a stub module answers '
+        'only its resolved constants, the framework table, and the recorded '
+        'argument-less functions of the plan (RecastEngine #96)'
+    )

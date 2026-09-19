@@ -260,6 +260,51 @@ Until #81 lands, a whole month of a water-limited site is gated on its
 derivatives and on its NumPy translation, and its JAX value gate is left
 red here.
 
+**Re-gated 2026-09-18 at engine `70d8fe5`, both units.** Every candidate
+here is that engine's, regenerated from the same staged tree, and the
+runs are the `*.engine-70d8fe5.log` files. Between `9b1a3b7` and
+`70d8fe5` the engine landed the whole-step work (RecastEngine-Pro #91,
+#92, #94, #98, #99, #103): bare external `dgbsv` bound and ported,
+invariant scalars hoisted out of column loops, loop axes taken from the
+widest subscript, single-precision routines refused, and every
+argument-less framework function a kernel calls (`get_step_size`,
+`get_nstep`) recorded as an input instead of answered by a stand-in.
+`case/translate_diff.py` saw 93 of 150 port files and 53 of 92 translation
+files move; read file by file, every move is one of those rules -- the
+`__getattr__` guard on the 14 stub modules, `landunit_varcon`'s constants
+inlined, `column_varcon`'s `icol_*` resolved (a `# SKIPPED` line gone),
+`sco` hoisted out of the `ci` loop, `pftvarcon`'s CFT count iterating
+from the array's own lower bound, the `_f_sqrt` derivative rule in every
+runtime header -- and none is a value. The gates agree:
+
+| recording | gate | points | verdict at `70d8fe5` | at the last gate |
+|---|---|---|---|---|
+| `brazil_sp` noon | NumPy | 44,928 | bit-exact | same |
+| `brazil_sp_phs` noon | NumPy | 72,960 | bit-exact | same |
+| `brazil_bgc` noon | NumPy | 44,928 | bit-exact | same |
+| `brazil_sp` noon (CanopyFluxes) | NumPy | 1,714 | bit-exact | same |
+| `brazil_sp` diurnal (CanopyFluxes) | NumPy | 82,192 | bit-exact | same |
+| `brazil_sp_phs` noon | JAX value | 72,960 | every point within 23 ULP | same |
+| `brazil_sp` noon | JAX value | 44,928 | **red**, 144 dominant ULP, 1.9e-14 | same (#81) |
+| `brazil_bgc` noon | JAX value | 44,928 | **red**, 185 dominant ULP, 2.3e-14 | same (#81) |
+| `brazil_sp` noon (CanopyFluxes) | JAX value | 1,714 | 1,115 dominant ULP, 4.4e-14, `conditioning` | same |
+| `brazil_sp` diurnal (CanopyFluxes) | JAX value | 82,192 | **red**, 246,788 dominant ULP | same (#81) |
+| `us_blo_gswp3` July 2004 | JAX value | 2,139,744 | 2,069,656 bit-exact; **red** on `veg_ws__h2ocan` | same (#81) |
+| `us_blo_gswp3` July 2004 | JAX derivative | 1,993,920 | every forward-mode derivative finite; 254 differentiated, 49 static | same (48 static) |
+
+The CanopyFluxes recordings had to be made again (`recorded.cf.noon.fw`,
+`recorded.cf.diurnal.fw`, `recorded.blo_gswp3.july.fw`; `fw` for
+framework inputs): the kernel now takes `elm_time_manager__get_step_size`
+as its 328th argument and a replay does not invent a value the dump did
+not record. The new dumps differ from the old ones by that one line and
+nothing else, so the old recordings stay here as they were gated. The
+49th static input is that step size. One thing to know about the
+derivative gate: `recast run` places it after the value gate and stops
+at the first red verdict, so on a month whose value gate is red it never
+runs; the log here is from the verifier called directly on the candidate
+(`differential.finite-derivative`, the same code), as the `9b1a3b7` run
+was.
+
 ### Derivatives
 
 Checked with `recast-elm/case/gradients.py`: forward mode (`jax.jvp`)

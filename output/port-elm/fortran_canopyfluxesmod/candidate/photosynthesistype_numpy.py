@@ -15,7 +15,6 @@ import numpy as np
 from photosynthesistype_constants import *  # noqa: F401,F403
 from photosynthesistype_use_constants import *  # noqa: F401,F403
 import elm_varctl_numpy as _elm_varctl
-import landunit_varcon_numpy as _land
 import landunittype_numpy as _lan
 import vegetationtype_numpy as _veg
 
@@ -3065,7 +3064,7 @@ def timestepinit(this, bounds):
             if _elm_varctl.use_c14:
                 this.c14_psnsun_patch[p - 1] = 0.0
                 this.c14_psnsha_patch[p - 1] = 0.0
-        if ((((_veg.veg_pp.is_on_soil_col[p - 1] or _veg.veg_pp.is_on_crop_col[p - 1]) or (_lan.lun_pp.itype[l - 1] == _land.ISTICE)) or (_lan.lun_pp.itype[l - 1] == _land.ISTICE_MEC)) or (_lan.lun_pp.itype[l - 1] == _land.ISTWET)):
+        if ((((_veg.veg_pp.is_on_soil_col[p - 1] or _veg.veg_pp.is_on_crop_col[p - 1]) or (_lan.lun_pp.itype[l - 1] == ISTICE)) or (_lan.lun_pp.itype[l - 1] == ISTICE_MEC)) or (_lan.lun_pp.itype[l - 1] == ISTWET)):
             if _elm_varctl.use_c13:
                 this.rc13_canair_patch[p - 1] = 0.0
                 this.rc13_psnsun_patch[p - 1] = 0.0
@@ -3102,7 +3101,7 @@ def photosyns_vars_timestepinit(photosyns_vars, bounds):
             if _elm_varctl.use_c14:
                 photosyns_vars.c14_psnsun_patch[p - 1] = 0.0
                 photosyns_vars.c14_psnsha_patch[p - 1] = 0.0
-        if ((((_veg.veg_pp.is_on_soil_col[p - 1] or _veg.veg_pp.is_on_crop_col[p - 1]) or (_lan.lun_pp.itype[l - 1] == _land.ISTICE)) or (_lan.lun_pp.itype[l - 1] == _land.ISTICE_MEC)) or (_lan.lun_pp.itype[l - 1] == _land.ISTWET)):
+        if ((((_veg.veg_pp.is_on_soil_col[p - 1] or _veg.veg_pp.is_on_crop_col[p - 1]) or (_lan.lun_pp.itype[l - 1] == ISTICE)) or (_lan.lun_pp.itype[l - 1] == ISTICE_MEC)) or (_lan.lun_pp.itype[l - 1] == ISTWET)):
             if _elm_varctl.use_c13:
                 photosyns_vars.rc13_canair_patch[p - 1] = 0.0
                 photosyns_vars.rc13_psnsun_patch[p - 1] = 0.0

@@ -7,3 +7,5 @@ import numpy as np
 SPVAL = np.float64('1.e36')  # elm_varcon.f90:86
 NLEVCAN = 1  # elm_varpar.f90:45
 NUMRAD = 2  # elm_varpar.f90:48
+ISTSOIL = 1  # landunit_varcon.f90:23
+ISTCROP = 2  # landunit_varcon.f90:24

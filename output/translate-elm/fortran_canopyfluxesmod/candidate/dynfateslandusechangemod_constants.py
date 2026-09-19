@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from dynfateslandusechangemod_use_constants import *  # noqa: F401,F403 (use-imported params: 1)
+
 # ----- module-level parameters
 NUM_LANDUSE_TRANSITION_VARS = np.int32(108)  # dynFATESLandUseChangeMod.f90:30 (INTEGER)
 NUM_LANDUSE_STATE_VARS = np.int32(12)  # dynFATESLandUseChangeMod.f90:31 (INTEGER)

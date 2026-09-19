@@ -23,7 +23,6 @@ import elm_varcon_numpy as _elm_varcon
 import elm_varctl_numpy as _elm_varctl
 import elm_varpar_numpy as _elm_varpar
 import gridcelltype_numpy as _gri
-import landunit_varcon_numpy as _lan
 import landunittype_numpy as _land
 import mathfuncmod_numpy as _mathfuncmod
 import pftvarcon_numpy as _pftvarcon
@@ -2657,31 +2656,31 @@ def col_es_init(this, begc, endc):
             for j in range((snl[c - 1] + 1), 0 + 1):
                 this.t_soisno[c - 1, j - 1] = F_250P
         if (not _land.lun_pp.lakpoi[l - 1]):
-            if ((_land.lun_pp.itype[l - 1] == _lan.ISTICE) or (_land.lun_pp.itype[l - 1] == _lan.ISTICE_MEC)):
+            if ((_land.lun_pp.itype[l - 1] == ISTICE) or (_land.lun_pp.itype[l - 1] == ISTICE_MEC)):
                 this.t_soisno[c - 1, 0:_elm_varpar.nlevgrnd] = F_250P
-            elif (_land.lun_pp.itype[l - 1] == _lan.ISTWET):
+            elif (_land.lun_pp.itype[l - 1] == ISTWET):
                 this.t_soisno[c - 1, 0:_elm_varpar.nlevgrnd] = F_277P
             elif _land.lun_pp.urbpoi[l - 1]:
                 if _elm_varctl.use_vancouver:
-                    if ((_columntype.col_pp.itype[c - 1] == _col.icol_road_perv) or (_columntype.col_pp.itype[c - 1] == _col.icol_road_imperv)):
+                    if ((_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_IMPERV)):
                         for j in range(1, _elm_varpar.nlevgrnd + 1):
                             this.t_soisno[c - 1, j - 1] = (F32_297P56 - (((j - 1)) * ((((F32_297P56 - F32_293P16)) / ((_elm_varpar.nlevgrnd - 1))))))
-                    elif (((_columntype.col_pp.itype[c - 1] == _col.icol_sunwall) or (_columntype.col_pp.itype[c - 1] == _col.icol_shadewall)) or (_columntype.col_pp.itype[c - 1] == _col.icol_roof)):
+                    elif (((_columntype.col_pp.itype[c - 1] == _col.ICOL_SUNWALL) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_SHADEWALL)) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROOF)):
                         this.t_soisno[c - 1, 0:_elm_varpar.nlevurb] = F32_297P56
                     else:
                         this.t_soisno[c - 1, 0:_elm_varpar.nlevgrnd] = F_283P
                 elif _elm_varctl.use_mexicocity:
-                    if ((_columntype.col_pp.itype[c - 1] == _col.icol_road_perv) or (_columntype.col_pp.itype[c - 1] == _col.icol_road_imperv)):
+                    if ((_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_IMPERV)):
                         for j in range(1, _elm_varpar.nlevgrnd + 1):
                             this.t_soisno[c - 1, j - 1] = (F32_289P46 - (((j - 1)) * ((((F32_289P46 - F32_295P16)) / ((_elm_varpar.nlevgrnd - 1))))))
-                    elif (((_columntype.col_pp.itype[c - 1] == _col.icol_sunwall) or (_columntype.col_pp.itype[c - 1] == _col.icol_shadewall)) or (_columntype.col_pp.itype[c - 1] == _col.icol_roof)):
+                    elif (((_columntype.col_pp.itype[c - 1] == _col.ICOL_SUNWALL) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_SHADEWALL)) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROOF)):
                         this.t_soisno[c - 1, 0:_elm_varpar.nlevurb] = F32_289P46
                     else:
                         this.t_soisno[c - 1, 0:_elm_varpar.nlevgrnd] = F_283P
                 else:
-                    if ((_columntype.col_pp.itype[c - 1] == _col.icol_road_perv) or (_columntype.col_pp.itype[c - 1] == _col.icol_road_imperv)):
+                    if ((_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_IMPERV)):
                         this.t_soisno[c - 1, 0:_elm_varpar.nlevgrnd] = F_274P
-                    elif (((_columntype.col_pp.itype[c - 1] == _col.icol_sunwall) or (_columntype.col_pp.itype[c - 1] == _col.icol_shadewall)) or (_columntype.col_pp.itype[c - 1] == _col.icol_roof)):
+                    elif (((_columntype.col_pp.itype[c - 1] == _col.ICOL_SUNWALL) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_SHADEWALL)) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROOF)):
                         this.t_soisno[c - 1, 0:_elm_varpar.nlevurb] = F_292P
             else:
                 if _elm_varctl.use_arctic_init:
@@ -2695,15 +2694,15 @@ def col_es_init(this, begc, endc):
             this.t_lake[c - 1, 0:_elm_varpar.nlevlak] = F_277P
             this.t_grnd[c - 1] = F_277P
         this.t_soi17cm[c - 1] = this.t_grnd[c - 1]
-        if (_columntype.col_pp.itype[c - 1] == _col.icol_roof):
+        if (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROOF):
             this.emg[c - 1] = _urbanparamstype.urbanparams_vars.em_roof[l - 1]
-        if (_columntype.col_pp.itype[c - 1] == _col.icol_sunwall):
+        if (_columntype.col_pp.itype[c - 1] == _col.ICOL_SUNWALL):
             this.emg[c - 1] = _urbanparamstype.urbanparams_vars.em_wall[l - 1]
-        if (_columntype.col_pp.itype[c - 1] == _col.icol_shadewall):
+        if (_columntype.col_pp.itype[c - 1] == _col.ICOL_SHADEWALL):
             this.emg[c - 1] = _urbanparamstype.urbanparams_vars.em_wall[l - 1]
-        if (_columntype.col_pp.itype[c - 1] == _col.icol_road_imperv):
+        if (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_IMPERV):
             this.emg[c - 1] = _urbanparamstype.urbanparams_vars.em_improad[l - 1]
-        if (_columntype.col_pp.itype[c - 1] == _col.icol_road_perv):
+        if (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV):
             this.emg[c - 1] = _urbanparamstype.urbanparams_vars.em_perroad[l - 1]
     this.t_h2osfc = F_274P
     return
@@ -3193,14 +3192,14 @@ def col_ws_init(this, begc, endc, h2osno_input, snow_depth_input, watsat_input):
                         if _elm_varctl.use_polygonal_tundra:
                             this.frac_melted[c - 1, j - 1] = 0.0
             elif _land.lun_pp.urbpoi[l - 1]:
-                if (_columntype.col_pp.itype[c - 1] == _col.icol_road_perv):
+                if (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_PERV):
                     nlevs = _elm_varpar.nlevgrnd
                     for j in range(1, nlevs + 1):
                         if (j <= nlevbed):
                             this.h2osoi_vol[c - 1, j - 1] = F_0P3
                         else:
                             this.h2osoi_vol[c - 1, j - 1] = 0.0
-                elif (_columntype.col_pp.itype[c - 1] == _col.icol_road_imperv):
+                elif (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROAD_IMPERV):
                     nlevs = _elm_varpar.nlevgrnd
                     for j in range(1, nlevs + 1):
                         this.h2osoi_vol[c - 1, j - 1] = 0.0
@@ -3208,14 +3207,14 @@ def col_ws_init(this, begc, endc, h2osno_input, snow_depth_input, watsat_input):
                     nlevs = _elm_varpar.nlevurb
                     for j in range(1, nlevs + 1):
                         this.h2osoi_vol[c - 1, j - 1] = 0.0
-            elif (_land.lun_pp.itype[l - 1] == _lan.ISTWET):
+            elif (_land.lun_pp.itype[l - 1] == ISTWET):
                 nlevs = _elm_varpar.nlevgrnd
                 for j in range(1, nlevs + 1):
                     if (j > nlevbed):
                         this.h2osoi_vol[c - 1, j - 1] = 0.0
                     else:
                         this.h2osoi_vol[c - 1, j - 1] = 1.0
-            elif ((_land.lun_pp.itype[l - 1] == _lan.ISTICE) or (_land.lun_pp.itype[l - 1] == _lan.ISTICE_MEC)):
+            elif ((_land.lun_pp.itype[l - 1] == ISTICE) or (_land.lun_pp.itype[l - 1] == ISTICE_MEC)):
                 nlevs = _elm_varpar.nlevgrnd
                 for j in range(1, nlevs + 1):
                     this.h2osoi_vol[c - 1, j - 1] = 1.0
@@ -3230,7 +3229,7 @@ def col_ws_init(this, begc, endc, h2osno_input, snow_depth_input, watsat_input):
             for j in range(((-_elm_varpar.nlevsno) + 1), 0 + 1):
                 if (j > _columntype.col_pp.snl[c - 1]):
                     if _elm_varctl.use_extrasnowlayers:
-                        if ((_land.lun_pp.itype[l - 1] == _lan.ISTICE) or (_land.lun_pp.itype[l - 1] == _lan.ISTICE_MEC)):
+                        if ((_land.lun_pp.itype[l - 1] == ISTICE) or (_land.lun_pp.itype[l - 1] == ISTICE_MEC)):
                             this.h2osoi_ice[c - 1, j - 1] = (_columntype.col_pp.dz[c - 1, (j) - (- _elm_varpar.nlevsno + 1)] * _elm_varcon.bdfirn)
                             this.h2osoi_liq[c - 1, j - 1] = 0.0
                         else:
@@ -3356,11 +3355,11 @@ def col_ws_restart(this, bounds, ncid, flag, watsat_input):
     if (_fstr_eq(flag, 'read')):
         for c in range(bounds.begc, bounds.endc + 1):
             l = _columntype.col_pp.landunit[c - 1]
-            if (((_columntype.col_pp.itype[c - 1] == _col.icol_sunwall) or (_columntype.col_pp.itype[c - 1] == _col.icol_shadewall)) or (_columntype.col_pp.itype[c - 1] == _col.icol_roof)):
+            if (((_columntype.col_pp.itype[c - 1] == _col.ICOL_SUNWALL) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_SHADEWALL)) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROOF)):
                 nlevs = _elm_varpar.nlevurb
             else:
                 nlevs = _elm_varpar.nlevgrnd
-            if (_land.lun_pp.itype[l - 1] != _lan.ISTDLAK):
+            if (_land.lun_pp.itype[l - 1] != ISTDLAK):
                 for j in range(1, nlevs + 1):
                     this.h2osoi_vol[c - 1, j - 1] = ((this.h2osoi_liq[c - 1, j - 1] / ((_columntype.col_pp.dz[c - 1, (j) - (- _elm_varpar.nlevsno + 1)] * _elm_varcon.denh2o))) + (this.h2osoi_ice[c - 1, j - 1] / ((_columntype.col_pp.dz[c - 1, (j) - (- _elm_varpar.nlevsno + 1)] * _elm_varcon.denice))))
     # B024 <- L2070-L2109
@@ -3368,7 +3367,7 @@ def col_ws_restart(this, bounds, ncid, flag, watsat_input):
         if (_elm_time_manager.is_first_step() and _elm_varctl.bound_h2osoi):
             for c in range(bounds.begc, bounds.endc + 1):
                 l = _columntype.col_pp.landunit[c - 1]
-                if (((_columntype.col_pp.itype[c - 1] == _col.icol_sunwall) or (_columntype.col_pp.itype[c - 1] == _col.icol_shadewall)) or (_columntype.col_pp.itype[c - 1] == _col.icol_roof)):
+                if (((_columntype.col_pp.itype[c - 1] == _col.ICOL_SUNWALL) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_SHADEWALL)) or (_columntype.col_pp.itype[c - 1] == _col.ICOL_ROOF)):
                     nlevs = _elm_varpar.nlevurb
                 else:
                     nlevs = _elm_varpar.nlevgrnd

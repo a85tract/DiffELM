@@ -3,6 +3,8 @@
 
 import numpy as np
 
+from topounit_varcon_use_constants import *  # noqa: F401,F403 (use-imported params: 1)
+
 # ----- module-level parameters
 
 # ----- subprogram-local parameters

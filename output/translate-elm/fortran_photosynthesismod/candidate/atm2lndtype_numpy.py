@@ -1702,16 +1702,8 @@ def init(this, bounds):
 def initallocate(this, bounds):
     """L165-L290 subroutine (machine-translated)."""
     # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
-    ival = np.float64('0.0')  # declared initializer
-    ival_float = np.float64('0.0')  # declared initializer
-    ival_int = 0  # declared initializer
-    ival_short = 0  # declared initializer
-    begg = 0
-    endg = 0
-    begc = 0
-    endc = 0
-    begp = 0
-    endp = 0
+    # AGENT_QUEUE: single-precision subprogram: local ival_float (float32); this translation has no single-precision arithmetic
+    raise NotImplementedError('single-precision subprogram: local ival_float (float32); this translation has no single-precision arithmetic')
     # B001 <- L184-L184
     begg = _f_int(bounds.begg)
     # B002 <- L184-L184

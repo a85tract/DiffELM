@@ -18,7 +18,7 @@ import shr_const_mod_numpy as _shr_const_mod
 
 _RUNTIME = {'abort_msg': None}
 
-_SIGNATURES = {'shr_spfn_erf_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erf_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_scaled_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_scaled_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_gamma_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'calerf_r8': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'calerf_r4': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'UNKNOWN_REAL_KIND(rk)', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'shr_spfn_gamma_nonintrinsic_r8': {'kind': 'function', 'public': False, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'gamma', 'result_dtype': 'float64'}, 'shr_spfn_igamma': {'kind': 'function', 'public': True, 'args': [{'name': 'a', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'shr_spfn_igamma', 'result_dtype': 'float64'}}
+_SIGNATURES = {'shr_spfn_erf_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erf_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_erfc_scaled_r4': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float32', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float32'}, 'shr_spfn_erfc_scaled_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'shr_spfn_gamma_r8': {'kind': 'function', 'public': True, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'res', 'result_dtype': 'float64'}, 'calerf_r8': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'float64', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'calerf_r4': {'kind': 'subroutine', 'public': False, 'args': [{'name': 'arg', 'dtype': 'float32', 'intent': 'IN', 'optional': False}, {'name': 'result', 'dtype': 'float32', 'intent': 'OUT', 'optional': False}, {'name': 'jint', 'dtype': 'int32', 'intent': 'IN', 'optional': False}], 'result': None, 'result_dtype': None}, 'shr_spfn_gamma_nonintrinsic_r8': {'kind': 'function', 'public': False, 'args': [{'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'gamma', 'result_dtype': 'float64'}, 'shr_spfn_igamma': {'kind': 'function', 'public': True, 'args': [{'name': 'a', 'dtype': 'float64', 'intent': 'IN', 'optional': False}, {'name': 'x', 'dtype': 'float64', 'intent': 'IN', 'optional': False}], 'result': 'shr_spfn_igamma', 'result_dtype': 'float64'}}
 
 _LIBM_STRICT = os.environ.get("PY_LIBM_STRICT", "1") == "1"
 """Strict libm, on by default.
@@ -1581,6 +1581,9 @@ def _f_group(items: Any, fields: Any) -> tuple[Any, ...]:
 def shr_spfn_erf_r4(x):
     """L137-L147 function (machine-translated)."""
     res = 0.0
+    # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
+    # AGENT_QUEUE: single-precision subprogram: dummy x (float32), result res (float32); this translation has no single-precision arithmetic
+    raise NotImplementedError('single-precision subprogram: dummy x (float32), result res (float32); this translation has no single-precision arithmetic')
     # B001 <- L145-L145
     res = math.erf(x)
     return res
@@ -1595,6 +1598,9 @@ def shr_spfn_erf_r8(x):
 def shr_spfn_erfc_r4(x):
     """L161-L170 function (machine-translated)."""
     res = 0.0
+    # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
+    # AGENT_QUEUE: single-precision subprogram: dummy x (float32), result res (float32); this translation has no single-precision arithmetic
+    raise NotImplementedError('single-precision subprogram: dummy x (float32), result res (float32); this translation has no single-precision arithmetic')
     # B001 <- L168-L168
     res = math.erfc(x)
     return res
@@ -1609,6 +1615,9 @@ def shr_spfn_erfc_r8(x):
 def shr_spfn_erfc_scaled_r4(x):
     """L184-L192 function (machine-translated)."""
     res = 0.0
+    # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
+    # AGENT_QUEUE: single-precision subprogram: dummy x (float32), result res (float32); this translation has no single-precision arithmetic
+    raise NotImplementedError('single-precision subprogram: dummy x (float32), result res (float32); this translation has no single-precision arithmetic')
     # B001 <- L190-L190
     res = erfc_scaled[x - 1]
     return res
@@ -1630,6 +1639,7 @@ def shr_spfn_gamma_r8(x):
 def calerf_r8(arg, jint):
     """L343-L496 subroutine (machine-translated)."""
     # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
+    result = 0.0
     rk = R8
     zero = np.float64('0.0E0')
     four = np.float64('4.0E0')
@@ -1649,6 +1659,12 @@ def calerf_r8(arg, jint):
     p = np.array([3.05326634961232344E-1, 3.60344899949804439E-1, 1.25781726111229246E-1, 1.60837851487422766E-2, 6.58749161529837803E-4, 1.63153871373020978E-2])
     q = np.array([2.56852019228982242E00, 1.87295284992346047E00, 5.27905102951428412E-1, 6.05183413124413191E-2, 2.33520497626869185E-3])
     i = 0
+    x = 0.0
+    y = 0.0
+    ysq = 0.0
+    xnum = 0.0
+    xden = 0.0
+    del_ = 0.0
     # B001 <- L413-L413
     x = arg
     # B002 <- L414-L414
@@ -1686,25 +1702,8 @@ def calerf_r8(arg, jint):
 def calerf_r4(arg, jint):
     """L500-L653 subroutine (machine-translated)."""
     # UB-guard + automatic-array allocation (Fortran locals undefined until assignment)
-    rk = R4
-    zero = np.float64('0.0E0')
-    four = np.float64('4.0E0')
-    one = np.float64('1.0E0')
-    half = np.float64('0.5E0')
-    two = np.float64('2.0E0')
-    sqrpi = np.float64('5.6418958354775628695E-1')
-    thresh = np.float64('0.46875E0')
-    sixten = np.float64('16.0E0')
-    xneg = np.float64('-9.382E0')
-    xbig = np.float64('9.194E0')
-    xhuge = np.float64('2.90E3')
-    a = np.array([3.16112374387056560E00, 1.13864154151050156E02, 3.77485237685302021E02, 3.20937758913846947E03, 1.85777706184603153E-1])
-    b = np.array([2.36012909523441209E01, 2.44024637934444173E02, 1.28261652607737228E03, 2.84423683343917062E03])
-    c = np.array([5.64188496988670089E-1, 8.88314979438837594E00, 6.61191906371416295E01, 2.98635138197400131E02, 8.81952221241769090E02, 1.71204761263407058E03, 2.05107837782607147E03, 1.23033935479799725E03, 2.15311535474403846E-8])
-    d = np.array([1.57449261107098347E01, 1.17693950891312499E02, 5.37181101862009858E02, 1.62138957456669019E03, 3.29079923573345963E03, 4.36261909014324716E03, 3.43936767414372164E03, 1.23033935480374942E03])
-    p = np.array([3.05326634961232344E-1, 3.60344899949804439E-1, 1.25781726111229246E-1, 1.60837851487422766E-2, 6.58749161529837803E-4, 1.63153871373020978E-2])
-    q = np.array([2.56852019228982242E00, 1.87295284992346047E00, 5.27905102951428412E-1, 6.05183413124413191E-2, 2.33520497626869185E-3])
-    i = 0
+    # AGENT_QUEUE: single-precision subprogram: dummy arg (float32), dummy result (float32), local x (float32), local y (float32), local ysq (float32), local xnum (float32), local xden (float32), local del (float32), parameter zero (float32), parameter four (float32), parameter one (float32), parameter half (float32), parameter two (float32), parameter sqrpi (float32), parameter thresh (float32), parameter sixten (float32), parameter xneg (float32), parameter xbig (float32), parameter xhuge (float32), parameter a (float32), parameter b (float32), parameter c (float32), parameter d (float32), parameter p (float32), parameter q (float32); this translation has no single-precision arithmetic
+    raise NotImplementedError('single-precision subprogram: dummy arg (float32), dummy result (float32), local x (float32), local y (float32), local ysq (float32), local xnum (float32), local xden (float32), local del (float32), parameter zero (float32), parameter four (float32), parameter one (float32), parameter half (float32), parameter two (float32), parameter sqrpi (float32), parameter thresh (float32), parameter sixten (float32), parameter xneg (float32), parameter xbig (float32), parameter xhuge (float32), parameter a (float32), parameter b (float32), parameter c (float32), parameter d (float32), parameter p (float32), parameter q (float32); this translation has no single-precision arithmetic')
     # B001 <- L570-L570
     x = arg
     # B002 <- L571-L571

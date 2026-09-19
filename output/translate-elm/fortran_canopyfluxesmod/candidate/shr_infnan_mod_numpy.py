@@ -26,3 +26,9 @@ nan = np.nan
 def shr_infnan_isnan(x):
     return np.isnan(x)
 
+def __getattr__(name):
+    raise AttributeError(
+        f'shr_infnan_mod.{name}: not carried by this stand-in -- a stub module answers '
+        'only its resolved constants, the framework table, and the recorded '
+        'argument-less functions of the plan (RecastEngine #96)'
+    )

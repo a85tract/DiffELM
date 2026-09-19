@@ -53,7 +53,4 @@ initcold = _host.initcold
 restart = _host.restart
 
 
-surfacealbedoinittimeconst_flat = _host.surfacealbedoinittimeconst_flat
-
-
 _JAX_KERNELS = []

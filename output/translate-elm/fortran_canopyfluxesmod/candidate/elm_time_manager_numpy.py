@@ -77,3 +77,25 @@ tm_cal = _Record()
 tm_clock = _Record()
 tm_perp_date = _Record()
 
+# Recorded inputs: the value the run held for each argument-less function
+# of this module the unit calls, set by the flat adapter before the body
+# runs (the plan's ``<module>__<function>``; RecastEngine #96).
+_answers = {}
+
+
+def get_step_size():
+    if 'get_step_size' in _answers:
+        return _answers['get_step_size']
+    raise RuntimeError(
+        "elm_time_manager.get_step_size: argument-less framework function; no framework answer "
+        "and no recorded input -- the flat plan carries it as elm_time_manager__get_step_size, and the "
+        "adapter sets elm_time_manager_numpy._answers['get_step_size'] from the recording"
+    )
+
+
+def __getattr__(name):
+    raise AttributeError(
+        f'elm_time_manager.{name}: not carried by this stand-in -- a stub module answers '
+        'only its resolved constants, the framework table, and the recorded '
+        'argument-less functions of the plan (RecastEngine #96)'
+    )

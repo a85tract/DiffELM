@@ -1796,3 +1796,29 @@ def domain_check(domain):
         pass  # write(iulog,...) log — no dataflow
         pass  # write(iulog,...) log — no dataflow
     return
+
+
+# Flattened adapters for the differential gate (recast.transform.numpy.flat).
+class _Record:
+    def __init__(self, **fields):
+        self.__dict__.update(fields)
+
+    def __getattr__(self, name):
+        # A component the flat plan left to the module (a character
+        # component, private state): the body reads it, and that is
+        # a refusal with a name, not an AttributeError.
+        raise AttributeError(
+            f'{name}: component not carried by the flat plan (left to the module)'
+        )
+
+import spmdmod_numpy as _spmdmod
+
+def domain_check_flat(np_, domain__area, domain__decomped, domain__frac, domain__glcmask, domain__latc, domain__lonc, domain__mask, domain__nbeg, domain__nend, domain__ni, domain__nj, domain__ns, domain__num_tunits_per_grd, domain__pftm, domain__set, domain__sinsl_cosas, domain__sinsl_sinas, domain__sky_view, domain__stdev_elev, domain__terrain_config, domain__topo, spmdmod__masterproc):
+    domain = _Record(area=domain__area, decomped=domain__decomped, frac=domain__frac, glcmask=domain__glcmask, latc=domain__latc, lonc=domain__lonc, mask=domain__mask, nbeg=domain__nbeg, nend=domain__nend, ni=domain__ni, nj=domain__nj, ns=domain__ns, num_tunits_per_grd=domain__num_tunits_per_grd, pftm=domain__pftm, set=domain__set, sinsl_cosas=domain__sinsl_cosas, sinsl_sinas=domain__sinsl_sinas, sky_view=domain__sky_view, stdev_elev=domain__stdev_elev, terrain_config=domain__terrain_config, topo=domain__topo)
+    _spmdmod.masterproc = spmdmod__masterproc
+    _out = domain_check(domain=domain)
+    return None
+
+_SIGNATURES.update({
+    'domain_check_flat': {'kind': 'subroutine', 'args': [{'name': 'np_', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': None}, {'name': 'domain__area', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__decomped', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__frac', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__glcmask', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__latc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__lonc', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__mask', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__nbeg', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__nend', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__ni', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__nj', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__ns', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__num_tunits_per_grd', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__pftm', 'dtype': 'int32', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__set', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': []}, {'name': 'domain__sinsl_cosas', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__sinsl_sinas', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__sky_view', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__stdev_elev', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__terrain_config', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'domain__topo', 'dtype': 'float64', 'intent': 'IN', 'optional': False, 'dims': [{'lb': '1', 'ub': 'np_'}]}, {'name': 'spmdmod__masterproc', 'dtype': 'bool', 'intent': 'IN', 'optional': False, 'dims': None}], 'result': None, 'result_dtype': None},
+})

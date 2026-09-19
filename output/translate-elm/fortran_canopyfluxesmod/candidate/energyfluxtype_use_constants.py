@@ -6,3 +6,8 @@ import numpy as np
 
 SPVAL = np.float64('1.e36')  # elm_varcon.f90:86
 SHR_CONST_TKFRZ = np.float64('273.15')  # shr_const_mod.f90:43
+ISTICE = 3  # landunit_varcon.f90:25
+ISTWET = 6  # landunit_varcon.f90:28
+ISTSOIL = 1  # landunit_varcon.f90:23
+ISTDLAK = 5  # landunit_varcon.f90:27
+ISTICE_MEC = 4  # landunit_varcon.f90:26

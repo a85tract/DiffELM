@@ -235,3 +235,9 @@ snw_rds_min = SNW_RDS_MIN
 frac_to_downhill = FRAC_TO_DOWNHILL
 frac_from_uphill = FRAC_FROM_UPHILL
 
+def __getattr__(name):
+    raise AttributeError(
+        f'elm_varcon.{name}: not carried by this stand-in -- a stub module answers '
+        'only its resolved constants, the framework table, and the recorded '
+        'argument-less functions of the plan (RecastEngine #96)'
+    )

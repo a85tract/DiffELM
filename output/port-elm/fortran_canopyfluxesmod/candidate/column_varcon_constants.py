@@ -3,12 +3,14 @@
 
 import numpy as np
 
+from column_varcon_use_constants import *  # noqa: F401,F403 (use-imported params: 4)
+
 # ----- module-level parameters
-# SKIPPED ICOL_ROOF = isturb_MIN * 10 + 1  (unknown name 'isturb_MIN' in expression: isturb_MIN * 10 + 1) # column_varcon.f90:25 (INTEGER)
-# SKIPPED ICOL_SUNWALL = isturb_MIN * 10 + 2  (unknown name 'isturb_MIN' in expression: isturb_MIN * 10 + 2) # column_varcon.f90:26 (INTEGER)
-# SKIPPED ICOL_SHADEWALL = isturb_MIN * 10 + 3  (unknown name 'isturb_MIN' in expression: isturb_MIN * 10 + 3) # column_varcon.f90:27 (INTEGER)
-# SKIPPED ICOL_ROAD_IMPERV = isturb_MIN * 10 + 4  (unknown name 'isturb_MIN' in expression: isturb_MIN * 10 + 4) # column_varcon.f90:28 (INTEGER)
-# SKIPPED ICOL_ROAD_PERV = isturb_MIN * 10 + 5  (unknown name 'isturb_MIN' in expression: isturb_MIN * 10 + 5) # column_varcon.f90:29 (INTEGER)
+ICOL_ROOF = ISTURB_MIN * 10 + 1  # column_varcon.f90:25 (INTEGER)
+ICOL_SUNWALL = ISTURB_MIN * 10 + 2  # column_varcon.f90:26 (INTEGER)
+ICOL_SHADEWALL = ISTURB_MIN * 10 + 3  # column_varcon.f90:27 (INTEGER)
+ICOL_ROAD_IMPERV = ISTURB_MIN * 10 + 4  # column_varcon.f90:28 (INTEGER)
+ICOL_ROAD_PERV = ISTURB_MIN * 10 + 5  # column_varcon.f90:29 (INTEGER)
 
 # ----- subprogram-local parameters
 IS_HYDROLOGICALLY_ACTIVE__SUBNAME = 'is_hydrologically_active'  # local param subname in is_hydrologically_active
