@@ -1,0 +1,14 @@
+fortran:elm_driver
+  [ok ] frontend   elm                       
+  [ok ] transform  translate.elm               22 deferred block(s)
+  [ok ] verifier   static.rwset                sampled: 18 blocks match; waived elm_drv/B015: framework stub: t_startf; elm_drv/B017: framework stub: t_stopf; elm_drv/B027: framework stub: t_startf; elm_drv/B029: framework stub: t_stopf; elm_drv/B034: framework stub: t_startf; elm_drv/B036: framework stub: t_stopf; elm_drv/B038: framework stub: t_startf; elm_drv/B040: framework stub: t_stopf
+  [ok ] oracle     dump-replay                 dump-replay:elm_driver:f294655b9f47bc77
+  [ok ] verifier   differential.bitexact       bit_exact: 333312 points across 1 subprogram(s), all bit-exact
+  [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
+  [ok ] store      fs-evidence                 3 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_elm_driver/47fe31ab0730118bb3f9c1d441076088ea4dfa132273a8d163ee5513bddf70b3.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_elm_driver/38e36d3304dca88d89aa02a60e171434a0c9252cfafe14417bb08b26c50de66c.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_elm_driver/208b2498e2408c002dc641d169f6ac332fe809208dba3f6389bec03b29210f29.json
+
+1 unit(s), 3 verdict(s), all passed
+exit 0

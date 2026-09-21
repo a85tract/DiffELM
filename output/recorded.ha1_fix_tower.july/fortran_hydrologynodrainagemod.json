@@ -1,0 +1,9 @@
+{
+  "output": "output",
+  "oracle": "dump-replay",
+  "stages": {
+    "dump-replay": {
+      "dumps": "output/recorded.ha1_fix_tower.july/dumps/fortran_hydrologynodrainagemod"
+    }
+  }
+}

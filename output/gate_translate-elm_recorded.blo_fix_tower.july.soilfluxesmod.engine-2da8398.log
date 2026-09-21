@@ -1,0 +1,14 @@
+fortran:soilfluxesmod
+  [ok ] frontend   elm                       
+  [ok ] transform  translate.elm             
+  [ok ] verifier   static.rwset                sampled: 1 blocks match
+  [ok ] oracle     dump-replay                 dump-replay:soilfluxesmod:861b6d3eed9ae045
+  [ok ] verifier   differential.bitexact       bit_exact: 226176 points across 1 subprogram(s), all bit-exact
+  [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
+  [ok ] store      fs-evidence                 3 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_soilfluxesmod/eb4f4ad9c299a8064e8199a13ca853eb3a568599d74005decf93ec87b674a682.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_soilfluxesmod/0333c58394317841de59c84a633b8db55a613cfad253a532f452b99cdcee0b80.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_soilfluxesmod/3d33f6aecf2321d4d8ff06150c51c8c92d5c6b31b7c3bf3e67f793debe2b8035.json
+
+1 unit(s), 3 verdict(s), all passed
+exit 0

@@ -1,0 +1,15 @@
+{
+  "output": "output",
+  "oracle": "dump-replay",
+  "stages": {
+    "dump-replay": {
+      "dumps": "output/recorded.ha1_fix_tower.july/dumps/fortran_canopyfluxesmod"
+    },
+    "differential.tolerance": {
+      "ulp_gate": 1000000000000000000000000000000,
+      "rel_gate": 1e+300,
+      "_note": "derivative-only run: the value gate is opened so the finite-derivative stage runs; its own verdict is in the plain port-elm run"
+    }
+  },
+  "derivatives": true
+}

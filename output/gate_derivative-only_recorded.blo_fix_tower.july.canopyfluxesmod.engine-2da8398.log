@@ -1,0 +1,12 @@
+fortran:canopyfluxesmod
+  [ok ] frontend   elm                       
+  [ok ] transform  port.elm-jax              
+  [ok ] oracle     dump-replay                 dump-replay:canopyfluxesmod:6fb3ed9255e95f4a
+  [ok ] verifier   differential.tolerance      ulp_bounded: every one of 2139744 points within 4358393723759886336 ULP (gate 1000000000000000000000000000000)
+  [ok ] verifier   differential.finite-derivative  sampled: 1993920 finite-valued output point(s) over 1488 recorded sample(s) x 1 direction(s) across 1 subprogram(s), every forward-mode derivative finite; 49 static input(s) not differentiated: allocationmod__nu_com_leaf_physiology, bounds__begc, bounds__begp, bounds__endc, bounds__endp, canopystatetype__perchroot, canopystatetype__perchroot_alt, elm_time_manager__get_step_size, and 41 more on the metrics
+  [ok ] store      fs-evidence                 2 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/edf447db3add7faac6b15e975fbf1f4d20ccb232fc28fd3017417d046b620b98.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/b2279e2fd0a3679b45d4f47da76cbb75e56a2b6fe928235edb65eea2d5d22df2.json
+
+1 unit(s), 2 verdict(s), all passed
+exit 0

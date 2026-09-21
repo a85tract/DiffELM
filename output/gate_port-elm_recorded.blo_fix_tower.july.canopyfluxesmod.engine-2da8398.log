@@ -1,0 +1,10 @@
+fortran:canopyfluxesmod
+  [ok ] frontend   elm                       
+  [ok ] transform  port.elm-jax              
+  [ok ] oracle     dump-replay                 dump-replay:canopyfluxesmod:6fb3ed9255e95f4a
+  [FAIL] verifier   differential.tolerance      failed: a dominant element is 4358393723759886336 ULP out (gate 32); that is where a translation defect shows, not where conditioning does
+  [ok ] store      fs-evidence                 1 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/835ae2bcde610af7ae5ed9f5cd2625093c3cd317c863455c8e1d0e813986bab9.json
+
+1 unit(s), 1 verdict(s), FAILED
+exit 1

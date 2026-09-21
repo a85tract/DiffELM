@@ -1,0 +1,14 @@
+fortran:canopyfluxesmod
+  [ok ] frontend   elm                       
+  [ok ] transform  translate.elm             
+  [ok ] verifier   static.rwset                sampled: 1 blocks match
+  [ok ] oracle     dump-replay                 dump-replay:canopyfluxesmod:69c7631fb33283ca
+  [ok ] verifier   differential.bitexact       bit_exact: 2276640 points across 1 subprogram(s), all bit-exact
+  [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
+  [ok ] store      fs-evidence                 3 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/f1e41fb6d2bc8db6a16e4b26835e5ee40db5f95e734ffd9d53da2f04d27c73d5.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/e6532c60970d5e4bf31bcdfb7c7effdd79141181341cd16d0eb8761610377a64.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/95e8b18d6d937ecf52aabe6785511282be0f0a4c45d8951bcfb486357598918e.json
+
+1 unit(s), 3 verdict(s), all passed
+exit 0

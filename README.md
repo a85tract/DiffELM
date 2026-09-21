@@ -528,3 +528,57 @@ rsync -a --exclude __pycache__ --exclude staged --exclude '*.f90' --exclude '*.F
     ../../recast-elm/output/evidence ../../recast-elm/output/recorded* \
     ../../recast-elm/output/fortran_photosynthesismod.plans.json ../../recast-elm/output/*.log output/
 ```
+
+**Re-gated 2026-09-20 at engine `2da8398`, on the fixed model at both
+sites.** RecastEngine-Pro #106 (a companion port carried one flat argument
+fewer than the unit's own; the cause was a module-record cache keyed on the
+path alone) landed that day; `translate_diff.py` at `2da8398` finds every
+candidate here byte-identical to the baseline (151 + 93 files), so the
+Photosynthesis and CanopyFluxes verdicts above stand unchanged. The new
+gates are on two recordings of ELM with its radiation calendar day fixed
+and the towers' own meteorology (recast-elm `case/us_blo_gswp3/NOTES.md`,
+"The towers' own weather, and a bug in the model's sun"):
+`recorded.blo_fix_tower.july` (US-Blo, July 2004, near-uniform roots, steps
+87601-89088) and `recorded.ha1_fix_tower.july` (US-Ha1, July 1995, steps
+17521-19008), seven probes each on the whole-step tree, 1488 calls per
+probe. Both were recorded twice: the first pair had lost the calendar-day
+SourceMod to the recorder's installation (recast-elm PR #2) and is
+discarded. Reading each recording run's own July against its spin-up's
+turned up a second ELM bypass-mode finding, measured in the same notes:
+**a run restarted mid-year reads the bypass forcing one hour earlier than
+the continuous run did** (`lnd_import_export.F90`'s `nstep .gt. 3` guard
+skips the first index advances at a cold start). The gates below are
+kernel-against-recording and unaffected; the recorded model is the
+restarted one.
+
+| recording | routine | gate | points | verdict |
+|---|---|---|---|---|
+| US-Blo July 2004 | CanopyFluxes | NumPy translation | 2,139,744 | bit-exact, every point |
+| US-Blo July 2004 | CanopyHydrology | NumPy translation | 2,617,392 | bit-exact |
+| US-Blo July 2004 | HydrologyDrainage | NumPy translation | 1,261,824 | bit-exact |
+| US-Blo July 2004 | SoilFluxes | NumPy translation | 226,176 | bit-exact |
+| US-Blo July 2004 | elm_drv_patch2col | NumPy translation | 333,312 | bit-exact |
+| US-Ha1 July 1995 | CanopyFluxes | NumPy translation | 2,276,640 | bit-exact, every point |
+| US-Ha1 July 1995 | CanopyHydrology | NumPy translation | 2,638,224 | bit-exact |
+| US-Ha1 July 1995 | HydrologyDrainage | NumPy translation | 1,261,824 | bit-exact |
+| US-Ha1 July 1995 | SoilFluxes | NumPy translation | 260,400 | bit-exact |
+| US-Ha1 July 1995 | elm_drv_patch2col | NumPy translation | 357,120 | bit-exact |
+| both | HydrologyNoDrainage, SoilTemperature | `static.rwset` | -- | stopped before the comparison: the emitter's lower-bound offset `(1) - (-nlevsno + 1)` scored as a read the source does not make (RecastEngine-Pro #107) |
+| US-Blo July 2004 | CanopyFluxes | JAX value | 2,139,744 | 2,057,060 bit-exact; **red** on `veg_ws__h2ocan`'s zero straddle, 89 of 1488 steps; the other 1399 steps: dominant ULP median 89, p99 7,254, max 6.1e6 (#81) |
+| US-Ha1 July 1995 | CanopyFluxes | JAX value | 2,276,640 | 2,133,574 bit-exact; **red** on the same straddle, 58 steps; the other 1430: median 176, p99 31,862, max 565,810 (#81) |
+| US-Blo July 2004 | CanopyFluxes | JAX derivative | 1,993,920 | every forward-mode derivative finite; 254 inputs differentiated, 49 static |
+| US-Ha1 July 1995 | CanopyFluxes | JAX derivative | 2,130,816 | every forward-mode derivative finite |
+
+The derivative gate is the second stage of `port-elm` and does not run once
+the value gate is red, so the `gate_derivative-only_*` runs open the value
+gate (`stages.differential.tolerance.ulp_gate` at 1e30, in the
+`*.derivative_only.json` configs) to reach it; the value verdict in those
+two files is not a verdict. These gates ran on each recording's own
+`staged/` copy (the whole-step closure, `staged_step_up2`), whose
+CanopyFluxes port differs from the baseline candidate here only in the
+companion and type files that closure adds; the baseline stays the
+`output/staged` port that `translate_diff.py` checks. The fixed-model
+elasticities of the CanopyFluxes kernel at both sites are in recast-elm
+(`fits/elasticities_*_fix_tower_engine2da8398.json`, tabulated in the
+notes): the temperature-deactivation sensitivities that led under
+January's sun collapse, and Harvard Forest's turn negative.
