@@ -563,11 +563,23 @@ restarted one.
 | US-Ha1 July 1995 | HydrologyDrainage | NumPy translation | 1,261,824 | bit-exact |
 | US-Ha1 July 1995 | SoilFluxes | NumPy translation | 260,400 | bit-exact |
 | US-Ha1 July 1995 | elm_drv_patch2col | NumPy translation | 357,120 | bit-exact |
-| both | HydrologyNoDrainage, SoilTemperature | `static.rwset` | -- | stopped before the comparison: the emitter's lower-bound offset `(1) - (-nlevsno + 1)` scored as a read the source does not make (RecastEngine-Pro #107) |
+| US-Blo July 2004 | HydrologyNoDrainage | NumPy translation (`38d2a7c`) | 4,577,087 | bit-exact, every point; 2 public helpers declared ungated (compared inside the probed routine) |
+| US-Ha1 July 1995 | HydrologyNoDrainage | NumPy translation (`38d2a7c`) | 4,591,967 | bit-exact, every point |
+| US-Blo July 2004 | SoilTemperature | NumPy translation (`38d2a7c`) | 1,929,936 | **red**: 3,244 points at up to 1.9e-11 relative (153,728 ULP), the banded solve `_f_dgbsv` against the run's LAPACK (RecastEngine-Pro #109); 1,926,692 bit-exact; 85 public helpers declared ungated |
+| US-Ha1 July 1995 | SoilTemperature | NumPy translation (`38d2a7c`) | 1,934,400 | **red**: 2,024 points at up to 1.4e-11 relative, same solve (#109) |
 | US-Blo July 2004 | CanopyFluxes | JAX value | 2,139,744 | 2,057,060 bit-exact; **red** on `veg_ws__h2ocan`'s zero straddle, 89 of 1488 steps; the other 1399 steps: dominant ULP median 89, p99 7,254, max 6.1e6 (#81) |
 | US-Ha1 July 1995 | CanopyFluxes | JAX value | 2,276,640 | 2,133,574 bit-exact; **red** on the same straddle, 58 steps; the other 1430: median 176, p99 31,862, max 565,810 (#81) |
 | US-Blo July 2004 | CanopyFluxes | JAX derivative | 1,993,920 | every forward-mode derivative finite; 254 inputs differentiated, 49 static |
 | US-Ha1 July 1995 | CanopyFluxes | JAX derivative | 2,130,816 | every forward-mode derivative finite |
+
+Both units first stopped at `static.rwset` on the emitter's lower-bound offset
+`(1) - (-nlevsno + 1)`, scored as a read the source does not make
+(RecastEngine-Pro #107, fixed in #108 at `38d2a7c`: the source side now
+scores a subscript's lower-bound reads per axis, and for directly
+subscripted components too). Past it, the bit-exact gate asked for the
+public helpers the recording never probed -- ELM exports SoilTemperature's
+forty -- which recast-elm's recorder now declares with their reason
+(recast-elm PR #3; the `ungated` key in the two units' configs here).
 
 The derivative gate is the second stage of `port-elm` and does not run once
 the value gate is red, so the `gate_derivative-only_*` runs open the value

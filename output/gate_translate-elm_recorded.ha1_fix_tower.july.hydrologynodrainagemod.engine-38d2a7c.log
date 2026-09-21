@@ -1,0 +1,14 @@
+fortran:hydrologynodrainagemod
+  [ok ] frontend   elm                       
+  [ok ] transform  translate.elm             
+  [ok ] verifier   static.rwset                sampled: 3 blocks match
+  [ok ] oracle     dump-replay                 dump-replay:hydrologynodrainagemod:ee7ae0dfc15fc54d
+  [ok ] verifier   differential.bitexact       bit_exact: 4591967 points across 1 subprogram(s), all bit-exact; 2 subprogram(s) ungated, no reference: eval_tsl_moist_tend (public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it), store_tsl_moisture (public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it)
+  [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
+  [ok ] store      fs-evidence                 3 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologynodrainagemod/5c1a9fe3525bd20e070237fefeaade650d24cf1bfab18e635567d5dfad675fa4.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologynodrainagemod/ecf87573f7ebc9a5899b569dd8dfc6eaf1b3253fe46f4162028966fe0dd41e11.json
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologynodrainagemod/b588f290cf72b9c0fa7da33b1165e9b60682841abfed4ff8ba9e6c2450e82067.json
+
+1 unit(s), 3 verdict(s), all passed
+exit 0

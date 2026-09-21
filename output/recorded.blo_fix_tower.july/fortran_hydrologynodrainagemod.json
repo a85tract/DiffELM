@@ -5,5 +5,11 @@
     "dump-replay": {
       "dumps": "output/recorded.blo_fix_tower.july/dumps/fortran_hydrologynodrainagemod"
     }
+  },
+  "ungated": {
+    "store_tsl_moisture": "public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it",
+    "store_tsl_moisture_flat": "public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it",
+    "eval_tsl_moist_tend": "public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it",
+    "eval_tsl_moist_tend_flat": "public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it"
   }
 }
