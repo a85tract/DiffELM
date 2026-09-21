@@ -567,6 +567,8 @@ restarted one.
 | US-Ha1 July 1995 | HydrologyNoDrainage | NumPy translation (`38d2a7c`) | 4,591,967 | bit-exact, every point |
 | US-Blo July 2004 | SoilTemperature | NumPy translation (`38d2a7c`) | 1,929,936 | **red**: 3,244 points at up to 1.9e-11 relative (153,728 ULP), the banded solve `_f_dgbsv` against the run's LAPACK (RecastEngine-Pro #109); 1,926,692 bit-exact; 85 public helpers declared ungated |
 | US-Ha1 July 1995 | SoilTemperature | NumPy translation (`38d2a7c`) | 1,934,400 | **red**: 2,024 points at up to 1.4e-11 relative, same solve (#109) |
+| US-Blo July 2004 | SoilTemperature | NumPy translation (`684aeb7`, PR #110) | 1,929,936 | **toleranced**: the gate names `dgbsv` as stood in for on the candidate side only, every differing point downstream of it, 1,926,692 bit-exact, max_rel 1.9e-11 within the granted `stood_in_rtol` 1e-10 (recast-elm PR #4) |
+| US-Ha1 July 1995 | SoilTemperature | NumPy translation (`684aeb7`, PR #110) | 1,934,400 | **toleranced**: same, 1,932,376 bit-exact, max_rel 1.4e-11 within 1e-10 |
 | US-Blo July 2004 | CanopyFluxes | JAX value | 2,139,744 | 2,057,060 bit-exact; **red** on `veg_ws__h2ocan`'s zero straddle, 89 of 1488 steps; the other 1399 steps: dominant ULP median 89, p99 7,254, max 6.1e6 (#81) |
 | US-Ha1 July 1995 | CanopyFluxes | JAX value | 2,276,640 | 2,133,574 bit-exact; **red** on the same straddle, 58 steps; the other 1430: median 176, p99 31,862, max 565,810 (#81) |
 | US-Blo July 2004 | CanopyFluxes | JAX derivative | 1,993,920 | every forward-mode derivative finite; 254 inputs differentiated, 49 static |
@@ -580,6 +582,18 @@ subscripted components too). Past it, the bit-exact gate asked for the
 public helpers the recording never probed -- ELM exports SoilTemperature's
 forty -- which recast-elm's recorder now declares with their reason
 (recast-elm PR #3; the `ungated` key in the two units' configs here).
+
+SoilTemperature's red was the solve, not the translation: the candidate's
+`dgbsv` is recast's own reference implementation, in textbook order, and
+the recording's is the system LAPACK. RecastEngine-Pro PR #110 (issue #109)
+has the transform record what it stood in for and which subprograms reach
+it, and the gate judge those apart -- named on the verdict, bit-exact
+required everywhere else, and a relative tolerance only where the operator
+grants one (`stages.differential.bitexact.stood_in_rtol`). recast-elm PR
+#4 grants SoilTemperature 1e-10, one order over the worst measured, with
+the reasoning in `conventions.STOOD_IN_RTOL`. The `*.engine-109.log` runs
+and the `fortran_soiltemperaturemod.stood_in.json` configs here are those
+gates; with them, no unit of the seven-link step is red at the NumPy tier.
 
 The derivative gate is the second stage of `port-elm` and does not run once
 the value gate is red, so the `gate_derivative-only_*` runs open the value
