@@ -34,365 +34,143 @@ def _array_normalization_2d_k_impl(which_dim, arr2d_inout):
     arr_sum = jnp.float64(0.0)
     sz1 = jnp.size(arr2d_inout, axis=1 - 1)
     sz2 = jnp.size(arr2d_inout, axis=2 - 1)
+
+    def _true_16(_c):
+        arr_sum, arr2d_inout = _c
+
+        def _body_7(j2, _c):
+            arr_sum, arr2d_inout = _c
+
+            def _true_6(_c):
+                arr_sum, arr2d_inout = _c
+                arr_sum = jnp.float64(0.0)
+
+                def _body_2(j1, _c):
+                    arr_sum, = _c
+
+                    def _true_1(_c):
+                        arr_sum, = _c
+                        arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
+                        return (arr_sum,)
+
+                    def _false_1(_c):
+                        arr_sum, = _c
+                        return (arr_sum,)
+                    arr_sum, = lax.cond(j1 < sz1 + 1, _true_1, _false_1, (arr_sum,))
+                    return (arr_sum,)
+                arr_sum, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_2, (arr_sum,))
+
+                def _true_5(_c):
+                    arr2d_inout, = _c
+
+                    def _body_4(j1, _c):
+                        arr2d_inout, = _c
+
+                        def _true_3(_c):
+                            arr2d_inout, = _c
+                            arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
+                            return (arr2d_inout,)
+
+                        def _false_3(_c):
+                            arr2d_inout, = _c
+                            return (arr2d_inout,)
+                        arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_3, _false_3, (arr2d_inout,))
+                        return (arr2d_inout,)
+                    arr2d_inout, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_4, (arr2d_inout,))
+                    return (arr2d_inout,)
+
+                def _false_5(_c):
+                    arr2d_inout, = _c
+                    return (arr2d_inout,)
+                arr2d_inout, = lax.cond(arr_sum != 0.0, _true_5, _false_5, (arr2d_inout,))
+                return (arr_sum, arr2d_inout)
+
+            def _false_6(_c):
+                arr_sum, arr2d_inout = _c
+                return (arr_sum, arr2d_inout)
+            arr_sum, arr2d_inout = lax.cond(j2 < sz2 + 1, _true_6, _false_6, (arr_sum, arr2d_inout))
+            return (arr_sum, arr2d_inout)
+        arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[1] + 1, _body_7, (arr_sum, arr2d_inout))
+        return (arr_sum, arr2d_inout)
+
+    def _false_16(_c):
+        arr_sum, arr2d_inout = _c
+
+        def _true_15(_c):
+            arr_sum, arr2d_inout = _c
+
+            def _body_14(j1, _c):
+                arr_sum, arr2d_inout = _c
+
+                def _true_13(_c):
+                    arr_sum, arr2d_inout = _c
+                    arr_sum = jnp.float64(0.0)
+
+                    def _body_9(j2, _c):
+                        arr_sum, = _c
+
+                        def _true_8(_c):
+                            arr_sum, = _c
+                            arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
+                            return (arr_sum,)
+
+                        def _false_8(_c):
+                            arr_sum, = _c
+                            return (arr_sum,)
+                        arr_sum, = lax.cond(j2 < sz2 + 1, _true_8, _false_8, (arr_sum,))
+                        return (arr_sum,)
+                    arr_sum, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_9, (arr_sum,))
+
+                    def _true_12(_c):
+                        arr2d_inout, = _c
+
+                        def _body_11(j2, _c):
+                            arr2d_inout, = _c
+
+                            def _true_10(_c):
+                                arr2d_inout, = _c
+                                arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
+                                return (arr2d_inout,)
+
+                            def _false_10(_c):
+                                arr2d_inout, = _c
+                                return (arr2d_inout,)
+                            arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_10, _false_10, (arr2d_inout,))
+                            return (arr2d_inout,)
+                        arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_11, (arr2d_inout,))
+                        return (arr2d_inout,)
+
+                    def _false_12(_c):
+                        arr2d_inout, = _c
+                        return (arr2d_inout,)
+                    arr2d_inout, = lax.cond(jnp.logical_or(arr_sum > 0.0, arr_sum < 0.0), _true_12, _false_12, (arr2d_inout,))
+                    return (arr_sum, arr2d_inout)
+
+                def _false_13(_c):
+                    arr_sum, arr2d_inout = _c
+                    return (arr_sum, arr2d_inout)
+                arr_sum, arr2d_inout = lax.cond(j1 < sz1 + 1, _true_13, _false_13, (arr_sum, arr2d_inout))
+                return (arr_sum, arr2d_inout)
+            arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[0] + 1, _body_14, (arr_sum, arr2d_inout))
+            return (arr_sum, arr2d_inout)
+
+        def _false_15(_c):
+            arr_sum, arr2d_inout = _c
+            return (arr_sum, arr2d_inout)
+        if _f_concrete(which_dim == 2):
+            if which_dim == 2:
+                arr_sum, arr2d_inout = _true_15((arr_sum, arr2d_inout))
+            else:
+                arr_sum, arr2d_inout = _false_15((arr_sum, arr2d_inout))
+        else:
+            arr_sum, arr2d_inout = lax.cond(which_dim == 2, _true_15, _false_15, (arr_sum, arr2d_inout))
+        return (arr_sum, arr2d_inout)
     if _f_concrete(which_dim == 1):
         if which_dim == 1:
-
-            def _body_7(j2, _c):
-                arr_sum, arr2d_inout = _c
-
-                def _true_6(_c):
-                    arr_sum, arr2d_inout = _c
-                    arr_sum = jnp.float64(0.0)
-
-                    def _body_2(j1, _c):
-                        arr_sum, = _c
-
-                        def _true_1(_c):
-                            arr_sum, = _c
-                            arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
-                            return (arr_sum,)
-
-                        def _false_1(_c):
-                            arr_sum, = _c
-                            return (arr_sum,)
-                        arr_sum, = lax.cond(j1 < sz1 + 1, _true_1, _false_1, (arr_sum,))
-                        return (arr_sum,)
-                    arr_sum, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_2, (arr_sum,))
-
-                    def _true_5(_c):
-                        arr2d_inout, = _c
-
-                        def _body_4(j1, _c):
-                            arr2d_inout, = _c
-
-                            def _true_3(_c):
-                                arr2d_inout, = _c
-                                arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
-                                return (arr2d_inout,)
-
-                            def _false_3(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_3, _false_3, (arr2d_inout,))
-                            return (arr2d_inout,)
-                        arr2d_inout, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_4, (arr2d_inout,))
-                        return (arr2d_inout,)
-
-                    def _false_5(_c):
-                        arr2d_inout, = _c
-                        return (arr2d_inout,)
-                    arr2d_inout, = lax.cond(arr_sum != 0.0, _true_5, _false_5, (arr2d_inout,))
-                    return (arr_sum, arr2d_inout)
-
-                def _false_6(_c):
-                    arr_sum, arr2d_inout = _c
-                    return (arr_sum, arr2d_inout)
-                arr_sum, arr2d_inout = lax.cond(j2 < sz2 + 1, _true_6, _false_6, (arr_sum, arr2d_inout))
-                return (arr_sum, arr2d_inout)
-            arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[1] + 1, _body_7, (arr_sum, arr2d_inout))
-        elif _f_concrete(which_dim == 2):
-            if which_dim == 2:
-
-                def _body_14(j1, _c):
-                    arr_sum, arr2d_inout = _c
-
-                    def _true_13(_c):
-                        arr_sum, arr2d_inout = _c
-                        arr_sum = jnp.float64(0.0)
-
-                        def _body_9(j2, _c):
-                            arr_sum, = _c
-
-                            def _true_8(_c):
-                                arr_sum, = _c
-                                arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
-                                return (arr_sum,)
-
-                            def _false_8(_c):
-                                arr_sum, = _c
-                                return (arr_sum,)
-                            arr_sum, = lax.cond(j2 < sz2 + 1, _true_8, _false_8, (arr_sum,))
-                            return (arr_sum,)
-                        arr_sum, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_9, (arr_sum,))
-
-                        def _true_12(_c):
-                            arr2d_inout, = _c
-
-                            def _body_11(j2, _c):
-                                arr2d_inout, = _c
-
-                                def _true_10(_c):
-                                    arr2d_inout, = _c
-                                    arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
-                                    return (arr2d_inout,)
-
-                                def _false_10(_c):
-                                    arr2d_inout, = _c
-                                    return (arr2d_inout,)
-                                arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_10, _false_10, (arr2d_inout,))
-                                return (arr2d_inout,)
-                            arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_11, (arr2d_inout,))
-                            return (arr2d_inout,)
-
-                        def _false_12(_c):
-                            arr2d_inout, = _c
-                            return (arr2d_inout,)
-                        arr2d_inout, = lax.cond(jnp.logical_or(arr_sum > 0.0, arr_sum < 0.0), _true_12, _false_12, (arr2d_inout,))
-                        return (arr_sum, arr2d_inout)
-
-                    def _false_13(_c):
-                        arr_sum, arr2d_inout = _c
-                        return (arr_sum, arr2d_inout)
-                    arr_sum, arr2d_inout = lax.cond(j1 < sz1 + 1, _true_13, _false_13, (arr_sum, arr2d_inout))
-                    return (arr_sum, arr2d_inout)
-                arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[0] + 1, _body_14, (arr_sum, arr2d_inout))
+            arr_sum, arr2d_inout = _true_16((arr_sum, arr2d_inout))
         else:
-
-            def _true_15(_c):
-                arr_sum, arr2d_inout = _c
-
-                def _body_14(j1, _c):
-                    arr_sum, arr2d_inout = _c
-
-                    def _true_13(_c):
-                        arr_sum, arr2d_inout = _c
-                        arr_sum = jnp.float64(0.0)
-
-                        def _body_9(j2, _c):
-                            arr_sum, = _c
-
-                            def _true_8(_c):
-                                arr_sum, = _c
-                                arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
-                                return (arr_sum,)
-
-                            def _false_8(_c):
-                                arr_sum, = _c
-                                return (arr_sum,)
-                            arr_sum, = lax.cond(j2 < sz2 + 1, _true_8, _false_8, (arr_sum,))
-                            return (arr_sum,)
-                        arr_sum, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_9, (arr_sum,))
-
-                        def _true_12(_c):
-                            arr2d_inout, = _c
-
-                            def _body_11(j2, _c):
-                                arr2d_inout, = _c
-
-                                def _true_10(_c):
-                                    arr2d_inout, = _c
-                                    arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
-                                    return (arr2d_inout,)
-
-                                def _false_10(_c):
-                                    arr2d_inout, = _c
-                                    return (arr2d_inout,)
-                                arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_10, _false_10, (arr2d_inout,))
-                                return (arr2d_inout,)
-                            arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_11, (arr2d_inout,))
-                            return (arr2d_inout,)
-
-                        def _false_12(_c):
-                            arr2d_inout, = _c
-                            return (arr2d_inout,)
-                        arr2d_inout, = lax.cond(jnp.logical_or(arr_sum > 0.0, arr_sum < 0.0), _true_12, _false_12, (arr2d_inout,))
-                        return (arr_sum, arr2d_inout)
-
-                    def _false_13(_c):
-                        arr_sum, arr2d_inout = _c
-                        return (arr_sum, arr2d_inout)
-                    arr_sum, arr2d_inout = lax.cond(j1 < sz1 + 1, _true_13, _false_13, (arr_sum, arr2d_inout))
-                    return (arr_sum, arr2d_inout)
-                arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[0] + 1, _body_14, (arr_sum, arr2d_inout))
-                return (arr_sum, arr2d_inout)
-
-            def _false_15(_c):
-                arr_sum, arr2d_inout = _c
-                return (arr_sum, arr2d_inout)
-            arr_sum, arr2d_inout = lax.cond(which_dim == 2, _true_15, _false_15, (arr_sum, arr2d_inout))
+            arr_sum, arr2d_inout = _false_16((arr_sum, arr2d_inout))
     else:
-
-        def _true_16(_c):
-            arr_sum, arr2d_inout = _c
-
-            def _body_7(j2, _c):
-                arr_sum, arr2d_inout = _c
-
-                def _true_6(_c):
-                    arr_sum, arr2d_inout = _c
-                    arr_sum = jnp.float64(0.0)
-
-                    def _body_2(j1, _c):
-                        arr_sum, = _c
-
-                        def _true_1(_c):
-                            arr_sum, = _c
-                            arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
-                            return (arr_sum,)
-
-                        def _false_1(_c):
-                            arr_sum, = _c
-                            return (arr_sum,)
-                        arr_sum, = lax.cond(j1 < sz1 + 1, _true_1, _false_1, (arr_sum,))
-                        return (arr_sum,)
-                    arr_sum, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_2, (arr_sum,))
-
-                    def _true_5(_c):
-                        arr2d_inout, = _c
-
-                        def _body_4(j1, _c):
-                            arr2d_inout, = _c
-
-                            def _true_3(_c):
-                                arr2d_inout, = _c
-                                arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
-                                return (arr2d_inout,)
-
-                            def _false_3(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_3, _false_3, (arr2d_inout,))
-                            return (arr2d_inout,)
-                        arr2d_inout, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_4, (arr2d_inout,))
-                        return (arr2d_inout,)
-
-                    def _false_5(_c):
-                        arr2d_inout, = _c
-                        return (arr2d_inout,)
-                    arr2d_inout, = lax.cond(arr_sum != 0.0, _true_5, _false_5, (arr2d_inout,))
-                    return (arr_sum, arr2d_inout)
-
-                def _false_6(_c):
-                    arr_sum, arr2d_inout = _c
-                    return (arr_sum, arr2d_inout)
-                arr_sum, arr2d_inout = lax.cond(j2 < sz2 + 1, _true_6, _false_6, (arr_sum, arr2d_inout))
-                return (arr_sum, arr2d_inout)
-            arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[1] + 1, _body_7, (arr_sum, arr2d_inout))
-            return (arr_sum, arr2d_inout)
-
-        def _false_16(_c):
-            arr_sum, arr2d_inout = _c
-            if _f_concrete(which_dim == 2):
-                if which_dim == 2:
-
-                    def _body_14(j1, _c):
-                        arr_sum, arr2d_inout = _c
-
-                        def _true_13(_c):
-                            arr_sum, arr2d_inout = _c
-                            arr_sum = jnp.float64(0.0)
-
-                            def _body_9(j2, _c):
-                                arr_sum, = _c
-
-                                def _true_8(_c):
-                                    arr_sum, = _c
-                                    arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
-                                    return (arr_sum,)
-
-                                def _false_8(_c):
-                                    arr_sum, = _c
-                                    return (arr_sum,)
-                                arr_sum, = lax.cond(j2 < sz2 + 1, _true_8, _false_8, (arr_sum,))
-                                return (arr_sum,)
-                            arr_sum, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_9, (arr_sum,))
-
-                            def _true_12(_c):
-                                arr2d_inout, = _c
-
-                                def _body_11(j2, _c):
-                                    arr2d_inout, = _c
-
-                                    def _true_10(_c):
-                                        arr2d_inout, = _c
-                                        arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
-                                        return (arr2d_inout,)
-
-                                    def _false_10(_c):
-                                        arr2d_inout, = _c
-                                        return (arr2d_inout,)
-                                    arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_10, _false_10, (arr2d_inout,))
-                                    return (arr2d_inout,)
-                                arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_11, (arr2d_inout,))
-                                return (arr2d_inout,)
-
-                            def _false_12(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(jnp.logical_or(arr_sum > 0.0, arr_sum < 0.0), _true_12, _false_12, (arr2d_inout,))
-                            return (arr_sum, arr2d_inout)
-
-                        def _false_13(_c):
-                            arr_sum, arr2d_inout = _c
-                            return (arr_sum, arr2d_inout)
-                        arr_sum, arr2d_inout = lax.cond(j1 < sz1 + 1, _true_13, _false_13, (arr_sum, arr2d_inout))
-                        return (arr_sum, arr2d_inout)
-                    arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[0] + 1, _body_14, (arr_sum, arr2d_inout))
-            else:
-
-                def _true_15(_c):
-                    arr_sum, arr2d_inout = _c
-
-                    def _body_14(j1, _c):
-                        arr_sum, arr2d_inout = _c
-
-                        def _true_13(_c):
-                            arr_sum, arr2d_inout = _c
-                            arr_sum = jnp.float64(0.0)
-
-                            def _body_9(j2, _c):
-                                arr_sum, = _c
-
-                                def _true_8(_c):
-                                    arr_sum, = _c
-                                    arr_sum = arr_sum + arr2d_inout[j1 - 1, j2 - 1]
-                                    return (arr_sum,)
-
-                                def _false_8(_c):
-                                    arr_sum, = _c
-                                    return (arr_sum,)
-                                arr_sum, = lax.cond(j2 < sz2 + 1, _true_8, _false_8, (arr_sum,))
-                                return (arr_sum,)
-                            arr_sum, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_9, (arr_sum,))
-
-                            def _true_12(_c):
-                                arr2d_inout, = _c
-
-                                def _body_11(j2, _c):
-                                    arr2d_inout, = _c
-
-                                    def _true_10(_c):
-                                        arr2d_inout, = _c
-                                        arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr_sum)
-                                        return (arr2d_inout,)
-
-                                    def _false_10(_c):
-                                        arr2d_inout, = _c
-                                        return (arr2d_inout,)
-                                    arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_10, _false_10, (arr2d_inout,))
-                                    return (arr2d_inout,)
-                                arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_11, (arr2d_inout,))
-                                return (arr2d_inout,)
-
-                            def _false_12(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(jnp.logical_or(arr_sum > 0.0, arr_sum < 0.0), _true_12, _false_12, (arr2d_inout,))
-                            return (arr_sum, arr2d_inout)
-
-                        def _false_13(_c):
-                            arr_sum, arr2d_inout = _c
-                            return (arr_sum, arr2d_inout)
-                        arr_sum, arr2d_inout = lax.cond(j1 < sz1 + 1, _true_13, _false_13, (arr_sum, arr2d_inout))
-                        return (arr_sum, arr2d_inout)
-                    arr_sum, arr2d_inout = _f_fori(1, arr2d_inout.shape[0] + 1, _body_14, (arr_sum, arr2d_inout))
-                    return (arr_sum, arr2d_inout)
-
-                def _false_15(_c):
-                    arr_sum, arr2d_inout = _c
-                    return (arr_sum, arr2d_inout)
-                arr_sum, arr2d_inout = lax.cond(which_dim == 2, _true_15, _false_15, (arr_sum, arr2d_inout))
-            return (arr_sum, arr2d_inout)
         arr_sum, arr2d_inout = lax.cond(which_dim == 1, _true_16, _false_16, (arr_sum, arr2d_inout))
     return arr2d_inout
 
@@ -559,170 +337,96 @@ def _array_div_vector_nofilter_k_impl(arr1d_in, which_dim, arr2d_inout):
     j2 = jnp.int32(0)
     sz1 = jnp.size(arr2d_inout, axis=1 - 1)
     sz2 = jnp.size(arr2d_inout, axis=2 - 1)
+
+    def _true_11(_c):
+        arr2d_inout, = _c
+
+        def _body_5(j2, _c):
+            arr2d_inout, = _c
+
+            def _true_4(_c):
+                arr2d_inout, = _c
+
+                def _body_3(j1, _c):
+                    arr2d_inout, = _c
+
+                    def _true_2(_c):
+                        arr2d_inout, = _c
+
+                        def _true_1(_c):
+                            arr2d_inout, = _c
+                            arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr1d_in[j1 - 1])
+                            return (arr2d_inout,)
+
+                        def _false_1(_c):
+                            arr2d_inout, = _c
+                            return (arr2d_inout,)
+                        arr2d_inout, = lax.cond(arr1d_in[j1 - 1] > 0.0, _true_1, _false_1, (arr2d_inout,))
+                        return (arr2d_inout,)
+
+                    def _false_2(_c):
+                        arr2d_inout, = _c
+                        return (arr2d_inout,)
+                    arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_2, _false_2, (arr2d_inout,))
+                    return (arr2d_inout,)
+                arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_3, (arr2d_inout,))
+                return (arr2d_inout,)
+
+            def _false_4(_c):
+                arr2d_inout, = _c
+                return (arr2d_inout,)
+            arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_4, _false_4, (arr2d_inout,))
+            return (arr2d_inout,)
+        arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_5, (arr2d_inout,))
+        return (arr2d_inout,)
+
+    def _false_11(_c):
+        arr2d_inout, = _c
+
+        def _body_10(j2, _c):
+            arr2d_inout, = _c
+
+            def _true_9(_c):
+                arr2d_inout, = _c
+
+                def _body_8(j1, _c):
+                    arr2d_inout, = _c
+
+                    def _true_7(_c):
+                        arr2d_inout, = _c
+
+                        def _true_6(_c):
+                            arr2d_inout, = _c
+                            arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr1d_in[j2 - 1])
+                            return (arr2d_inout,)
+
+                        def _false_6(_c):
+                            arr2d_inout, = _c
+                            return (arr2d_inout,)
+                        arr2d_inout, = lax.cond(jnp.logical_or(arr1d_in[j2 - 1] > 0.0, arr1d_in[j2 - 1] < 0.0), _true_6, _false_6, (arr2d_inout,))
+                        return (arr2d_inout,)
+
+                    def _false_7(_c):
+                        arr2d_inout, = _c
+                        return (arr2d_inout,)
+                    arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_7, _false_7, (arr2d_inout,))
+                    return (arr2d_inout,)
+                arr2d_inout, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_8, (arr2d_inout,))
+                return (arr2d_inout,)
+
+            def _false_9(_c):
+                arr2d_inout, = _c
+                return (arr2d_inout,)
+            arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_9, _false_9, (arr2d_inout,))
+            return (arr2d_inout,)
+        arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_10, (arr2d_inout,))
+        return (arr2d_inout,)
     if _f_concrete(which_dim == 1):
         if which_dim == 1:
-
-            def _body_5(j2, _c):
-                arr2d_inout, = _c
-
-                def _true_4(_c):
-                    arr2d_inout, = _c
-
-                    def _body_3(j1, _c):
-                        arr2d_inout, = _c
-
-                        def _true_2(_c):
-                            arr2d_inout, = _c
-
-                            def _true_1(_c):
-                                arr2d_inout, = _c
-                                arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr1d_in[j1 - 1])
-                                return (arr2d_inout,)
-
-                            def _false_1(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(arr1d_in[j1 - 1] > 0.0, _true_1, _false_1, (arr2d_inout,))
-                            return (arr2d_inout,)
-
-                        def _false_2(_c):
-                            arr2d_inout, = _c
-                            return (arr2d_inout,)
-                        arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_2, _false_2, (arr2d_inout,))
-                        return (arr2d_inout,)
-                    arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_3, (arr2d_inout,))
-                    return (arr2d_inout,)
-
-                def _false_4(_c):
-                    arr2d_inout, = _c
-                    return (arr2d_inout,)
-                arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_4, _false_4, (arr2d_inout,))
-                return (arr2d_inout,)
-            arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_5, (arr2d_inout,))
+            arr2d_inout, = _true_11((arr2d_inout,))
         else:
-
-            def _body_10(j2, _c):
-                arr2d_inout, = _c
-
-                def _true_9(_c):
-                    arr2d_inout, = _c
-
-                    def _body_8(j1, _c):
-                        arr2d_inout, = _c
-
-                        def _true_7(_c):
-                            arr2d_inout, = _c
-
-                            def _true_6(_c):
-                                arr2d_inout, = _c
-                                arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr1d_in[j2 - 1])
-                                return (arr2d_inout,)
-
-                            def _false_6(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(jnp.logical_or(arr1d_in[j2 - 1] > 0.0, arr1d_in[j2 - 1] < 0.0), _true_6, _false_6, (arr2d_inout,))
-                            return (arr2d_inout,)
-
-                        def _false_7(_c):
-                            arr2d_inout, = _c
-                            return (arr2d_inout,)
-                        arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_7, _false_7, (arr2d_inout,))
-                        return (arr2d_inout,)
-                    arr2d_inout, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_8, (arr2d_inout,))
-                    return (arr2d_inout,)
-
-                def _false_9(_c):
-                    arr2d_inout, = _c
-                    return (arr2d_inout,)
-                arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_9, _false_9, (arr2d_inout,))
-                return (arr2d_inout,)
-            arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_10, (arr2d_inout,))
+            arr2d_inout, = _false_11((arr2d_inout,))
     else:
-
-        def _true_11(_c):
-            arr2d_inout, = _c
-
-            def _body_5(j2, _c):
-                arr2d_inout, = _c
-
-                def _true_4(_c):
-                    arr2d_inout, = _c
-
-                    def _body_3(j1, _c):
-                        arr2d_inout, = _c
-
-                        def _true_2(_c):
-                            arr2d_inout, = _c
-
-                            def _true_1(_c):
-                                arr2d_inout, = _c
-                                arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr1d_in[j1 - 1])
-                                return (arr2d_inout,)
-
-                            def _false_1(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(arr1d_in[j1 - 1] > 0.0, _true_1, _false_1, (arr2d_inout,))
-                            return (arr2d_inout,)
-
-                        def _false_2(_c):
-                            arr2d_inout, = _c
-                            return (arr2d_inout,)
-                        arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_2, _false_2, (arr2d_inout,))
-                        return (arr2d_inout,)
-                    arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_3, (arr2d_inout,))
-                    return (arr2d_inout,)
-
-                def _false_4(_c):
-                    arr2d_inout, = _c
-                    return (arr2d_inout,)
-                arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_4, _false_4, (arr2d_inout,))
-                return (arr2d_inout,)
-            arr2d_inout, = _f_fori(1, arr2d_inout.shape[1] + 1, _body_5, (arr2d_inout,))
-            return (arr2d_inout,)
-
-        def _false_11(_c):
-            arr2d_inout, = _c
-
-            def _body_10(j2, _c):
-                arr2d_inout, = _c
-
-                def _true_9(_c):
-                    arr2d_inout, = _c
-
-                    def _body_8(j1, _c):
-                        arr2d_inout, = _c
-
-                        def _true_7(_c):
-                            arr2d_inout, = _c
-
-                            def _true_6(_c):
-                                arr2d_inout, = _c
-                                arr2d_inout = arr2d_inout.at[j1 - 1, j2 - 1].set(arr2d_inout[j1 - 1, j2 - 1] / arr1d_in[j2 - 1])
-                                return (arr2d_inout,)
-
-                            def _false_6(_c):
-                                arr2d_inout, = _c
-                                return (arr2d_inout,)
-                            arr2d_inout, = lax.cond(jnp.logical_or(arr1d_in[j2 - 1] > 0.0, arr1d_in[j2 - 1] < 0.0), _true_6, _false_6, (arr2d_inout,))
-                            return (arr2d_inout,)
-
-                        def _false_7(_c):
-                            arr2d_inout, = _c
-                            return (arr2d_inout,)
-                        arr2d_inout, = lax.cond(j1 < sz1 + 1, _true_7, _false_7, (arr2d_inout,))
-                        return (arr2d_inout,)
-                    arr2d_inout, = _f_fori(1, arr2d_inout.shape[0] + 1, _body_8, (arr2d_inout,))
-                    return (arr2d_inout,)
-
-                def _false_9(_c):
-                    arr2d_inout, = _c
-                    return (arr2d_inout,)
-                arr2d_inout, = lax.cond(j2 < sz2 + 1, _true_9, _false_9, (arr2d_inout,))
-                return (arr2d_inout,)
-            arr2d_inout, = _f_fori(1, arr1d_in.shape[0] + 1, _body_10, (arr2d_inout,))
-            return (arr2d_inout,)
         arr2d_inout, = lax.cond(which_dim == 1, _true_11, _false_11, (arr2d_inout,))
     return arr2d_inout
 
@@ -747,41 +451,32 @@ def _maxloc__k_impl(arr):
 
     def _body_3(i, _c):
         maxloc_, _r, _ret = _c
+
+        def _true_2(_c):
+            maxloc_, _r, _ret = _c
+
+            def _true_1(_c):
+                maxloc_, _r, _ret = _c
+                maxloc_ = jnp.int32(i)
+                _r = maxloc_
+                _ret = True
+                return (maxloc_, _r, _ret)
+
+            def _false_1(_c):
+                maxloc_, _r, _ret = _c
+                return (maxloc_, _r, _ret)
+            maxloc_, _r, _ret = lax.cond(arr[i - 1] == val, _true_1, _false_1, (maxloc_, _r, _ret))
+            return (maxloc_, _r, _ret)
+
+        def _false_2(_c):
+            maxloc_, _r, _ret = _c
+            return (maxloc_, _r, _ret)
         if _f_concrete(_ret):
             if not _ret:
-
-                def _true_1(_c):
-                    maxloc_, _r, _ret = _c
-                    maxloc_ = jnp.int32(i)
-                    _r = maxloc_
-                    _ret = True
-                    return (maxloc_, _r, _ret)
-
-                def _false_1(_c):
-                    maxloc_, _r, _ret = _c
-                    return (maxloc_, _r, _ret)
-                maxloc_, _r, _ret = lax.cond(arr[i - 1] == val, _true_1, _false_1, (maxloc_, _r, _ret))
+                maxloc_, _r, _ret = _true_2((maxloc_, _r, _ret))
+            else:
+                maxloc_, _r, _ret = _false_2((maxloc_, _r, _ret))
         else:
-
-            def _true_2(_c):
-                maxloc_, _r, _ret = _c
-
-                def _true_1(_c):
-                    maxloc_, _r, _ret = _c
-                    maxloc_ = jnp.int32(i)
-                    _r = maxloc_
-                    _ret = True
-                    return (maxloc_, _r, _ret)
-
-                def _false_1(_c):
-                    maxloc_, _r, _ret = _c
-                    return (maxloc_, _r, _ret)
-                maxloc_, _r, _ret = lax.cond(arr[i - 1] == val, _true_1, _false_1, (maxloc_, _r, _ret))
-                return (maxloc_, _r, _ret)
-
-            def _false_2(_c):
-                maxloc_, _r, _ret = _c
-                return (maxloc_, _r, _ret)
             maxloc_, _r, _ret = lax.cond(jnp.logical_not(_ret), _true_2, _false_2, (maxloc_, _r, _ret))
         return (maxloc_, _r, _ret)
     maxloc_, _r, _ret = _f_fori(1, jnp.size(arr) + 1, _body_3, (maxloc_, _r, _ret), ceiling=arr.shape[0])

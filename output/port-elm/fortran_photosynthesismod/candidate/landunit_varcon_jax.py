@@ -49,22 +49,22 @@ def _landunit_is_special_k_impl(ltype):
     """L97-L121 function (machine-translated)."""
     is_special = False
     subname = LANDUNIT_IS_SPECIAL__SUBNAME
+
+    def _true_1(_c):
+        is_special, = _c
+        is_special = False
+        return (is_special,)
+
+    def _false_1(_c):
+        is_special, = _c
+        is_special = True
+        return (is_special,)
     if _f_concrete(ltype == ISTSOIL, ltype == ISTCROP):
         if ltype == ISTSOIL or ltype == ISTCROP:
-            is_special = False
+            is_special, = _true_1((is_special,))
         else:
-            is_special = True
+            is_special, = _false_1((is_special,))
     else:
-
-        def _true_1(_c):
-            is_special, = _c
-            is_special = False
-            return (is_special,)
-
-        def _false_1(_c):
-            is_special, = _c
-            is_special = True
-            return (is_special,)
         is_special, = lax.cond(jnp.logical_or(ltype == ISTSOIL, ltype == ISTCROP), _true_1, _false_1, (is_special,))
     return is_special
 

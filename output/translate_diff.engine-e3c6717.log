@@ -1,0 +1,42 @@
+engine: e3c6717 (/Users/yueqichen/agent/RecastEngine-Pro)
+staged: /Users/yueqichen/agent/recast-elm/output/staged
+baseline: /Users/yueqichen/agent/e3sm/elm-jax/output
+port-elm (port.elm-jax):
+  117 identical, 34 changed, 0 new, 0 gone
+    ~ annualfluxdribbler_jax_runtime.py: 1024 lines
+    ~ atm2lndtype_jax_runtime.py: 1024 lines
+    ~ canopystatetype_jax_runtime.py: 1024 lines
+    ~ column_varcon_jax.py: 63 lines
+    ~ column_varcon_jax_runtime.py: 1024 lines
+    ~ columndatatype_jax_runtime.py: 1024 lines
+    ~ columntype_jax_runtime.py: 1024 lines
+    ~ domainmod_jax_runtime.py: 1024 lines
+    ~ elm_varctl_jax_runtime.py: 1024 lines
+    ~ elm_varpar_jax_runtime.py: 1024 lines
+    ~ gridcelltype_jax_runtime.py: 1024 lines
+    ~ landunit_varcon_jax.py: 26 lines
+    ~ landunit_varcon_jax_runtime.py: 1024 lines
+    ~ landunittype_jax_runtime.py: 1024 lines
+    ~ pftvarcon_jax_runtime.py: 1024 lines
+    ~ photosynthesismod_jax.py: 4254 lines
+    ~ photosynthesismod_jax_runtime.py: 1024 lines
+    ~ photosynthesistype_jax.py: 84 lines
+    ~ photosynthesistype_jax_runtime.py: 1024 lines
+    ~ quadraticmod_jax_runtime.py: 1024 lines
+    ~ sharedparamsmod_jax_runtime.py: 1024 lines
+    ~ simplemathmod_jax.py: 743 lines
+    ~ simplemathmod_jax_runtime.py: 1024 lines
+    ~ soilstatetype_jax_runtime.py: 1024 lines
+    ~ solarabsorbedtype_jax_runtime.py: 1024 lines
+    ~ surfacealbedotype_jax_runtime.py: 1024 lines
+    ~ timeinfomod_jax_runtime.py: 1024 lines
+    ~ topounit_varcon_jax_runtime.py: 1024 lines
+    ~ topounitdatatype_jax_runtime.py: 1024 lines
+    ~ topounittype_jax_runtime.py: 1024 lines
+    ~ vegetationdatatype_jax_runtime.py: 1024 lines
+    ~ vegetationpropertiestype_jax_runtime.py: 1024 lines
+    ~ vegetationtype_jax_runtime.py: 1024 lines
+    ~ waterfluxtype_jax_runtime.py: 1024 lines
+translate-elm (translate.elm):
+  93 identical, 0 changed, 0 new, 0 gone
+changed: run the recording gates

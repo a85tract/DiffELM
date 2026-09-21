@@ -30,53 +30,38 @@ def _is_hydrologically_active_k_impl(col_itype, lun_itype):
     """L40-L75 function (machine-translated)."""
     hydrologically_active = False
     subname = IS_HYDROLOGICALLY_ACTIVE__SUBNAME
+
+    def _true_2(_c):
+        hydrologically_active, = _c
+        hydrologically_active = True
+        return (hydrologically_active,)
+
+    def _false_2(_c):
+        hydrologically_active, = _c
+
+        def _true_1(_c):
+            hydrologically_active, = _c
+            hydrologically_active = True
+            return (hydrologically_active,)
+
+        def _false_1(_c):
+            hydrologically_active, = _c
+            hydrologically_active = False
+            return (hydrologically_active,)
+        if _f_concrete(col_itype == ICOL_ROAD_PERV):
+            if col_itype == ICOL_ROAD_PERV:
+                hydrologically_active, = _true_1((hydrologically_active,))
+            else:
+                hydrologically_active, = _false_1((hydrologically_active,))
+        else:
+            hydrologically_active, = lax.cond(col_itype == ICOL_ROAD_PERV, _true_1, _false_1, (hydrologically_active,))
+        return (hydrologically_active,)
     if _f_concrete(lun_itype == ISTSOIL, lun_itype == ISTCROP):
         if lun_itype == ISTSOIL or lun_itype == ISTCROP:
-            hydrologically_active = True
-        elif _f_concrete(col_itype == ICOL_ROAD_PERV):
-            if col_itype == ICOL_ROAD_PERV:
-                hydrologically_active = True
-            else:
-                hydrologically_active = False
+            hydrologically_active, = _true_2((hydrologically_active,))
         else:
-
-            def _true_1(_c):
-                hydrologically_active, = _c
-                hydrologically_active = True
-                return (hydrologically_active,)
-
-            def _false_1(_c):
-                hydrologically_active, = _c
-                hydrologically_active = False
-                return (hydrologically_active,)
-            hydrologically_active, = lax.cond(col_itype == ICOL_ROAD_PERV, _true_1, _false_1, (hydrologically_active,))
+            hydrologically_active, = _false_2((hydrologically_active,))
     else:
-
-        def _true_2(_c):
-            hydrologically_active, = _c
-            hydrologically_active = True
-            return (hydrologically_active,)
-
-        def _false_2(_c):
-            hydrologically_active, = _c
-            if _f_concrete(col_itype == ICOL_ROAD_PERV):
-                if col_itype == ICOL_ROAD_PERV:
-                    hydrologically_active = True
-                else:
-                    hydrologically_active = False
-            else:
-
-                def _true_1(_c):
-                    hydrologically_active, = _c
-                    hydrologically_active = True
-                    return (hydrologically_active,)
-
-                def _false_1(_c):
-                    hydrologically_active, = _c
-                    hydrologically_active = False
-                    return (hydrologically_active,)
-                hydrologically_active, = lax.cond(col_itype == ICOL_ROAD_PERV, _true_1, _false_1, (hydrologically_active,))
-            return (hydrologically_active,)
         hydrologically_active, = lax.cond(jnp.logical_or(lun_itype == ISTSOIL, lun_itype == ISTCROP), _true_2, _false_2, (hydrologically_active,))
     return hydrologically_active
 

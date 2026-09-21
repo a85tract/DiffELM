@@ -1,0 +1,4593 @@
+{
+  "artifact": {
+    "digest": "58e8d5944280c53051527b190fa5ff2bf8e76fc922146dd61a212eed1b5bd60e",
+    "files": [
+      "accumulmod_numpy.py",
+      "allocationmod_numpy.py",
+      "annualfluxdribbler_constants.py",
+      "annualfluxdribbler_jax.py",
+      "annualfluxdribbler_jax_runtime.py",
+      "annualfluxdribbler_numpy.py",
+      "annualfluxdribbler_use_constants.py",
+      "atm2lndtype_constants.py",
+      "atm2lndtype_jax.py",
+      "atm2lndtype_jax_runtime.py",
+      "atm2lndtype_numpy.py",
+      "atm2lndtype_use_constants.py",
+      "canopystatetype_constants.py",
+      "canopystatetype_jax.py",
+      "canopystatetype_jax_runtime.py",
+      "canopystatetype_numpy.py",
+      "canopystatetype_use_constants.py",
+      "ch4varcon_numpy.py",
+      "cndecompcascadecontype_numpy.py",
+      "column_varcon_constants.py",
+      "column_varcon_jax.py",
+      "column_varcon_jax_runtime.py",
+      "column_varcon_numpy.py",
+      "column_varcon_use_constants.py",
+      "columndatatype_constants.py",
+      "columndatatype_jax.py",
+      "columndatatype_jax_runtime.py",
+      "columndatatype_numpy.py",
+      "columndatatype_use_constants.py",
+      "columntype_constants.py",
+      "columntype_jax.py",
+      "columntype_jax_runtime.py",
+      "columntype_numpy.py",
+      "columntype_use_constants.py",
+      "decompmod_numpy.py",
+      "domainmod_constants.py",
+      "domainmod_jax.py",
+      "domainmod_jax_runtime.py",
+      "domainmod_numpy.py",
+      "elm_time_manager_numpy.py",
+      "elm_varcon_numpy.py",
+      "elm_varctl_constants.py",
+      "elm_varctl_jax.py",
+      "elm_varctl_jax_runtime.py",
+      "elm_varctl_numpy.py",
+      "elm_varpar_constants.py",
+      "elm_varpar_jax.py",
+      "elm_varpar_jax_runtime.py",
+      "elm_varpar_numpy.py",
+      "gridcelltype_constants.py",
+      "gridcelltype_jax.py",
+      "gridcelltype_jax_runtime.py",
+      "gridcelltype_numpy.py",
+      "gridcelltype_use_constants.py",
+      "landunit_varcon_constants.py",
+      "landunit_varcon_jax.py",
+      "landunit_varcon_jax_runtime.py",
+      "landunit_varcon_numpy.py",
+      "landunittype_constants.py",
+      "landunittype_jax.py",
+      "landunittype_jax_runtime.py",
+      "landunittype_numpy.py",
+      "landunittype_use_constants.py",
+      "mathfuncmod_numpy.py",
+      "pftvarcon_constants.py",
+      "pftvarcon_jax.py",
+      "pftvarcon_jax_runtime.py",
+      "pftvarcon_numpy.py",
+      "pftvarcon_use_constants.py",
+      "photosynthesismod_constants.py",
+      "photosynthesismod_jax.py",
+      "photosynthesismod_jax_runtime.py",
+      "photosynthesismod_numpy.py",
+      "photosynthesismod_use_constants.py",
+      "photosynthesistype_constants.py",
+      "photosynthesistype_jax.py",
+      "photosynthesistype_jax_runtime.py",
+      "photosynthesistype_numpy.py",
+      "photosynthesistype_use_constants.py",
+      "quadraticmod_constants.py",
+      "quadraticmod_jax.py",
+      "quadraticmod_jax_runtime.py",
+      "quadraticmod_numpy.py",
+      "sharedparamsmod_constants.py",
+      "sharedparamsmod_jax.py",
+      "sharedparamsmod_jax_runtime.py",
+      "sharedparamsmod_numpy.py",
+      "shr_infnan_mod_numpy.py",
+      "simplemathmod_constants.py",
+      "simplemathmod_jax.py",
+      "simplemathmod_jax_runtime.py",
+      "simplemathmod_numpy.py",
+      "soilorder_varcon_numpy.py",
+      "soilstatetype_constants.py",
+      "soilstatetype_jax.py",
+      "soilstatetype_jax_runtime.py",
+      "soilstatetype_numpy.py",
+      "soilstatetype_use_constants.py",
+      "solarabsorbedtype_constants.py",
+      "solarabsorbedtype_jax.py",
+      "solarabsorbedtype_jax_runtime.py",
+      "solarabsorbedtype_numpy.py",
+      "solarabsorbedtype_use_constants.py",
+      "speciesmod_numpy.py",
+      "spmdmod_numpy.py",
+      "surfacealbedotype_constants.py",
+      "surfacealbedotype_jax.py",
+      "surfacealbedotype_jax_runtime.py",
+      "surfacealbedotype_numpy.py",
+      "surfacealbedotype_use_constants.py",
+      "timeinfomod_constants.py",
+      "timeinfomod_jax.py",
+      "timeinfomod_jax_runtime.py",
+      "timeinfomod_numpy.py",
+      "topounit_varcon_constants.py",
+      "topounit_varcon_jax.py",
+      "topounit_varcon_jax_runtime.py",
+      "topounit_varcon_numpy.py",
+      "topounit_varcon_use_constants.py",
+      "topounitdatatype_constants.py",
+      "topounitdatatype_jax.py",
+      "topounitdatatype_jax_runtime.py",
+      "topounitdatatype_numpy.py",
+      "topounitdatatype_use_constants.py",
+      "topounittype_constants.py",
+      "topounittype_jax.py",
+      "topounittype_jax_runtime.py",
+      "topounittype_numpy.py",
+      "topounittype_use_constants.py",
+      "tracer_varcon_numpy.py",
+      "urbanparamstype_numpy.py",
+      "vegetationdatatype_constants.py",
+      "vegetationdatatype_jax.py",
+      "vegetationdatatype_jax_runtime.py",
+      "vegetationdatatype_numpy.py",
+      "vegetationdatatype_use_constants.py",
+      "vegetationpropertiestype_constants.py",
+      "vegetationpropertiestype_jax.py",
+      "vegetationpropertiestype_jax_runtime.py",
+      "vegetationpropertiestype_numpy.py",
+      "vegetationpropertiestype_use_constants.py",
+      "vegetationtype_constants.py",
+      "vegetationtype_jax.py",
+      "vegetationtype_jax_runtime.py",
+      "vegetationtype_numpy.py",
+      "vegetationtype_use_constants.py",
+      "waterfluxtype_constants.py",
+      "waterfluxtype_jax.py",
+      "waterfluxtype_jax_runtime.py",
+      "waterfluxtype_numpy.py",
+      "waterfluxtype_use_constants.py"
+    ],
+    "name": "fortran:photosynthesismod",
+    "transform": "recast-elm.port.elm-to-jax"
+  },
+  "cases": [],
+  "cc_test": {
+    "commit": "unknown",
+    "version": "unknown"
+  },
+  "environment": {
+    "engine": "recast 0.0.1+pro",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.11.16"
+  },
+  "evidence_class": "complete",
+  "notes": "{\"recast\": {\"artifacts\": {}, \"candidate\": \"58e8d5944280c53051527b190fa5ff2bf8e76fc922146dd61a212eed1b5bd60e\", \"executor\": \"local\", \"recipe\": \"port-elm\", \"unit\": \"fortran:photosynthesismod\"}}",
+  "reference": {
+    "key": "dump-replay:photosynthesismod:c69fa74d5c074cb9",
+    "oracle": "dump-replay"
+  },
+  "result": {
+    "detail": "a dominant element is 203 ULP out (gate 32); that is where a translation defect shows, not where conditioning does; 5 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesishydraulicstress (never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it), photosynthesishydraulicstress_flat (never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)",
+    "metrics": {
+      "bit_exact": 349810,
+      "candidate_device": "cpu:0",
+      "conditioning": {
+        "covered": false,
+        "envelope_ulps": {
+          "acos": 1,
+          "acosh": 2,
+          "arccos": 1,
+          "arccosh": 2,
+          "arcsin": 1,
+          "arcsinh": 3,
+          "arctan": 1,
+          "arctan2": 1,
+          "arctanh": 128,
+          "asin": 1,
+          "asinh": 3,
+          "atan": 1,
+          "atan2": 1,
+          "atanh": 129,
+          "cos": 1,
+          "cosh": 16,
+          "exp": 1,
+          "expm1": 4,
+          "log": 1,
+          "log10": 2,
+          "log1p": 121,
+          "log2": 1,
+          "pow": 1,
+          "power": 1,
+          "sin": 1,
+          "sinh": 16,
+          "tan": 1,
+          "tanh": 6
+        },
+        "modes": [
+          "up",
+          "down",
+          "random:0",
+          "random:1",
+          "random:2",
+          "random:3"
+        ],
+        "perturbation": "every transcendental result moved by the backend's measured ULP distance from libm (acos: 1, acosh: 2, arccos: 1, arccosh: 2, arcsin: 1, arcsinh: 3, arctan: 1, arctan2: 1, arctanh: 128, asin: 1, asinh: 3, atan: 1, atan2: 1, atanh: 129, cos: 1, cosh: 16, exp: 1, expm1: 4, log: 1, log10: 2, log1p: 121, log2: 1, pow: 1, power: 1, sin: 1, sinh: 16, tan: 1, tanh: 6); one ULP where not measured (see recast.verify.conditioning)",
+        "samples_per_subprogram": 3,
+        "spread_max_rel": 1.2435124602023268e-15,
+        "spread_ulp_dominant": 6,
+        "subprograms": {
+          "photosynthesis_flat": {
+            "candidate_max_rel": 2.642872421728889e-14,
+            "candidate_ulp_dominant": 203,
+            "covered": false,
+            "modes": {
+              "down": {
+                "max_rel": 9.453847000833366e-16,
+                "max_ulp": 13,
+                "max_ulp_dominant": 5,
+                "transcendental_calls": 244
+              },
+              "random:0": {
+                "max_rel": 8.290083068015512e-16,
+                "max_ulp": 14,
+                "max_ulp_dominant": 4,
+                "transcendental_calls": 244
+              },
+              "random:1": {
+                "max_rel": 6.217562301011634e-16,
+                "max_ulp": 8,
+                "max_ulp_dominant": 6,
+                "transcendental_calls": 244
+              },
+              "random:2": {
+                "max_rel": 6.217562301011634e-16,
+                "max_ulp": 7,
+                "max_ulp_dominant": 6,
+                "transcendental_calls": 244
+              },
+              "random:3": {
+                "max_rel": 1.2435124602023268e-15,
+                "max_ulp": 13,
+                "max_ulp_dominant": 6,
+                "transcendental_calls": 244
+              },
+              "up": {
+                "max_rel": 9.453847000833366e-16,
+                "max_ulp": 8,
+                "max_ulp_dominant": 5,
+                "transcendental_calls": 244
+              }
+            },
+            "samples": [
+              214,
+              669,
+              667,
+              0,
+              1,
+              2
+            ],
+            "spread_max_rel": 1.2435124602023268e-15,
+            "spread_ulp_dominant": 6
+          }
+        }
+      },
+      "conditioning_covered": false,
+      "conditioning_spread_max_rel": 1.2435124602023268e-15,
+      "conditioning_spread_ulp_dominant": 6,
+      "declined": {},
+      "dominant_points": 273069,
+      "input_profile": null,
+      "integer_mismatch": 0,
+      "integer_points": 0,
+      "max_rel": 2.642872421728889e-14,
+      "max_ulp": 203,
+      "max_ulp_dominant": 203,
+      "nan_mismatch": 0,
+      "points": 379732,
+      "redrawn": 0,
+      "reference_isolation": null,
+      "rel_gate": 1e-12,
+      "shaped": [],
+      "skipped": [],
+      "subprograms": {
+        "photosynthesis_flat": {
+          "bit_exact": 343695,
+          "declined": {},
+          "dominant_points": 268828,
+          "integer_mismatch": 0,
+          "integer_points": 0,
+          "max_rel": 2.642872421728889e-14,
+          "max_ulp": 203,
+          "max_ulp_dominant": 203,
+          "nan_mismatch": 0,
+          "per_sample": [
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 0,
+              "sample": 0
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 1
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 2
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 3
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 4
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 5
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 6
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 7
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 8
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 9
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 10
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 11
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 12
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 13
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 14
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 15
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 16
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 17
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 18
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 19
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 20
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 21
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 22
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 23
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 24
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 25
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 26
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 27
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 28
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 29
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 30
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 31
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 32
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 33
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 34
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 35
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 36
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 37
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 38
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 39
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 40
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 41
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 42
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 43
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 44
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 45
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 46
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 47
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 48
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 49
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 50
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 51
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 52
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 53
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 54
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 55
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 56
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 57
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 58
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 59
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 60
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 61
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 62
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 63
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 64
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 65
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 66
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 67
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 68
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 69
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 70
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 71
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 72
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 73
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 74
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 75
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 76
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 77
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 78
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 79
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 80
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 81
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 82
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 83
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 84
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 85
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 86
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 87
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 88
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 89
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 90
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 91
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 92
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 93
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 94
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 95
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 96
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 97
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 98
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 99
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 100
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 101
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 102
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 103
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 104
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 105
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 106
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 107
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 108
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 109
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 110
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 111
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 112
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 113
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 114
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 115
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 116
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 117
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 118
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 119
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 120
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 121
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 122
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 123
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 124
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 125
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 126
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 127
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 128
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 129
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 130
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 131
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 132
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 133
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 134
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 135
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 136
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 137
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 138
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 139
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 140
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 141
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 142
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 143
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 144
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 145
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 146
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 147
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 148
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 149
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 150
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 151
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 152
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 153
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 154
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 155
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 156
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 157
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 158
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 159
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 160
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 161
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 162
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 163
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 164
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 165
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 166
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 167
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 168
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 169
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 170
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 171
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 172
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 173
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 174
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 175
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 176
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 177
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 178
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 179
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 180
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 181
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 182
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 183
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 184
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 185
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 186
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 187
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 188
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 189
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 190
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 191
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 192
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 193
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 194
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 195
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 196
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 197
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 198
+            },
+            {
+              "max_ulp": 86,
+              "max_ulp_dominant": 86,
+              "sample": 199
+            },
+            {
+              "max_ulp": 38,
+              "max_ulp_dominant": 38,
+              "sample": 200
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 201
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 202
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 203
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 204
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 205
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 206
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 207
+            },
+            {
+              "max_ulp": 83,
+              "max_ulp_dominant": 83,
+              "sample": 208
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 209
+            },
+            {
+              "max_ulp": 37,
+              "max_ulp_dominant": 37,
+              "sample": 210
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 211
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 212
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 213
+            },
+            {
+              "max_ulp": 203,
+              "max_ulp_dominant": 203,
+              "sample": 214
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 215
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 216
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 217
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 218
+            },
+            {
+              "max_ulp": 95,
+              "max_ulp_dominant": 95,
+              "sample": 219
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 220
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 221
+            },
+            {
+              "max_ulp": 124,
+              "max_ulp_dominant": 124,
+              "sample": 222
+            },
+            {
+              "max_ulp": 32,
+              "max_ulp_dominant": 32,
+              "sample": 223
+            },
+            {
+              "max_ulp": 84,
+              "max_ulp_dominant": 84,
+              "sample": 224
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 225
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 226
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 227
+            },
+            {
+              "max_ulp": 98,
+              "max_ulp_dominant": 98,
+              "sample": 228
+            },
+            {
+              "max_ulp": 74,
+              "max_ulp_dominant": 74,
+              "sample": 229
+            },
+            {
+              "max_ulp": 101,
+              "max_ulp_dominant": 101,
+              "sample": 230
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 231
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 232
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 233
+            },
+            {
+              "max_ulp": 51,
+              "max_ulp_dominant": 51,
+              "sample": 234
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 235
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 236
+            },
+            {
+              "max_ulp": 79,
+              "max_ulp_dominant": 79,
+              "sample": 237
+            },
+            {
+              "max_ulp": 51,
+              "max_ulp_dominant": 51,
+              "sample": 238
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 239
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 240
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 241
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 242
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 243
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 244
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 245
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 246
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 247
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 248
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 249
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 250
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 251
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 252
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 253
+            },
+            {
+              "max_ulp": 23,
+              "max_ulp_dominant": 23,
+              "sample": 254
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 255
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 256
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 257
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 258
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 259
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 260
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 261
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 262
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 263
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 264
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 265
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 266
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 267
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 268
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 269
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 270
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 271
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 272
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 273
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 274
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 275
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 276
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 277
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 278
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 279
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 280
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 281
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 282
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 283
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 284
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 285
+            },
+            {
+              "max_ulp": 111,
+              "max_ulp_dominant": 111,
+              "sample": 286
+            },
+            {
+              "max_ulp": 66,
+              "max_ulp_dominant": 66,
+              "sample": 287
+            },
+            {
+              "max_ulp": 90,
+              "max_ulp_dominant": 90,
+              "sample": 288
+            },
+            {
+              "max_ulp": 36,
+              "max_ulp_dominant": 36,
+              "sample": 289
+            },
+            {
+              "max_ulp": 47,
+              "max_ulp_dominant": 47,
+              "sample": 290
+            },
+            {
+              "max_ulp": 36,
+              "max_ulp_dominant": 36,
+              "sample": 291
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 292
+            },
+            {
+              "max_ulp": 72,
+              "max_ulp_dominant": 72,
+              "sample": 293
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 294
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 295
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 296
+            },
+            {
+              "max_ulp": 74,
+              "max_ulp_dominant": 74,
+              "sample": 297
+            },
+            {
+              "max_ulp": 135,
+              "max_ulp_dominant": 135,
+              "sample": 298
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 299
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 300
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 301
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 302
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 303
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 304
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 305
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 306
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 307
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 308
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 309
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 310
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 311
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 312
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 313
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 314
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 315
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 316
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 317
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 318
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 319
+            },
+            {
+              "max_ulp": 21,
+              "max_ulp_dominant": 21,
+              "sample": 320
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 321
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 322
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 323
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 324
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 325
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 326
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 327
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 328
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 329
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 330
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 331
+            },
+            {
+              "max_ulp": 24,
+              "max_ulp_dominant": 24,
+              "sample": 332
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 333
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 334
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 335
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 336
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 337
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 338
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 339
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 340
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 341
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 342
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 343
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 344
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 345
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 346
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 347
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 348
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 349
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 350
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 351
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 352
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 353
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 354
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 355
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 356
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 357
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 358
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 359
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 360
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 361
+            },
+            {
+              "max_ulp": 23,
+              "max_ulp_dominant": 23,
+              "sample": 362
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 363
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 364
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 365
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 366
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 367
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 368
+            },
+            {
+              "max_ulp": 32,
+              "max_ulp_dominant": 32,
+              "sample": 369
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 370
+            },
+            {
+              "max_ulp": 37,
+              "max_ulp_dominant": 37,
+              "sample": 371
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 372
+            },
+            {
+              "max_ulp": 36,
+              "max_ulp_dominant": 36,
+              "sample": 373
+            },
+            {
+              "max_ulp": 42,
+              "max_ulp_dominant": 42,
+              "sample": 374
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 375
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 376
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 377
+            },
+            {
+              "max_ulp": 29,
+              "max_ulp_dominant": 29,
+              "sample": 378
+            },
+            {
+              "max_ulp": 111,
+              "max_ulp_dominant": 111,
+              "sample": 379
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 380
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 381
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 382
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 383
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 384
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 385
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 386
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 387
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 388
+            },
+            {
+              "max_ulp": 36,
+              "max_ulp_dominant": 36,
+              "sample": 389
+            },
+            {
+              "max_ulp": 51,
+              "max_ulp_dominant": 51,
+              "sample": 390
+            },
+            {
+              "max_ulp": 82,
+              "max_ulp_dominant": 82,
+              "sample": 391
+            },
+            {
+              "max_ulp": 48,
+              "max_ulp_dominant": 48,
+              "sample": 392
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 393
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 394
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 395
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 396
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 397
+            },
+            {
+              "max_ulp": 47,
+              "max_ulp_dominant": 47,
+              "sample": 398
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 399
+            },
+            {
+              "max_ulp": 47,
+              "max_ulp_dominant": 47,
+              "sample": 400
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 401
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 402
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 403
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 404
+            },
+            {
+              "max_ulp": 112,
+              "max_ulp_dominant": 112,
+              "sample": 405
+            },
+            {
+              "max_ulp": 101,
+              "max_ulp_dominant": 101,
+              "sample": 406
+            },
+            {
+              "max_ulp": 81,
+              "max_ulp_dominant": 81,
+              "sample": 407
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 408
+            },
+            {
+              "max_ulp": 37,
+              "max_ulp_dominant": 37,
+              "sample": 409
+            },
+            {
+              "max_ulp": 89,
+              "max_ulp_dominant": 89,
+              "sample": 410
+            },
+            {
+              "max_ulp": 38,
+              "max_ulp_dominant": 38,
+              "sample": 411
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 412
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 413
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 414
+            },
+            {
+              "max_ulp": 42,
+              "max_ulp_dominant": 42,
+              "sample": 415
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 416
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 417
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 418
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 419
+            },
+            {
+              "max_ulp": 88,
+              "max_ulp_dominant": 88,
+              "sample": 420
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 421
+            },
+            {
+              "max_ulp": 36,
+              "max_ulp_dominant": 36,
+              "sample": 422
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 423
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 424
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 425
+            },
+            {
+              "max_ulp": 90,
+              "max_ulp_dominant": 90,
+              "sample": 426
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 427
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 428
+            },
+            {
+              "max_ulp": 79,
+              "max_ulp_dominant": 79,
+              "sample": 429
+            },
+            {
+              "max_ulp": 47,
+              "max_ulp_dominant": 47,
+              "sample": 430
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 431
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 432
+            },
+            {
+              "max_ulp": 39,
+              "max_ulp_dominant": 39,
+              "sample": 433
+            },
+            {
+              "max_ulp": 132,
+              "max_ulp_dominant": 132,
+              "sample": 434
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 435
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 436
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 437
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 438
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 439
+            },
+            {
+              "max_ulp": 33,
+              "max_ulp_dominant": 33,
+              "sample": 440
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 441
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 442
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 443
+            },
+            {
+              "max_ulp": 83,
+              "max_ulp_dominant": 83,
+              "sample": 444
+            },
+            {
+              "max_ulp": 39,
+              "max_ulp_dominant": 39,
+              "sample": 445
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 446
+            },
+            {
+              "max_ulp": 78,
+              "max_ulp_dominant": 78,
+              "sample": 447
+            },
+            {
+              "max_ulp": 85,
+              "max_ulp_dominant": 85,
+              "sample": 448
+            },
+            {
+              "max_ulp": 80,
+              "max_ulp_dominant": 80,
+              "sample": 449
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 450
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 451
+            },
+            {
+              "max_ulp": 21,
+              "max_ulp_dominant": 21,
+              "sample": 452
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 453
+            },
+            {
+              "max_ulp": 42,
+              "max_ulp_dominant": 42,
+              "sample": 454
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 455
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 456
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 457
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 458
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 459
+            },
+            {
+              "max_ulp": 48,
+              "max_ulp_dominant": 48,
+              "sample": 460
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 461
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 462
+            },
+            {
+              "max_ulp": 39,
+              "max_ulp_dominant": 39,
+              "sample": 463
+            },
+            {
+              "max_ulp": 128,
+              "max_ulp_dominant": 128,
+              "sample": 464
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 465
+            },
+            {
+              "max_ulp": 25,
+              "max_ulp_dominant": 25,
+              "sample": 466
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 467
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 468
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 469
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 470
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 471
+            },
+            {
+              "max_ulp": 88,
+              "max_ulp_dominant": 88,
+              "sample": 472
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 473
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 474
+            },
+            {
+              "max_ulp": 82,
+              "max_ulp_dominant": 82,
+              "sample": 475
+            },
+            {
+              "max_ulp": 33,
+              "max_ulp_dominant": 33,
+              "sample": 476
+            },
+            {
+              "max_ulp": 76,
+              "max_ulp_dominant": 76,
+              "sample": 477
+            },
+            {
+              "max_ulp": 103,
+              "max_ulp_dominant": 103,
+              "sample": 478
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 479
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 480
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 481
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 482
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 483
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 484
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 485
+            },
+            {
+              "max_ulp": 42,
+              "max_ulp_dominant": 42,
+              "sample": 486
+            },
+            {
+              "max_ulp": 165,
+              "max_ulp_dominant": 165,
+              "sample": 487
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 488
+            },
+            {
+              "max_ulp": 81,
+              "max_ulp_dominant": 81,
+              "sample": 489
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 490
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 491
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 492
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 493
+            },
+            {
+              "max_ulp": 29,
+              "max_ulp_dominant": 29,
+              "sample": 494
+            },
+            {
+              "max_ulp": 38,
+              "max_ulp_dominant": 38,
+              "sample": 495
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 496
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 497
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 498
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 499
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 500
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 501
+            },
+            {
+              "max_ulp": 83,
+              "max_ulp_dominant": 83,
+              "sample": 502
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 503
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 504
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 505
+            },
+            {
+              "max_ulp": 90,
+              "max_ulp_dominant": 90,
+              "sample": 506
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 507
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 508
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 509
+            },
+            {
+              "max_ulp": 25,
+              "max_ulp_dominant": 25,
+              "sample": 510
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 511
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 512
+            },
+            {
+              "max_ulp": 38,
+              "max_ulp_dominant": 38,
+              "sample": 513
+            },
+            {
+              "max_ulp": 47,
+              "max_ulp_dominant": 47,
+              "sample": 514
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 515
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 516
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 517
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 518
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 519
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 520
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 521
+            },
+            {
+              "max_ulp": 29,
+              "max_ulp_dominant": 29,
+              "sample": 522
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 523
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 524
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 525
+            },
+            {
+              "max_ulp": 28,
+              "max_ulp_dominant": 28,
+              "sample": 526
+            },
+            {
+              "max_ulp": 124,
+              "max_ulp_dominant": 124,
+              "sample": 527
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 528
+            },
+            {
+              "max_ulp": 85,
+              "max_ulp_dominant": 85,
+              "sample": 529
+            },
+            {
+              "max_ulp": 92,
+              "max_ulp_dominant": 92,
+              "sample": 530
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 531
+            },
+            {
+              "max_ulp": 57,
+              "max_ulp_dominant": 57,
+              "sample": 532
+            },
+            {
+              "max_ulp": 49,
+              "max_ulp_dominant": 49,
+              "sample": 533
+            },
+            {
+              "max_ulp": 85,
+              "max_ulp_dominant": 85,
+              "sample": 534
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 535
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 536
+            },
+            {
+              "max_ulp": 81,
+              "max_ulp_dominant": 81,
+              "sample": 537
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 538
+            },
+            {
+              "max_ulp": 130,
+              "max_ulp_dominant": 130,
+              "sample": 539
+            },
+            {
+              "max_ulp": 39,
+              "max_ulp_dominant": 39,
+              "sample": 540
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 541
+            },
+            {
+              "max_ulp": 42,
+              "max_ulp_dominant": 42,
+              "sample": 542
+            },
+            {
+              "max_ulp": 127,
+              "max_ulp_dominant": 127,
+              "sample": 543
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 544
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 545
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 546
+            },
+            {
+              "max_ulp": 42,
+              "max_ulp_dominant": 42,
+              "sample": 547
+            },
+            {
+              "max_ulp": 61,
+              "max_ulp_dominant": 61,
+              "sample": 548
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 549
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 550
+            },
+            {
+              "max_ulp": 50,
+              "max_ulp_dominant": 50,
+              "sample": 551
+            },
+            {
+              "max_ulp": 42,
+              "max_ulp_dominant": 42,
+              "sample": 552
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 553
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 554
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 555
+            },
+            {
+              "max_ulp": 24,
+              "max_ulp_dominant": 24,
+              "sample": 556
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 557
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 558
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 559
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 560
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 561
+            },
+            {
+              "max_ulp": 90,
+              "max_ulp_dominant": 90,
+              "sample": 562
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 563
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 564
+            },
+            {
+              "max_ulp": 88,
+              "max_ulp_dominant": 88,
+              "sample": 565
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 566
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 567
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 568
+            },
+            {
+              "max_ulp": 88,
+              "max_ulp_dominant": 88,
+              "sample": 569
+            },
+            {
+              "max_ulp": 27,
+              "max_ulp_dominant": 27,
+              "sample": 570
+            },
+            {
+              "max_ulp": 48,
+              "max_ulp_dominant": 48,
+              "sample": 571
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 572
+            },
+            {
+              "max_ulp": 89,
+              "max_ulp_dominant": 89,
+              "sample": 573
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 574
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 575
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 576
+            },
+            {
+              "max_ulp": 136,
+              "max_ulp_dominant": 136,
+              "sample": 577
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 578
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 579
+            },
+            {
+              "max_ulp": 20,
+              "max_ulp_dominant": 20,
+              "sample": 580
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 581
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 582
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 583
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 584
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 585
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 586
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 587
+            },
+            {
+              "max_ulp": 32,
+              "max_ulp_dominant": 32,
+              "sample": 588
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 589
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 590
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 591
+            },
+            {
+              "max_ulp": 83,
+              "max_ulp_dominant": 83,
+              "sample": 592
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 593
+            },
+            {
+              "max_ulp": 41,
+              "max_ulp_dominant": 41,
+              "sample": 594
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 595
+            },
+            {
+              "max_ulp": 90,
+              "max_ulp_dominant": 90,
+              "sample": 596
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 597
+            },
+            {
+              "max_ulp": 43,
+              "max_ulp_dominant": 43,
+              "sample": 598
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 599
+            },
+            {
+              "max_ulp": 88,
+              "max_ulp_dominant": 88,
+              "sample": 600
+            },
+            {
+              "max_ulp": 47,
+              "max_ulp_dominant": 47,
+              "sample": 601
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 602
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 603
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 604
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 605
+            },
+            {
+              "max_ulp": 36,
+              "max_ulp_dominant": 36,
+              "sample": 606
+            },
+            {
+              "max_ulp": 49,
+              "max_ulp_dominant": 49,
+              "sample": 607
+            },
+            {
+              "max_ulp": 59,
+              "max_ulp_dominant": 59,
+              "sample": 608
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 609
+            },
+            {
+              "max_ulp": 30,
+              "max_ulp_dominant": 30,
+              "sample": 610
+            },
+            {
+              "max_ulp": 48,
+              "max_ulp_dominant": 48,
+              "sample": 611
+            },
+            {
+              "max_ulp": 34,
+              "max_ulp_dominant": 34,
+              "sample": 612
+            },
+            {
+              "max_ulp": 89,
+              "max_ulp_dominant": 89,
+              "sample": 613
+            },
+            {
+              "max_ulp": 51,
+              "max_ulp_dominant": 51,
+              "sample": 614
+            },
+            {
+              "max_ulp": 49,
+              "max_ulp_dominant": 49,
+              "sample": 615
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 616
+            },
+            {
+              "max_ulp": 44,
+              "max_ulp_dominant": 44,
+              "sample": 617
+            },
+            {
+              "max_ulp": 144,
+              "max_ulp_dominant": 144,
+              "sample": 618
+            },
+            {
+              "max_ulp": 136,
+              "max_ulp_dominant": 136,
+              "sample": 619
+            },
+            {
+              "max_ulp": 47,
+              "max_ulp_dominant": 47,
+              "sample": 620
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 621
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 622
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 623
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 624
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 625
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 626
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 627
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 628
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 629
+            },
+            {
+              "max_ulp": 92,
+              "max_ulp_dominant": 92,
+              "sample": 630
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 631
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 632
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 633
+            },
+            {
+              "max_ulp": 49,
+              "max_ulp_dominant": 49,
+              "sample": 634
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 635
+            },
+            {
+              "max_ulp": 50,
+              "max_ulp_dominant": 50,
+              "sample": 636
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 637
+            },
+            {
+              "max_ulp": 20,
+              "max_ulp_dominant": 20,
+              "sample": 638
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 639
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 640
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 641
+            },
+            {
+              "max_ulp": 83,
+              "max_ulp_dominant": 83,
+              "sample": 642
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 643
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 644
+            },
+            {
+              "max_ulp": 52,
+              "max_ulp_dominant": 52,
+              "sample": 645
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 646
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 647
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 648
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 649
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 650
+            },
+            {
+              "max_ulp": 48,
+              "max_ulp_dominant": 48,
+              "sample": 651
+            },
+            {
+              "max_ulp": 53,
+              "max_ulp_dominant": 53,
+              "sample": 652
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 653
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 654
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 655
+            },
+            {
+              "max_ulp": 46,
+              "max_ulp_dominant": 46,
+              "sample": 656
+            },
+            {
+              "max_ulp": 45,
+              "max_ulp_dominant": 45,
+              "sample": 657
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 658
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 659
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 660
+            },
+            {
+              "max_ulp": 100,
+              "max_ulp_dominant": 100,
+              "sample": 661
+            },
+            {
+              "max_ulp": 32,
+              "max_ulp_dominant": 32,
+              "sample": 662
+            },
+            {
+              "max_ulp": 111,
+              "max_ulp_dominant": 111,
+              "sample": 663
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 664
+            },
+            {
+              "max_ulp": 103,
+              "max_ulp_dominant": 103,
+              "sample": 665
+            },
+            {
+              "max_ulp": 26,
+              "max_ulp_dominant": 26,
+              "sample": 666
+            },
+            {
+              "max_ulp": 190,
+              "max_ulp_dominant": 190,
+              "sample": 667
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 668
+            },
+            {
+              "max_ulp": 197,
+              "max_ulp_dominant": 197,
+              "sample": 669
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 670
+            },
+            {
+              "max_ulp": 99,
+              "max_ulp_dominant": 99,
+              "sample": 671
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 672
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 673
+            },
+            {
+              "max_ulp": 18,
+              "max_ulp_dominant": 18,
+              "sample": 674
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 675
+            },
+            {
+              "max_ulp": 22,
+              "max_ulp_dominant": 22,
+              "sample": 676
+            },
+            {
+              "max_ulp": 13,
+              "max_ulp_dominant": 13,
+              "sample": 677
+            },
+            {
+              "max_ulp": 27,
+              "max_ulp_dominant": 27,
+              "sample": 678
+            },
+            {
+              "max_ulp": 107,
+              "max_ulp_dominant": 107,
+              "sample": 679
+            },
+            {
+              "max_ulp": 92,
+              "max_ulp_dominant": 92,
+              "sample": 680
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 681
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 682
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 683
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 684
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 685
+            },
+            {
+              "max_ulp": 28,
+              "max_ulp_dominant": 28,
+              "sample": 686
+            },
+            {
+              "max_ulp": 96,
+              "max_ulp_dominant": 96,
+              "sample": 687
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 688
+            },
+            {
+              "max_ulp": 96,
+              "max_ulp_dominant": 96,
+              "sample": 689
+            },
+            {
+              "max_ulp": 57,
+              "max_ulp_dominant": 57,
+              "sample": 690
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 691
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 692
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 693
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 694
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 695
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 696
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 697
+            },
+            {
+              "max_ulp": 15,
+              "max_ulp_dominant": 15,
+              "sample": 698
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 699
+            },
+            {
+              "max_ulp": 51,
+              "max_ulp_dominant": 51,
+              "sample": 700
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 701
+            },
+            {
+              "max_ulp": 99,
+              "max_ulp_dominant": 99,
+              "sample": 702
+            },
+            {
+              "max_ulp": 95,
+              "max_ulp_dominant": 95,
+              "sample": 703
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 704
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 705
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 706
+            },
+            {
+              "max_ulp": 20,
+              "max_ulp_dominant": 20,
+              "sample": 707
+            },
+            {
+              "max_ulp": 29,
+              "max_ulp_dominant": 29,
+              "sample": 708
+            },
+            {
+              "max_ulp": 98,
+              "max_ulp_dominant": 98,
+              "sample": 709
+            },
+            {
+              "max_ulp": 81,
+              "max_ulp_dominant": 81,
+              "sample": 710
+            },
+            {
+              "max_ulp": 103,
+              "max_ulp_dominant": 103,
+              "sample": 711
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 712
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 713
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 714
+            },
+            {
+              "max_ulp": 11,
+              "max_ulp_dominant": 11,
+              "sample": 715
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 716
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 717
+            },
+            {
+              "max_ulp": 40,
+              "max_ulp_dominant": 40,
+              "sample": 718
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 719
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 720
+            },
+            {
+              "max_ulp": 16,
+              "max_ulp_dominant": 16,
+              "sample": 721
+            },
+            {
+              "max_ulp": 60,
+              "max_ulp_dominant": 60,
+              "sample": 722
+            },
+            {
+              "max_ulp": 36,
+              "max_ulp_dominant": 36,
+              "sample": 723
+            },
+            {
+              "max_ulp": 38,
+              "max_ulp_dominant": 38,
+              "sample": 724
+            },
+            {
+              "max_ulp": 12,
+              "max_ulp_dominant": 12,
+              "sample": 725
+            },
+            {
+              "max_ulp": 80,
+              "max_ulp_dominant": 80,
+              "sample": 726
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 727
+            },
+            {
+              "max_ulp": 20,
+              "max_ulp_dominant": 20,
+              "sample": 728
+            },
+            {
+              "max_ulp": 100,
+              "max_ulp_dominant": 100,
+              "sample": 729
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 730
+            },
+            {
+              "max_ulp": 102,
+              "max_ulp_dominant": 102,
+              "sample": 731
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 732
+            },
+            {
+              "max_ulp": 104,
+              "max_ulp_dominant": 104,
+              "sample": 733
+            },
+            {
+              "max_ulp": 59,
+              "max_ulp_dominant": 59,
+              "sample": 734
+            },
+            {
+              "max_ulp": 102,
+              "max_ulp_dominant": 102,
+              "sample": 735
+            },
+            {
+              "max_ulp": 14,
+              "max_ulp_dominant": 14,
+              "sample": 736
+            },
+            {
+              "max_ulp": 17,
+              "max_ulp_dominant": 17,
+              "sample": 737
+            },
+            {
+              "max_ulp": 20,
+              "max_ulp_dominant": 20,
+              "sample": 738
+            },
+            {
+              "max_ulp": 105,
+              "max_ulp_dominant": 105,
+              "sample": 739
+            },
+            {
+              "max_ulp": 37,
+              "max_ulp_dominant": 37,
+              "sample": 740
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 741
+            },
+            {
+              "max_ulp": 20,
+              "max_ulp_dominant": 20,
+              "sample": 742
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 743
+            },
+            {
+              "max_ulp": 106,
+              "max_ulp_dominant": 106,
+              "sample": 744
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 745
+            },
+            {
+              "max_ulp": 65,
+              "max_ulp_dominant": 65,
+              "sample": 746
+            },
+            {
+              "max_ulp": 105,
+              "max_ulp_dominant": 105,
+              "sample": 747
+            },
+            {
+              "max_ulp": 65,
+              "max_ulp_dominant": 65,
+              "sample": 748
+            },
+            {
+              "max_ulp": 101,
+              "max_ulp_dominant": 101,
+              "sample": 749
+            },
+            {
+              "max_ulp": 61,
+              "max_ulp_dominant": 61,
+              "sample": 750
+            },
+            {
+              "max_ulp": 10,
+              "max_ulp_dominant": 10,
+              "sample": 751
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 752
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 753
+            },
+            {
+              "max_ulp": 19,
+              "max_ulp_dominant": 19,
+              "sample": 754
+            },
+            {
+              "max_ulp": 105,
+              "max_ulp_dominant": 105,
+              "sample": 755
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 756
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 757
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 758
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 759
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 760
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 761
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 762
+            },
+            {
+              "max_ulp": 8,
+              "max_ulp_dominant": 8,
+              "sample": 763
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 764
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 765
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 766
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 767
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 768
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 769
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 770
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 771
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 772
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 773
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 774
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 775
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 776
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 777
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 778
+            },
+            {
+              "max_ulp": 9,
+              "max_ulp_dominant": 9,
+              "sample": 779
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 780
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 781
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 782
+            },
+            {
+              "max_ulp": 5,
+              "max_ulp_dominant": 5,
+              "sample": 783
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 784
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 785
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 786
+            },
+            {
+              "max_ulp": 6,
+              "max_ulp_dominant": 6,
+              "sample": 787
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 788
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 789
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 790
+            },
+            {
+              "max_ulp": 2,
+              "max_ulp_dominant": 2,
+              "sample": 791
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 792
+            },
+            {
+              "max_ulp": 4,
+              "max_ulp_dominant": 4,
+              "sample": 793
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 794
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 795
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 796
+            },
+            {
+              "max_ulp": 3,
+              "max_ulp_dominant": 3,
+              "sample": 797
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 798
+            },
+            {
+              "max_ulp": 7,
+              "max_ulp_dominant": 7,
+              "sample": 799
+            }
+          ],
+          "points": 373588,
+          "redrawn": 0,
+          "reshaped": 0,
+          "shaped": 0
+        },
+        "photosynthesistotal_flat": {
+          "bit_exact": 6115,
+          "declined": {},
+          "dominant_points": 4241,
+          "integer_mismatch": 0,
+          "integer_points": 0,
+          "max_rel": 2.1688529556848807e-16,
+          "max_ulp": 1,
+          "max_ulp_dominant": 1,
+          "nan_mismatch": 0,
+          "per_sample": [
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 0
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 1
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 2
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 3
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 4
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 5
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 6
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 7
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 8
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 9
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 10
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 11
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 12
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 13
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 14
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 15
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 16
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 17
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 18
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 19
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 20
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 21
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 22
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 23
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 24
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 25
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 26
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 27
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 28
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 29
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 30
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 31
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 32
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 33
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 34
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 35
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 36
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 37
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 38
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 39
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 40
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 41
+            },
+            {
+              "max_ulp": 1,
+              "max_ulp_dominant": 1,
+              "sample": 42
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 43
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 44
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 45
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 46
+            },
+            {
+              "max_ulp": 0,
+              "max_ulp_dominant": 0,
+              "sample": 47
+            }
+          ],
+          "points": 6144,
+          "redrawn": 0,
+          "reshaped": 0,
+          "shaped": 0
+        }
+      },
+      "tier": "none",
+      "trials": 10,
+      "ulp_gate": 32,
+      "uncovered": [],
+      "ungated": {
+        "fractionation": "C13 fractionation: never called under use_c13 = .false.",
+        "fractionation_flat": "C13 fractionation: never called under use_c13 = .false.",
+        "photosynthesishydraulicstress": "never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it",
+        "photosynthesishydraulicstress_flat": "never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it",
+        "plc": "vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false."
+      }
+    },
+    "passed": false,
+    "verdict": "failed",
+    "verifier": "differential.tolerance"
+  },
+  "schema_version": 1,
+  "timestamp": "2026-09-21T19:18:19.176481+00:00"
+}

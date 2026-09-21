@@ -583,6 +583,24 @@ public helpers the recording never probed -- ELM exports SoilTemperature's
 forty -- which recast-elm's recorder now declares with their reason
 (recast-elm PR #3; the `ungated` key in the two units' configs here).
 
+**Re-gated at engine `e3c6717`** (main after RecastEngine-Pro #111, #113
+and #112, the three parts of #93). `translate_diff.py` on this engine
+(`output/translate_diff.engine-e3c6717.log`): the NumPy translation of
+Photosynthesis is byte-identical to the baseline (93 files); the JAX port
+moved in 34 files -- 29 `*_jax_runtime.py` shims that gained #111's helper
+functions, and five kernels respelled by JAXGEN-1 `share_branch_bodies`,
+the one switch #111 turns on by default (a branch body defined once and
+called from both the concrete and the traced arm). The recording gates say
+the respelling changes no number: the CanopyFluxes JAX value gate on
+US-Blo July 2004 gives the same 2,057,060 of 2,139,744 bit-exact and the
+same per-step ULP on all 1488 steps as the `38d2a7c` verdict above; the
+Photosynthesis port on the diurnal recording, run on `38d2a7c` and on
+`e3c6717` back to back (`gate_port-elm_recorded.day1.diurnal.photosynthesismod.engine-*.log`),
+gives 349,810 of 379,732 bit-exact, 203 ULP dominant, 2.6e-14 relative on
+both, with no step's ULP moved. The baseline candidates under
+`output/port-elm/` and `output/translate-elm/` are the `e3c6717` bytes now
+(`translate_diff.py --update`).
+
 SoilTemperature's red was the solve, not the translation: the candidate's
 `dgbsv` is recast's own reference implementation, in textbook order, and
 the recording's is the system LAPACK. RecastEngine-Pro PR #110 (issue #109)

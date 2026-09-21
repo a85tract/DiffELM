@@ -105,62 +105,42 @@ def _plc_k_impl(x, p, c, level, plc_method, params_inst__ck, params_inst__psi50,
     """L3879-L3913 function (machine-translated)."""
     plc = jnp.float64(0.0)
     vegetation_weibull = 0
+
+    def _true_3(_c):
+        plc, = _c
+
+        def _true_1(_c):
+            plc, = _c
+            plc = jnp.float64(1.0)
+            return (plc,)
+
+        def _false_1(_c):
+            plc, = _c
+            plc = F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1])
+            return (plc,)
+        plc, = lax.cond(x >= 0.0, _true_1, _false_1, (plc,))
+
+        def _true_2(_c):
+            plc, = _c
+            plc = jnp.float64(0.0)
+            return (plc,)
+
+        def _false_2(_c):
+            plc, = _c
+            return (plc,)
+        plc, = lax.cond(plc < F_0P005, _true_2, _false_2, (plc,))
+        return (plc,)
+
+    def _false_3(_c):
+        plc, = _c
+        pass
+        return (plc,)
     if _f_concrete(plc_method == vegetation_weibull):
         if plc_method == vegetation_weibull:
-
-            def _true_1(_c):
-                plc, = _c
-                plc = jnp.float64(1.0)
-                return (plc,)
-
-            def _false_1(_c):
-                plc, = _c
-                plc = F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1])
-                return (plc,)
-            plc, = lax.cond(x >= 0.0, _true_1, _false_1, (plc,))
-
-            def _true_2(_c):
-                plc, = _c
-                plc = jnp.float64(0.0)
-                return (plc,)
-
-            def _false_2(_c):
-                plc, = _c
-                return (plc,)
-            plc, = lax.cond(plc < F_0P005, _true_2, _false_2, (plc,))
+            plc, = _true_3((plc,))
         else:
-            pass
+            plc, = _false_3((plc,))
     else:
-
-        def _true_3(_c):
-            plc, = _c
-
-            def _true_1(_c):
-                plc, = _c
-                plc = jnp.float64(1.0)
-                return (plc,)
-
-            def _false_1(_c):
-                plc, = _c
-                plc = F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1])
-                return (plc,)
-            plc, = lax.cond(x >= 0.0, _true_1, _false_1, (plc,))
-
-            def _true_2(_c):
-                plc, = _c
-                plc = jnp.float64(0.0)
-                return (plc,)
-
-            def _false_2(_c):
-                plc, = _c
-                return (plc,)
-            plc, = lax.cond(plc < F_0P005, _true_2, _false_2, (plc,))
-            return (plc,)
-
-        def _false_3(_c):
-            plc, = _c
-            pass
-            return (plc,)
         plc, = lax.cond(plc_method == vegetation_weibull, _true_3, _false_3, (plc,))
     return plc
 
@@ -177,42 +157,32 @@ def _d1plc_k_impl(x, p, c, level, plc_method, params_inst__ck, params_inst__psi5
     """L3917-L3952 function (machine-translated)."""
     d1plc = jnp.float64(0.0)
     vegetation_weibull = 0
+
+    def _true_2(_c):
+        d1plc, = _c
+
+        def _true_1(_c):
+            d1plc, = _c
+            d1plc = jnp.float64(0.0)
+            return (d1plc,)
+
+        def _false_1(_c):
+            d1plc, = _c
+            d1plc = -(params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] * _f_cfold('log', F_2P) * F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1]) * (x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] / x)
+            return (d1plc,)
+        d1plc, = lax.cond(x >= 0.0, _true_1, _false_1, (d1plc,))
+        return (d1plc,)
+
+    def _false_2(_c):
+        d1plc, = _c
+        pass
+        return (d1plc,)
     if _f_concrete(plc_method == vegetation_weibull):
         if plc_method == vegetation_weibull:
-
-            def _true_1(_c):
-                d1plc, = _c
-                d1plc = jnp.float64(0.0)
-                return (d1plc,)
-
-            def _false_1(_c):
-                d1plc, = _c
-                d1plc = -(params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] * _f_cfold('log', F_2P) * F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1]) * (x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] / x)
-                return (d1plc,)
-            d1plc, = lax.cond(x >= 0.0, _true_1, _false_1, (d1plc,))
+            d1plc, = _true_2((d1plc,))
         else:
-            pass
+            d1plc, = _false_2((d1plc,))
     else:
-
-        def _true_2(_c):
-            d1plc, = _c
-
-            def _true_1(_c):
-                d1plc, = _c
-                d1plc = jnp.float64(0.0)
-                return (d1plc,)
-
-            def _false_1(_c):
-                d1plc, = _c
-                d1plc = -(params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] * _f_cfold('log', F_2P) * F_2P ** (-(x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1]) * (x / params_inst__psi50[veg_pp__itype[p - 1] - 0, level - 1]) ** params_inst__ck[veg_pp__itype[p - 1] - 0, level - 1] / x)
-                return (d1plc,)
-            d1plc, = lax.cond(x >= 0.0, _true_1, _false_1, (d1plc,))
-            return (d1plc,)
-
-        def _false_2(_c):
-            d1plc, = _c
-            pass
-            return (d1plc,)
         d1plc, = lax.cond(plc_method == vegetation_weibull, _true_2, _false_2, (d1plc,))
     return d1plc
 
@@ -465,1135 +435,206 @@ def _photosynthesis_flat_k_impl(fn, filterp, esat_tv, eair, oair, cair, rb, btra
         def _true_33(_c):
             p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, rad_layers_patch, lmr25, lmr_z, photosyns_vars__vcmax_z_patch, jmax_z, photosyns_vars__tpu_z_patch, photosyns_vars__kp_z_patch, alphapsn, vcmax25, jmax25, tpu25, kp25, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc, photosyns_vars__vcmax25_top_patch = _c
             p = filterp[f - 1]
+
+            def _true_21(_c):
+                lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+                lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
+                vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
+
+                def _true_9(_c):
+                    vcmax25top, = _c
+                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                    return (vcmax25top,)
+
+                def _false_9(_c):
+                    vcmax25top, = _c
+
+                    def _true_8(_c):
+                        vcmax25top, = _c
+                        vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                        return (vcmax25top,)
+
+                    def _false_8(_c):
+                        vcmax25top, = _c
+                        return (vcmax25top,)
+                    if _f_concrete(elm_varctl__carbon_only):
+                        if elm_varctl__carbon_only:
+                            vcmax25top, = _true_8((vcmax25top,))
+                        else:
+                            vcmax25top, = _false_8((vcmax25top,))
+                    else:
+                        vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_8, _false_8, (vcmax25top,))
+                    return (vcmax25top,)
+                if _f_concrete(elm_varctl__use_cn):
+                    if not elm_varctl__use_cn:
+                        vcmax25top, = _true_9((vcmax25top,))
+                    else:
+                        vcmax25top, = _false_9((vcmax25top,))
+                else:
+                    vcmax25top, = lax.cond(jnp.logical_not(elm_varctl__use_cn), _true_9, _false_9, (vcmax25top,))
+                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+
+            def _false_21(_c):
+                lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+
+                def _true_20(_c):
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+                    lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
+                    vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
+                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+
+                def _false_20(_c):
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+
+                    def _true_19(_c):
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
+                        sum_nscaler = jnp.float64(0.0)
+                        laican = jnp.float64(0.0)
+                        total_lai = jnp.float64(0.0)
+
+                        def _body_12(iv, _c):
+                            laican, total_lai, nscaler, sum_nscaler = _c
+
+                            def _true_11(_c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+
+                                def _true_10(_c):
+                                    laican, = _c
+                                    laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
+                                    return (laican,)
+
+                                def _false_10(_c):
+                                    laican, = _c
+                                    laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
+                                    return (laican,)
+                                laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
+                                total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
+                                if NLEVCAN == 1:
+                                    nscaler = jnp.float64(1.0)
+                                elif NLEVCAN > 1:
+                                    nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
+                                sum_nscaler = sum_nscaler + nscaler
+                                return (laican, total_lai, nscaler, sum_nscaler)
+
+                            def _false_11(_c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+                                return (laican, total_lai, nscaler, sum_nscaler)
+                            laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
+                            return (laican, total_lai, nscaler, sum_nscaler)
+                        laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
+
+                        def _true_13(_c):
+                            lnc, = _c
+                            lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
+                            lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
+                            return (lnc,)
+
+                        def _false_13(_c):
+                            lnc, = _c
+                            lnc = lnc.at[p - bounds__begp].set(0.0)
+                            return (lnc,)
+                        lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
+                        vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
+                        jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
+                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
+                        return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
+
+                    def _false_19(_c):
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
+
+                        def _true_18(_c):
+                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
+                            sum_nscaler = jnp.float64(0.0)
+                            laican = jnp.float64(0.0)
+                            total_lai = jnp.float64(0.0)
+
+                            def _body_16(iv, _c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+
+                                def _true_15(_c):
+                                    laican, total_lai, nscaler, sum_nscaler = _c
+
+                                    def _true_14(_c):
+                                        laican, = _c
+                                        laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
+                                        return (laican,)
+
+                                    def _false_14(_c):
+                                        laican, = _c
+                                        laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
+                                        return (laican,)
+                                    laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
+                                    total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
+                                    if NLEVCAN == 1:
+                                        nscaler = jnp.float64(1.0)
+                                    elif NLEVCAN > 1:
+                                        nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
+                                    sum_nscaler = sum_nscaler + nscaler
+                                    return (laican, total_lai, nscaler, sum_nscaler)
+
+                                def _false_15(_c):
+                                    laican, total_lai, nscaler, sum_nscaler = _c
+                                    return (laican, total_lai, nscaler, sum_nscaler)
+                                laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
+                                return (laican, total_lai, nscaler, sum_nscaler)
+                            laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
+
+                            def _true_17(_c):
+                                lnc, lpc, vcmax25top, jmax25top = _c
+                                lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
+                                lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
+                                lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
+                                lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
+                                vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
+                                jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
+                                vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
+                                jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
+                                return (lnc, lpc, vcmax25top, jmax25top)
+
+                            def _false_17(_c):
+                                lnc, lpc, vcmax25top, jmax25top = _c
+                                lnc = lnc.at[p - bounds__begp].set(0.0)
+                                lpc = lpc.at[p - bounds__begp].set(0.0)
+                                vcmax25top = jnp.float64(0.0)
+                                jmax25top = jnp.float64(0.0)
+                                return (lnc, lpc, vcmax25top, jmax25top)
+                            lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
+                            return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
+
+                        def _false_18(_c):
+                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
+                            lnc = lnc.at[p - bounds__begp].set(0.0)
+                            vcmax25top = jnp.float64(0.0)
+                            jmax25top = jnp.float64(0.0)
+                            return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
+                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
+                        return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
+                    if _f_concrete(elm_varctl__carbonnitrogen_only):
+                        if elm_varctl__carbonnitrogen_only:
+                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _true_19((sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                        else:
+                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _false_19((sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                    else:
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_19, _false_19, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+                if _f_concrete(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only):
+                    if elm_varctl__carbon_only or elm_varctl__carbonphosphorus_only:
+                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _true_20((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                    else:
+                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _false_20((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                else:
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_or(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only), _true_20, _false_20, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
             if _f_concrete(allocationmod__nu_com_leaf_physiology):
                 if not allocationmod__nu_com_leaf_physiology:
-                    lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                    vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                    if _f_concrete(elm_varctl__use_cn):
-                        if not elm_varctl__use_cn:
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        elif _f_concrete(elm_varctl__carbon_only):
-                            if elm_varctl__carbon_only:
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        else:
-
-                            def _true_8(_c):
-                                vcmax25top, = _c
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                return (vcmax25top,)
-
-                            def _false_8(_c):
-                                vcmax25top, = _c
-                                return (vcmax25top,)
-                            vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_8, _false_8, (vcmax25top,))
-                    else:
-
-                        def _true_9(_c):
-                            vcmax25top, = _c
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            return (vcmax25top,)
-
-                        def _false_9(_c):
-                            vcmax25top, = _c
-                            if _f_concrete(elm_varctl__carbon_only):
-                                if elm_varctl__carbon_only:
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            else:
-
-                                def _true_8(_c):
-                                    vcmax25top, = _c
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                    return (vcmax25top,)
-
-                                def _false_8(_c):
-                                    vcmax25top, = _c
-                                    return (vcmax25top,)
-                                vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_8, _false_8, (vcmax25top,))
-                            return (vcmax25top,)
-                        vcmax25top, = lax.cond(jnp.logical_not(elm_varctl__use_cn), _true_9, _false_9, (vcmax25top,))
-                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                elif _f_concrete(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only):
-                    if elm_varctl__carbon_only or elm_varctl__carbonphosphorus_only:
-                        lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                        vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                        vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                    elif _f_concrete(elm_varctl__carbonnitrogen_only):
-                        if elm_varctl__carbonnitrogen_only:
-                            sum_nscaler = jnp.float64(0.0)
-                            laican = jnp.float64(0.0)
-                            total_lai = jnp.float64(0.0)
-
-                            def _body_12(iv, _c):
-                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                def _true_11(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_10(_c):
-                                        laican, = _c
-                                        laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        return (laican,)
-
-                                    def _false_10(_c):
-                                        laican, = _c
-                                        laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                        return (laican,)
-                                    laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                    total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                    if NLEVCAN == 1:
-                                        nscaler = jnp.float64(1.0)
-                                    elif NLEVCAN > 1:
-                                        nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                    sum_nscaler = sum_nscaler + nscaler
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-
-                                def _false_11(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                return (laican, total_lai, nscaler, sum_nscaler)
-                            laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                            def _true_13(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                return (lnc,)
-
-                            def _false_13(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                return (lnc,)
-                            lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                            vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                            vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                            jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                        else:
-
-                            def _true_18(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_16(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_15(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_14(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_14(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                        total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_15(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_17(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                    vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                    jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_17(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    lpc = lpc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-                                lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                            def _false_18(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                vcmax25top = jnp.float64(0.0)
-                                jmax25top = jnp.float64(0.0)
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                    else:
-
-                        def _true_19(_c):
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                            sum_nscaler = jnp.float64(0.0)
-                            laican = jnp.float64(0.0)
-                            total_lai = jnp.float64(0.0)
-
-                            def _body_12(iv, _c):
-                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                def _true_11(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_10(_c):
-                                        laican, = _c
-                                        laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        return (laican,)
-
-                                    def _false_10(_c):
-                                        laican, = _c
-                                        laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                        return (laican,)
-                                    laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                    total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                    if NLEVCAN == 1:
-                                        nscaler = jnp.float64(1.0)
-                                    elif NLEVCAN > 1:
-                                        nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                    sum_nscaler = sum_nscaler + nscaler
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-
-                                def _false_11(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                return (laican, total_lai, nscaler, sum_nscaler)
-                            laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                            def _true_13(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                return (lnc,)
-
-                            def _false_13(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                return (lnc,)
-                            lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                            vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                            vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                            jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                            return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                        def _false_19(_c):
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                            def _true_18(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_16(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_15(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_14(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_14(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                        total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_15(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_17(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                    vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                    jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_17(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    lpc = lpc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-                                lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                            def _false_18(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                vcmax25top = jnp.float64(0.0)
-                                jmax25top = jnp.float64(0.0)
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                            return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_19, _false_19, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _true_21((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
                 else:
-
-                    def _true_20(_c):
-                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                        lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                        vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                        vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                        return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-
-                    def _false_20(_c):
-                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                        if _f_concrete(elm_varctl__carbonnitrogen_only):
-                            if elm_varctl__carbonnitrogen_only:
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_12(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_10(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_10(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                        total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                            else:
-
-                                def _true_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_16(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_14(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_14(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                            total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                        else:
-
-                            def _true_19(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_12(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_10(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_10(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                        total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                            def _false_19(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                                def _true_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_16(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_14(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_14(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                            total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_19, _false_19, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
-                        return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_or(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only), _true_20, _false_20, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _false_21((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
             else:
-
-                def _true_21(_c):
-                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                    lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                    vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                    if _f_concrete(elm_varctl__use_cn):
-                        if not elm_varctl__use_cn:
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        elif _f_concrete(elm_varctl__carbon_only):
-                            if elm_varctl__carbon_only:
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        else:
-
-                            def _true_8(_c):
-                                vcmax25top, = _c
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                return (vcmax25top,)
-
-                            def _false_8(_c):
-                                vcmax25top, = _c
-                                return (vcmax25top,)
-                            vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_8, _false_8, (vcmax25top,))
-                    else:
-
-                        def _true_9(_c):
-                            vcmax25top, = _c
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            return (vcmax25top,)
-
-                        def _false_9(_c):
-                            vcmax25top, = _c
-                            if _f_concrete(elm_varctl__carbon_only):
-                                if elm_varctl__carbon_only:
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            else:
-
-                                def _true_8(_c):
-                                    vcmax25top, = _c
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                    return (vcmax25top,)
-
-                                def _false_8(_c):
-                                    vcmax25top, = _c
-                                    return (vcmax25top,)
-                                vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_8, _false_8, (vcmax25top,))
-                            return (vcmax25top,)
-                        vcmax25top, = lax.cond(jnp.logical_not(elm_varctl__use_cn), _true_9, _false_9, (vcmax25top,))
-                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-
-                def _false_21(_c):
-                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                    if _f_concrete(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only):
-                        if elm_varctl__carbon_only or elm_varctl__carbonphosphorus_only:
-                            lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                            vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                        elif _f_concrete(elm_varctl__carbonnitrogen_only):
-                            if elm_varctl__carbonnitrogen_only:
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_12(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_10(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_10(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                        total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                            else:
-
-                                def _true_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_16(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_14(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_14(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                            total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                        else:
-
-                            def _true_19(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_12(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_10(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_10(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                        total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_11(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_13(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                            def _false_19(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                                def _true_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_16(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_14(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_14(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                            total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_15(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_17(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_18(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_19, _false_19, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
-                    else:
-
-                        def _true_20(_c):
-                            lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                            lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                            vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                            return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-
-                        def _false_20(_c):
-                            lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                            if _f_concrete(elm_varctl__carbonnitrogen_only):
-                                if elm_varctl__carbonnitrogen_only:
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_12(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_11(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_10(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_10(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                            total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_11(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_13(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        return (lnc,)
-
-                                    def _false_13(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        return (lnc,)
-                                    lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                                    vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                    vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                    jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                else:
-
-                                    def _true_18(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        sum_nscaler = jnp.float64(0.0)
-                                        laican = jnp.float64(0.0)
-                                        total_lai = jnp.float64(0.0)
-
-                                        def _body_16(iv, _c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_15(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                                def _true_14(_c):
-                                                    laican, = _c
-                                                    laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                    return (laican,)
-
-                                                def _false_14(_c):
-                                                    laican, = _c
-                                                    laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                    return (laican,)
-                                                laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                                total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                if NLEVCAN == 1:
-                                                    nscaler = jnp.float64(1.0)
-                                                elif NLEVCAN > 1:
-                                                    nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                                sum_nscaler = sum_nscaler + nscaler
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-
-                                            def _false_15(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-                                            laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                        def _true_17(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                            lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                            lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                            lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                            vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                            jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-
-                                        def _false_17(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(0.0)
-                                            lpc = lpc.at[p - bounds__begp].set(0.0)
-                                            vcmax25top = jnp.float64(0.0)
-                                            jmax25top = jnp.float64(0.0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-                                        lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_18(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                            else:
-
-                                def _true_19(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_12(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_11(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_10(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_10(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_10, _false_10, (laican,))
-                                            total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_11(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_11, _false_11, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_12, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_13(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        return (lnc,)
-
-                                    def _false_13(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        return (lnc,)
-                                    lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_13, _false_13, (lnc,))
-                                    vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                    vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                    jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                                def _false_19(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                                    def _true_18(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        sum_nscaler = jnp.float64(0.0)
-                                        laican = jnp.float64(0.0)
-                                        total_lai = jnp.float64(0.0)
-
-                                        def _body_16(iv, _c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_15(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                                def _true_14(_c):
-                                                    laican, = _c
-                                                    laican = 0.5 * surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                    return (laican,)
-
-                                                def _false_14(_c):
-                                                    laican, = _c
-                                                    laican = laican + 0.5 * (surfalb_vars__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_vars__tlai_z_patch[p - 1, iv - 1])
-                                                    return (laican,)
-                                                laican, = lax.cond(iv == 1, _true_14, _false_14, (laican,))
-                                                total_lai = total_lai + surfalb_vars__tlai_z_patch[p - 1, iv - 1]
-                                                if NLEVCAN == 1:
-                                                    nscaler = jnp.float64(1.0)
-                                                elif NLEVCAN > 1:
-                                                    nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                                sum_nscaler = sum_nscaler + nscaler
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-
-                                            def _false_15(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-                                            laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_vars__nrad_patch[p - 1] + 1, _true_15, _false_15, (laican, total_lai, nscaler, sum_nscaler))
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_vars__tlai_z_patch.shape[1] + 1, _body_16, (laican, total_lai, nscaler, sum_nscaler))
-
-                                        def _true_17(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                            lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                            lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                            lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                            vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                            jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-
-                                        def _false_17(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(0.0)
-                                            lpc = lpc.at[p - bounds__begp].set(0.0)
-                                            vcmax25top = jnp.float64(0.0)
-                                            jmax25top = jnp.float64(0.0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-                                        lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_17, _false_17, (lnc, lpc, vcmax25top, jmax25top))
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_18(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_18, _false_18, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_19, _false_19, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
-                            return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_or(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only), _true_20, _false_20, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
-                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
                 lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_not(allocationmod__nu_com_leaf_physiology), _true_21, _false_21, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
             tpu25top = F_0P167 * vcmax25top
             kp25top = F_20000P * vcmax25top
@@ -1608,44 +649,33 @@ def _photosynthesis_flat_k_impl(fn, filterp, esat_tv, eair, oair, cair, rb, btra
                 kn = kn.at[p - bounds__begp].set(jnp.exp(F_0P00963 * vcmax25top / dayl_factor[p - bounds__begp] - F_2P43))
                 return (kn,)
             kn, = lax.cond(dayl_factor[p - bounds__begp] == 0.0, _true_22, _false_22, (kn,))
+
+            def _true_24(_c):
+                lmr25top, = _c
+                lmr25top = F_2P525EM6 * paramsshareinst__q10_mr ** ((F_25P - F_20P) / F_10P)
+                lmr25top = lmr25top * lnc[p - bounds__begp] / F_12PEM06
+                return (lmr25top,)
+
+            def _false_24(_c):
+                lmr25top, = _c
+
+                def _true_23(_c):
+                    lmr25top, = _c
+                    lmr25top = vcmax25top * F_0P015
+                    return (lmr25top,)
+
+                def _false_23(_c):
+                    lmr25top, = _c
+                    lmr25top = vcmax25top * F_0P025
+                    return (lmr25top,)
+                lmr25top, = lax.cond(photosyns_vars__c3flag_patch[p - 1], _true_23, _false_23, (lmr25top,))
+                return (lmr25top,)
             if _f_concrete(elm_varctl__use_cn):
                 if elm_varctl__use_cn:
-                    lmr25top = F_2P525EM6 * paramsshareinst__q10_mr ** ((F_25P - F_20P) / F_10P)
-                    lmr25top = lmr25top * lnc[p - bounds__begp] / F_12PEM06
+                    lmr25top, = _true_24((lmr25top,))
                 else:
-
-                    def _true_23(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P015
-                        return (lmr25top,)
-
-                    def _false_23(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P025
-                        return (lmr25top,)
-                    lmr25top, = lax.cond(photosyns_vars__c3flag_patch[p - 1], _true_23, _false_23, (lmr25top,))
+                    lmr25top, = _false_24((lmr25top,))
             else:
-
-                def _true_24(_c):
-                    lmr25top, = _c
-                    lmr25top = F_2P525EM6 * paramsshareinst__q10_mr ** ((F_25P - F_20P) / F_10P)
-                    lmr25top = lmr25top * lnc[p - bounds__begp] / F_12PEM06
-                    return (lmr25top,)
-
-                def _false_24(_c):
-                    lmr25top, = _c
-
-                    def _true_23(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P015
-                        return (lmr25top,)
-
-                    def _false_23(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P025
-                        return (lmr25top,)
-                    lmr25top, = lax.cond(photosyns_vars__c3flag_patch[p - 1], _true_23, _false_23, (lmr25top,))
-                    return (lmr25top,)
                 lmr25top, = lax.cond(elm_varctl__use_cn, _true_24, _false_24, (lmr25top,))
             laican = jnp.float64(0.0)
             rad_layers_patch = jnp.int32(surfalb_vars__nrad_patch[p - 1])
@@ -1668,19 +698,21 @@ def _photosynthesis_flat_k_impl(fn, filterp, esat_tv, eair, oair, cair, rb, btra
                     laican, = lax.cond(iv == 1, _true_25, _false_25, (laican,))
                     if NLEVCAN == 1:
                         nscaler = vcmaxcint[p - 1]
+
+                        def _true_26(_c):
+                            nscaler, = _c
+                            nscaler = jnp.float64(1)
+                            return (nscaler,)
+
+                        def _false_26(_c):
+                            nscaler, = _c
+                            return (nscaler,)
                         if _f_concrete(allocationmod__nu_com_leaf_physiology):
                             if allocationmod__nu_com_leaf_physiology:
-                                nscaler = jnp.float64(1)
+                                nscaler, = _true_26((nscaler,))
+                            else:
+                                nscaler, = _false_26((nscaler,))
                         else:
-
-                            def _true_26(_c):
-                                nscaler, = _c
-                                nscaler = jnp.float64(1)
-                                return (nscaler,)
-
-                            def _false_26(_c):
-                                nscaler, = _c
-                                return (nscaler,)
                             nscaler, = lax.cond(allocationmod__nu_com_leaf_physiology, _true_26, _false_26, (nscaler,))
                     elif NLEVCAN > 1:
                         nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
@@ -1704,19 +736,21 @@ def _photosynthesis_flat_k_impl(fn, filterp, esat_tv, eair, oair, cair, rb, btra
                         jmax_z = jmax_z.at[p - bounds__begp, iv - 1].set(0.0)
                         photosyns_vars__tpu_z_patch = photosyns_vars__tpu_z_patch.at[p - 1, iv - 1].set(0.0)
                         photosyns_vars__kp_z_patch = photosyns_vars__kp_z_patch.at[p - 1, iv - 1].set(0.0)
+
+                        def _true_28(_c):
+                            alphapsn, = _c
+                            alphapsn = alphapsn.at[p - 1].set(1.0)
+                            return (alphapsn,)
+
+                        def _false_28(_c):
+                            alphapsn, = _c
+                            return (alphapsn,)
                         if _f_concrete(elm_varctl__use_c13):
                             if elm_varctl__use_c13:
-                                alphapsn = alphapsn.at[p - 1].set(1.0)
+                                alphapsn, = _true_28((alphapsn,))
+                            else:
+                                alphapsn, = _false_28((alphapsn,))
                         else:
-
-                            def _true_28(_c):
-                                alphapsn, = _c
-                                alphapsn = alphapsn.at[p - 1].set(1.0)
-                                return (alphapsn,)
-
-                            def _false_28(_c):
-                                alphapsn, = _c
-                                return (alphapsn,)
                             alphapsn, = lax.cond(elm_varctl__use_c13, _true_28, _false_28, (alphapsn,))
                         return (photosyns_vars__vcmax_z_patch, jmax_z, photosyns_vars__tpu_z_patch, photosyns_vars__kp_z_patch, alphapsn, vcmax25, jmax25, tpu25, kp25, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
 
@@ -2110,113 +1144,76 @@ def _photosynthesistotal_flat_k_impl(fn, filterp, np_, canopystate_vars__laisha_
             p = filterp[f - 1]
             g = veg_pp__gridcell[p - 1]
             t = veg_pp__topounit[p - 1]
+
+            def _true_1(_c):
+                photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch = _c
+                photosyns_vars__fpsn_patch = photosyns_vars__fpsn_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
+                photosyns_vars__fpsn_wc_patch = photosyns_vars__fpsn_wc_patch.at[p - 1].set(photosyns_vars__psnsun_wc_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wc_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
+                photosyns_vars__fpsn_wj_patch = photosyns_vars__fpsn_wj_patch.at[p - 1].set(photosyns_vars__psnsun_wj_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wj_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
+                photosyns_vars__fpsn_wp_patch = photosyns_vars__fpsn_wp_patch.at[p - 1].set(photosyns_vars__psnsun_wp_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wp_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
+                return (photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch)
+
+            def _false_1(_c):
+                photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch = _c
+                return (photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch)
             if _f_concrete(elm_varctl__use_fates):
                 if not elm_varctl__use_fates:
-                    photosyns_vars__fpsn_patch = photosyns_vars__fpsn_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
-                    photosyns_vars__fpsn_wc_patch = photosyns_vars__fpsn_wc_patch.at[p - 1].set(photosyns_vars__psnsun_wc_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wc_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
-                    photosyns_vars__fpsn_wj_patch = photosyns_vars__fpsn_wj_patch.at[p - 1].set(photosyns_vars__psnsun_wj_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wj_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
-                    photosyns_vars__fpsn_wp_patch = photosyns_vars__fpsn_wp_patch.at[p - 1].set(photosyns_vars__psnsun_wp_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wp_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
+                    photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch = _true_1((photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch))
+                else:
+                    photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch = _false_1((photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch))
             else:
-
-                def _true_1(_c):
-                    photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch = _c
-                    photosyns_vars__fpsn_patch = photosyns_vars__fpsn_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
-                    photosyns_vars__fpsn_wc_patch = photosyns_vars__fpsn_wc_patch.at[p - 1].set(photosyns_vars__psnsun_wc_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wc_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
-                    photosyns_vars__fpsn_wj_patch = photosyns_vars__fpsn_wj_patch.at[p - 1].set(photosyns_vars__psnsun_wj_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wj_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
-                    photosyns_vars__fpsn_wp_patch = photosyns_vars__fpsn_wp_patch.at[p - 1].set(photosyns_vars__psnsun_wp_patch[p - 1] * canopystate_vars__laisun_patch[p - 1] + photosyns_vars__psnsha_wp_patch[p - 1] * canopystate_vars__laisha_patch[p - 1])
-                    return (photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch)
-
-                def _false_1(_c):
-                    photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch = _c
-                    return (photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch)
                 photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch = lax.cond(jnp.logical_not(elm_varctl__use_fates), _true_1, _false_1, (photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch))
+
+            def _true_4(_c):
+                photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
+
+                def _true_2(_c):
+                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
+                    photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(top_as__pc13o2bot[t - 1] / (top_as__pco2bot[t - 1] - top_as__pc13o2bot[t - 1]))
+                    photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsun_patch[p - 1])
+                    photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsha_patch[p - 1])
+                    photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * (photosyns_vars__rc13_psnsun_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsun_patch[p - 1])))
+                    photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(photosyns_vars__psnsha_patch[p - 1] * (photosyns_vars__rc13_psnsha_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsha_patch[p - 1])))
+                    return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
+
+                def _false_2(_c):
+                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
+                    return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
+                if _f_concrete(elm_varctl__use_c13):
+                    if elm_varctl__use_c13:
+                        photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _true_2((photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch))
+                    else:
+                        photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _false_2((photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch))
+                else:
+                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = lax.cond(elm_varctl__use_c13, _true_2, _false_2, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch))
+
+                def _true_3(_c):
+                    photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
+                    photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsun_patch[p - 1])
+                    photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsha_patch[p - 1])
+                    return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
+
+                def _false_3(_c):
+                    photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
+                    return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
+                if _f_concrete(elm_varctl__use_c14):
+                    if elm_varctl__use_c14:
+                        photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _true_3((photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
+                    else:
+                        photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _false_3((photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
+                else:
+                    photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = lax.cond(elm_varctl__use_c14, _true_3, _false_3, (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
+                return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
+
+            def _false_4(_c):
+                photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
+                return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
             if _f_concrete(elm_varctl__use_cn):
                 if elm_varctl__use_cn:
-                    if _f_concrete(elm_varctl__use_c13):
-                        if elm_varctl__use_c13:
-                            photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(top_as__pc13o2bot[t - 1] / (top_as__pco2bot[t - 1] - top_as__pc13o2bot[t - 1]))
-                            photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsun_patch[p - 1])
-                            photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsha_patch[p - 1])
-                            photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * (photosyns_vars__rc13_psnsun_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsun_patch[p - 1])))
-                            photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(photosyns_vars__psnsha_patch[p - 1] * (photosyns_vars__rc13_psnsha_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsha_patch[p - 1])))
-                    else:
-
-                        def _true_2(_c):
-                            photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
-                            photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(top_as__pc13o2bot[t - 1] / (top_as__pco2bot[t - 1] - top_as__pc13o2bot[t - 1]))
-                            photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsun_patch[p - 1])
-                            photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsha_patch[p - 1])
-                            photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * (photosyns_vars__rc13_psnsun_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsun_patch[p - 1])))
-                            photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(photosyns_vars__psnsha_patch[p - 1] * (photosyns_vars__rc13_psnsha_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsha_patch[p - 1])))
-                            return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
-
-                        def _false_2(_c):
-                            photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
-                            return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
-                        photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = lax.cond(elm_varctl__use_c13, _true_2, _false_2, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch))
-                    if _f_concrete(elm_varctl__use_c14):
-                        if elm_varctl__use_c14:
-                            photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsun_patch[p - 1])
-                            photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsha_patch[p - 1])
-                    else:
-
-                        def _true_3(_c):
-                            photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                            photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsun_patch[p - 1])
-                            photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsha_patch[p - 1])
-                            return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
-
-                        def _false_3(_c):
-                            photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                            return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
-                        photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = lax.cond(elm_varctl__use_c14, _true_3, _false_3, (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
+                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _true_4((photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
+                else:
+                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _false_4((photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
             else:
-
-                def _true_4(_c):
-                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                    if _f_concrete(elm_varctl__use_c13):
-                        if elm_varctl__use_c13:
-                            photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(top_as__pc13o2bot[t - 1] / (top_as__pco2bot[t - 1] - top_as__pc13o2bot[t - 1]))
-                            photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsun_patch[p - 1])
-                            photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsha_patch[p - 1])
-                            photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * (photosyns_vars__rc13_psnsun_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsun_patch[p - 1])))
-                            photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(photosyns_vars__psnsha_patch[p - 1] * (photosyns_vars__rc13_psnsha_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsha_patch[p - 1])))
-                    else:
-
-                        def _true_2(_c):
-                            photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
-                            photosyns_vars__rc13_canair_patch = photosyns_vars__rc13_canair_patch.at[p - 1].set(top_as__pc13o2bot[t - 1] / (top_as__pco2bot[t - 1] - top_as__pc13o2bot[t - 1]))
-                            photosyns_vars__rc13_psnsun_patch = photosyns_vars__rc13_psnsun_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsun_patch[p - 1])
-                            photosyns_vars__rc13_psnsha_patch = photosyns_vars__rc13_psnsha_patch.at[p - 1].set(photosyns_vars__rc13_canair_patch[p - 1] / photosyns_vars__alphapsnsha_patch[p - 1])
-                            photosyns_vars__c13_psnsun_patch = photosyns_vars__c13_psnsun_patch.at[p - 1].set(photosyns_vars__psnsun_patch[p - 1] * (photosyns_vars__rc13_psnsun_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsun_patch[p - 1])))
-                            photosyns_vars__c13_psnsha_patch = photosyns_vars__c13_psnsha_patch.at[p - 1].set(photosyns_vars__psnsha_patch[p - 1] * (photosyns_vars__rc13_psnsha_patch[p - 1] / (1.0 + photosyns_vars__rc13_psnsha_patch[p - 1])))
-                            return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
-
-                        def _false_2(_c):
-                            photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = _c
-                            return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch)
-                        photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch = lax.cond(elm_varctl__use_c13, _true_2, _false_2, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch))
-                    if _f_concrete(elm_varctl__use_c14):
-                        if elm_varctl__use_c14:
-                            photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsun_patch[p - 1])
-                            photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsha_patch[p - 1])
-                    else:
-
-                        def _true_3(_c):
-                            photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                            photosyns_vars__c14_psnsun_patch = photosyns_vars__c14_psnsun_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsun_patch[p - 1])
-                            photosyns_vars__c14_psnsha_patch = photosyns_vars__c14_psnsha_patch.at[p - 1].set(cnstate_vars__rc14_atm_patch[p - 1] * photosyns_vars__psnsha_patch[p - 1])
-                            return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
-
-                        def _false_3(_c):
-                            photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                            return (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
-                        photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = lax.cond(elm_varctl__use_c14, _true_3, _false_3, (photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
-                    return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
-
-                def _false_4(_c):
-                    photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = _c
-                    return (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
                 photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch = lax.cond(elm_varctl__use_cn, _true_4, _false_4, (photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch))
             return (p, g, t, photosyns_vars__fpsn_patch, photosyns_vars__fpsn_wc_patch, photosyns_vars__fpsn_wj_patch, photosyns_vars__fpsn_wp_patch, photosyns_vars__rc13_canair_patch, photosyns_vars__rc13_psnsun_patch, photosyns_vars__rc13_psnsha_patch, photosyns_vars__c13_psnsun_patch, photosyns_vars__c13_psnsha_patch, photosyns_vars__c14_psnsun_patch, photosyns_vars__c14_psnsha_patch)
 
@@ -2268,53 +1265,39 @@ def _fractionation_flat_k_impl(fn, filterp, phase, np_, bounds__begp, bounds__en
     iv = jnp.int32(0)
     co2 = jnp.zeros((bounds__endp - bounds__begp + 1,), dtype=np.float64)
     ci = jnp.float64(0.0)
+
+    def _true_2(_c):
+        par_z, alphapsn = _c
+        par_z = solarabs_vars__parsun_z_patch
+        alphapsn = photosyns_vars__alphapsnsun_patch
+        return (par_z, alphapsn)
+
+    def _false_2(_c):
+        par_z, alphapsn = _c
+
+        def _true_1(_c):
+            par_z, alphapsn = _c
+            par_z = solarabs_vars__parsha_z_patch
+            alphapsn = photosyns_vars__alphapsnsha_patch
+            return (par_z, alphapsn)
+
+        def _false_1(_c):
+            par_z, alphapsn = _c
+            return (par_z, alphapsn)
+        if _f_concrete(phase == 0):
+            if phase == 0:
+                par_z, alphapsn = _true_1((par_z, alphapsn))
+            else:
+                par_z, alphapsn = _false_1((par_z, alphapsn))
+        else:
+            par_z, alphapsn = lax.cond(phase == 0, _true_1, _false_1, (par_z, alphapsn))
+        return (par_z, alphapsn)
     if _f_concrete(phase == 1):
         if phase == 1:
-            par_z = solarabs_vars__parsun_z_patch
-            alphapsn = photosyns_vars__alphapsnsun_patch
-        elif _f_concrete(phase == 0):
-            if phase == 0:
-                par_z = solarabs_vars__parsha_z_patch
-                alphapsn = photosyns_vars__alphapsnsha_patch
+            par_z, alphapsn = _true_2((par_z, alphapsn))
         else:
-
-            def _true_1(_c):
-                par_z, alphapsn = _c
-                par_z = solarabs_vars__parsha_z_patch
-                alphapsn = photosyns_vars__alphapsnsha_patch
-                return (par_z, alphapsn)
-
-            def _false_1(_c):
-                par_z, alphapsn = _c
-                return (par_z, alphapsn)
-            par_z, alphapsn = lax.cond(phase == 0, _true_1, _false_1, (par_z, alphapsn))
+            par_z, alphapsn = _false_2((par_z, alphapsn))
     else:
-
-        def _true_2(_c):
-            par_z, alphapsn = _c
-            par_z = solarabs_vars__parsun_z_patch
-            alphapsn = photosyns_vars__alphapsnsun_patch
-            return (par_z, alphapsn)
-
-        def _false_2(_c):
-            par_z, alphapsn = _c
-            if _f_concrete(phase == 0):
-                if phase == 0:
-                    par_z = solarabs_vars__parsha_z_patch
-                    alphapsn = photosyns_vars__alphapsnsha_patch
-            else:
-
-                def _true_1(_c):
-                    par_z, alphapsn = _c
-                    par_z = solarabs_vars__parsha_z_patch
-                    alphapsn = photosyns_vars__alphapsnsha_patch
-                    return (par_z, alphapsn)
-
-                def _false_1(_c):
-                    par_z, alphapsn = _c
-                    return (par_z, alphapsn)
-                par_z, alphapsn = lax.cond(phase == 0, _true_1, _false_1, (par_z, alphapsn))
-            return (par_z, alphapsn)
         par_z, alphapsn = lax.cond(phase == 1, _true_2, _false_2, (par_z, alphapsn))
 
     def _body_7(f, _c):
@@ -2424,83 +1407,62 @@ def _hybrid_flat_k_impl(x0, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, r
         _ret, = _c
         return (_ret,)
     _ret, = lax.cond(f0 == 0.0, _true_1, _false_1, (_ret,))
+
+    def _true_3(_c):
+        minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _c
+        minx = x0
+        minf = f0
+        x1 = x0 * F_0P99
+        f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(x1, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
+
+        def _true_2(_c):
+            x0, _ret = _c
+            x0 = x1
+            _ret = True
+            return (x0, _ret)
+
+        def _false_2(_c):
+            x0, _ret = _c
+            return (x0, _ret)
+        x0, _ret = lax.cond(f1 == 0.0, _true_2, _false_2, (x0, _ret))
+        return (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret)
+
+    def _false_3(_c):
+        minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _c
+        return (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret)
     if _f_concrete(_ret):
         if not _ret:
-            minx = x0
-            minf = f0
-            x1 = x0 * F_0P99
-            f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(x1, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
-
-            def _true_2(_c):
-                x0, _ret = _c
-                x0 = x1
-                _ret = True
-                return (x0, _ret)
-
-            def _false_2(_c):
-                x0, _ret = _c
-                return (x0, _ret)
-            x0, _ret = lax.cond(f1 == 0.0, _true_2, _false_2, (x0, _ret))
+            minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _true_3((minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret))
+        else:
+            minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _false_3((minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret))
     else:
-
-        def _true_3(_c):
-            minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _c
-            minx = x0
-            minf = f0
-            x1 = x0 * F_0P99
-            f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(x1, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
-
-            def _true_2(_c):
-                x0, _ret = _c
-                x0 = x1
-                _ret = True
-                return (x0, _ret)
-
-            def _false_2(_c):
-                x0, _ret = _c
-                return (x0, _ret)
-            x0, _ret = lax.cond(f1 == 0.0, _true_2, _false_2, (x0, _ret))
-            return (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret)
-
-        def _false_3(_c):
-            minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = _c
-            return (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret)
         minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret = lax.cond(jnp.logical_not(_ret), _true_3, _false_3, (minx, minf, x1, f1, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, x0, _ret))
+
+    def _true_5(_c):
+        minx, minf, iter = _c
+
+        def _true_4(_c):
+            minx, minf = _c
+            minx = x1
+            minf = f1
+            return (minx, minf)
+
+        def _false_4(_c):
+            minx, minf = _c
+            return (minx, minf)
+        minx, minf = lax.cond(f1 < minf, _true_4, _false_4, (minx, minf))
+        iter = jnp.int32(0)
+        return (minx, minf, iter)
+
+    def _false_5(_c):
+        minx, minf, iter = _c
+        return (minx, minf, iter)
     if _f_concrete(_ret):
         if not _ret:
-
-            def _true_4(_c):
-                minx, minf = _c
-                minx = x1
-                minf = f1
-                return (minx, minf)
-
-            def _false_4(_c):
-                minx, minf = _c
-                return (minx, minf)
-            minx, minf = lax.cond(f1 < minf, _true_4, _false_4, (minx, minf))
-            iter = jnp.int32(0)
+            minx, minf, iter = _true_5((minx, minf, iter))
+        else:
+            minx, minf, iter = _false_5((minx, minf, iter))
     else:
-
-        def _true_5(_c):
-            minx, minf, iter = _c
-
-            def _true_4(_c):
-                minx, minf = _c
-                minx = x1
-                minf = f1
-                return (minx, minf)
-
-            def _false_4(_c):
-                minx, minf = _c
-                return (minx, minf)
-            minx, minf = lax.cond(f1 < minf, _true_4, _false_4, (minx, minf))
-            iter = jnp.int32(0)
-            return (minx, minf, iter)
-
-        def _false_5(_c):
-            minx, minf, iter = _c
-            return (minx, minf, iter)
         minx, minf, iter = lax.cond(jnp.logical_not(_ret), _true_5, _false_5, (minx, minf, iter))
     _done_1 = False
 
@@ -2714,167 +1676,95 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
                     x, _ret = _c
                     return (x, _ret)
                 x, _ret = lax.cond(jnp.logical_or(abs(xm) <= tol1, fb == 0.0), _true_4, _false_4, (x, _ret))
+
+                def _true_11(_c):
+                    s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
+
+                    def _true_8(_c):
+                        s, p, q, r, e, d = _c
+                        s = fb / fa
+
+                        def _true_5(_c):
+                            p, q, r = _c
+                            p = F_2P * xm * s
+                            q = 1.0 - s
+                            return (p, q, r)
+
+                        def _false_5(_c):
+                            p, q, r = _c
+                            q = fa / fc
+                            r = fb / fc
+                            p = s * (F_2P * xm * q * (q - r) - (b - a) * (r - 1.0))
+                            q = (q - 1.0) * (r - 1.0) * (s - 1.0)
+                            return (p, q, r)
+                        p, q, r = lax.cond(a == c, _true_5, _false_5, (p, q, r))
+
+                        def _true_6(_c):
+                            q, = _c
+                            q = -q
+                            return (q,)
+
+                        def _false_6(_c):
+                            q, = _c
+                            return (q,)
+                        q, = lax.cond(p > 0.0, _true_6, _false_6, (q,))
+                        p = abs(p)
+
+                        def _true_7(_c):
+                            e, d = _c
+                            e = d
+                            d = p / q
+                            return (e, d)
+
+                        def _false_7(_c):
+                            e, d = _c
+                            d = xm
+                            e = d
+                            return (e, d)
+                        e, d = lax.cond(F_2P * p < _f_min(F_3P * xm * q - abs(tol1 * q), abs(e * q)), _true_7, _false_7, (e, d))
+                        return (s, p, q, r, e, d)
+
+                    def _false_8(_c):
+                        s, p, q, r, e, d = _c
+                        d = xm
+                        e = d
+                        return (s, p, q, r, e, d)
+                    s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e) >= tol1, abs(fa) > abs(fb)), _true_8, _false_8, (s, p, q, r, e, d))
+                    a = b
+                    fa = fb
+
+                    def _true_9(_c):
+                        b, = _c
+                        b = b + d
+                        return (b,)
+
+                    def _false_9(_c):
+                        b, = _c
+                        b = b + _f_sign(tol1, xm)
+                        return (b,)
+                    b, = lax.cond(abs(d) > tol1, _true_9, _false_9, (b,))
+                    fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(b, ip, iv, ic, it, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
+
+                    def _true_10(_c):
+                        _done_1, = _c
+                        _done_1 = True
+                        return (_done_1,)
+
+                    def _false_10(_c):
+                        _done_1, = _c
+                        return (_done_1,)
+                    _done_1, = lax.cond(fb == 0.0, _true_10, _false_10, (_done_1,))
+                    return (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
+
+                def _false_11(_c):
+                    s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
+                    return (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
                 if _f_concrete(_ret):
                     if not _ret:
-
-                        def _true_8(_c):
-                            s, p, q, r, e, d = _c
-                            s = fb / fa
-
-                            def _true_5(_c):
-                                p, q, r = _c
-                                p = F_2P * xm * s
-                                q = 1.0 - s
-                                return (p, q, r)
-
-                            def _false_5(_c):
-                                p, q, r = _c
-                                q = fa / fc
-                                r = fb / fc
-                                p = s * (F_2P * xm * q * (q - r) - (b - a) * (r - 1.0))
-                                q = (q - 1.0) * (r - 1.0) * (s - 1.0)
-                                return (p, q, r)
-                            p, q, r = lax.cond(a == c, _true_5, _false_5, (p, q, r))
-
-                            def _true_6(_c):
-                                q, = _c
-                                q = -q
-                                return (q,)
-
-                            def _false_6(_c):
-                                q, = _c
-                                return (q,)
-                            q, = lax.cond(p > 0.0, _true_6, _false_6, (q,))
-                            p = abs(p)
-
-                            def _true_7(_c):
-                                e, d = _c
-                                e = d
-                                d = p / q
-                                return (e, d)
-
-                            def _false_7(_c):
-                                e, d = _c
-                                d = xm
-                                e = d
-                                return (e, d)
-                            e, d = lax.cond(F_2P * p < _f_min(F_3P * xm * q - abs(tol1 * q), abs(e * q)), _true_7, _false_7, (e, d))
-                            return (s, p, q, r, e, d)
-
-                        def _false_8(_c):
-                            s, p, q, r, e, d = _c
-                            d = xm
-                            e = d
-                            return (s, p, q, r, e, d)
-                        s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e) >= tol1, abs(fa) > abs(fb)), _true_8, _false_8, (s, p, q, r, e, d))
-                        a = b
-                        fa = fb
-
-                        def _true_9(_c):
-                            b, = _c
-                            b = b + d
-                            return (b,)
-
-                        def _false_9(_c):
-                            b, = _c
-                            b = b + _f_sign(tol1, xm)
-                            return (b,)
-                        b, = lax.cond(abs(d) > tol1, _true_9, _false_9, (b,))
-                        fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(b, ip, iv, ic, it, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
-
-                        def _true_10(_c):
-                            _done_1, = _c
-                            _done_1 = True
-                            return (_done_1,)
-
-                        def _false_10(_c):
-                            _done_1, = _c
-                            return (_done_1,)
-                        _done_1, = lax.cond(fb == 0.0, _true_10, _false_10, (_done_1,))
+                        s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _true_11((s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
+                    else:
+                        s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _false_11((s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
                 else:
-
-                    def _true_11(_c):
-                        s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
-
-                        def _true_8(_c):
-                            s, p, q, r, e, d = _c
-                            s = fb / fa
-
-                            def _true_5(_c):
-                                p, q, r = _c
-                                p = F_2P * xm * s
-                                q = 1.0 - s
-                                return (p, q, r)
-
-                            def _false_5(_c):
-                                p, q, r = _c
-                                q = fa / fc
-                                r = fb / fc
-                                p = s * (F_2P * xm * q * (q - r) - (b - a) * (r - 1.0))
-                                q = (q - 1.0) * (r - 1.0) * (s - 1.0)
-                                return (p, q, r)
-                            p, q, r = lax.cond(a == c, _true_5, _false_5, (p, q, r))
-
-                            def _true_6(_c):
-                                q, = _c
-                                q = -q
-                                return (q,)
-
-                            def _false_6(_c):
-                                q, = _c
-                                return (q,)
-                            q, = lax.cond(p > 0.0, _true_6, _false_6, (q,))
-                            p = abs(p)
-
-                            def _true_7(_c):
-                                e, d = _c
-                                e = d
-                                d = p / q
-                                return (e, d)
-
-                            def _false_7(_c):
-                                e, d = _c
-                                d = xm
-                                e = d
-                                return (e, d)
-                            e, d = lax.cond(F_2P * p < _f_min(F_3P * xm * q - abs(tol1 * q), abs(e * q)), _true_7, _false_7, (e, d))
-                            return (s, p, q, r, e, d)
-
-                        def _false_8(_c):
-                            s, p, q, r, e, d = _c
-                            d = xm
-                            e = d
-                            return (s, p, q, r, e, d)
-                        s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e) >= tol1, abs(fa) > abs(fb)), _true_8, _false_8, (s, p, q, r, e, d))
-                        a = b
-                        fa = fb
-
-                        def _true_9(_c):
-                            b, = _c
-                            b = b + d
-                            return (b,)
-
-                        def _false_9(_c):
-                            b, = _c
-                            b = b + _f_sign(tol1, xm)
-                            return (b,)
-                        b, = lax.cond(abs(d) > tol1, _true_9, _false_9, (b,))
-                        fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _ci_func_flat_k_impl(b, ip, iv, ic, it, gb_mol, je, cair, oair, lmr_z, par_z, rh_can, np_, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, photosyns_vars__bbb_patch, photosyns_vars__c3flag_patch, photosyns_vars__cp_patch, photosyns_vars__kc_patch, photosyns_vars__ko_patch, photosyns_vars__kp_z_patch, photosyns_vars__mbb_patch, photosyns_vars__qe_patch, photosyns_vars__theta_cj_patch, photosyns_vars__tpu_z_patch, photosyns_vars__vcmax_z_patch, top_as__pbot)
-
-                        def _true_10(_c):
-                            _done_1, = _c
-                            _done_1 = True
-                            return (_done_1,)
-
-                        def _false_10(_c):
-                            _done_1, = _c
-                            return (_done_1,)
-                        _done_1, = lax.cond(fb == 0.0, _true_10, _false_10, (_done_1,))
-                        return (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
-
-                    def _false_11(_c):
-                        s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = _c
-                        return (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
                     s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1 = lax.cond(jnp.logical_not(_ret), _true_11, _false_11, (s, p, q, r, e, d, a, fa, b, fb, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1))
                 return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch, _done_1)
 
@@ -2890,19 +1780,21 @@ def _brent_flat_k_impl(x1, x2, f1, f2, tol, ip, iv, ic, it, gb_mol, je, cair, oa
         _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = lax.cond(jnp.logical_and(jnp.logical_not(_done_1), jnp.logical_not(_ret)), _true_13, _false_13, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
         return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
     _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch = _f_fori(0, 21, _body_14, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, x, _ret, s, p, q, r, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch))
+
+    def _true_15(_c):
+        x, = _c
+        x = b
+        return (x,)
+
+    def _false_15(_c):
+        x, = _c
+        return (x,)
     if _f_concrete(_ret):
         if not _ret:
-            x = b
+            x, = _true_15((x,))
+        else:
+            x, = _false_15((x,))
     else:
-
-        def _true_15(_c):
-            x, = _c
-            x = b
-            return (x,)
-
-        def _false_15(_c):
-            x, = _c
-            return (x,)
         x, = lax.cond(jnp.logical_not(_ret), _true_15, _false_15, (x,))
     return (x, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
@@ -2974,33 +1866,28 @@ def _ci_func_flat_k_impl(ci, p, iv, c, t, gb_mol, je, cair, oair, lmr_z, par_z, 
         fval, _ret = _c
         return (fval, _ret)
     fval, _ret = lax.cond(photosyns_vars__an_patch[p - 1, iv - 1] < 0.0, _true_2, _false_2, (fval, _ret))
+
+    def _true_3(_c):
+        cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _c
+        cs = cair - F_1P4 / gb_mol * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cs = _f_max(cs, F_1PEM06)
+        aquad = cs
+        bquad = cs * (gb_mol - photosyns_vars__bbb_patch[p - 1]) - photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cquad = -(gb_mol * (cs * photosyns_vars__bbb_patch[p - 1] + photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
+        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+        gs_mol = _f_max(r1, r2)
+        fval = ci - cair + photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol + F_1P6 * gb_mol) / (gb_mol * gs_mol)
+        return (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval)
+
+    def _false_3(_c):
+        cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _c
+        return (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval)
     if _f_concrete(_ret):
         if not _ret:
-            cs = cair - F_1P4 / gb_mol * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cs = _f_max(cs, F_1PEM06)
-            aquad = cs
-            bquad = cs * (gb_mol - photosyns_vars__bbb_patch[p - 1]) - photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cquad = -(gb_mol * (cs * photosyns_vars__bbb_patch[p - 1] + photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
-            r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
-            gs_mol = _f_max(r1, r2)
-            fval = ci - cair + photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol + F_1P6 * gb_mol) / (gb_mol * gs_mol)
+            cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _true_3((cs, aquad, bquad, cquad, r1, r2, gs_mol, fval))
+        else:
+            cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _false_3((cs, aquad, bquad, cquad, r1, r2, gs_mol, fval))
     else:
-
-        def _true_3(_c):
-            cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _c
-            cs = cair - F_1P4 / gb_mol * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cs = _f_max(cs, F_1PEM06)
-            aquad = cs
-            bquad = cs * (gb_mol - photosyns_vars__bbb_patch[p - 1]) - photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cquad = -(gb_mol * (cs * photosyns_vars__bbb_patch[p - 1] + photosyns_vars__mbb_patch[p - 1] * photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
-            r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
-            gs_mol = _f_max(r1, r2)
-            fval = ci - cair + photosyns_vars__an_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol + F_1P6 * gb_mol) / (gb_mol * gs_mol)
-            return (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval)
-
-        def _false_3(_c):
-            cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = _c
-            return (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval)
         cs, aquad, bquad, cquad, r1, r2, gs_mol, fval = lax.cond(jnp.logical_not(_ret), _true_3, _false_3, (cs, aquad, bquad, cquad, r1, r2, gs_mol, fval))
     return (fval, gs_mol, photosyns_vars__ac_patch, photosyns_vars__ag_patch, photosyns_vars__aj_patch, photosyns_vars__an_patch, photosyns_vars__ap_patch)
 
@@ -3317,1119 +2204,204 @@ def _photosynthesishydraulicstress_flat_k_impl(fn, filterp, esat_tv, eair, oair,
         def _true_35(_c):
             p, lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc, tpu25top, kp25top, kn, lmr25top, nscaler_sun, nscaler_sha, lmr25_sun, lmr25_sha, photosyns_inst__lmrsun_z_patch, photosyns_inst__lmrsha_z_patch, photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc = _c
             p = filterp[f - 1]
+
+            def _true_24(_c):
+                lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+                lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
+                vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
+
+                def _true_12(_c):
+                    vcmax25top, = _c
+                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                    return (vcmax25top,)
+
+                def _false_12(_c):
+                    vcmax25top, = _c
+
+                    def _true_11(_c):
+                        vcmax25top, = _c
+                        vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                        return (vcmax25top,)
+
+                    def _false_11(_c):
+                        vcmax25top, = _c
+                        return (vcmax25top,)
+                    if _f_concrete(elm_varctl__carbon_only):
+                        if elm_varctl__carbon_only:
+                            vcmax25top, = _true_11((vcmax25top,))
+                        else:
+                            vcmax25top, = _false_11((vcmax25top,))
+                    else:
+                        vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_11, _false_11, (vcmax25top,))
+                    return (vcmax25top,)
+                if _f_concrete(elm_varctl__use_cn):
+                    if not elm_varctl__use_cn:
+                        vcmax25top, = _true_12((vcmax25top,))
+                    else:
+                        vcmax25top, = _false_12((vcmax25top,))
+                else:
+                    vcmax25top, = lax.cond(jnp.logical_not(elm_varctl__use_cn), _true_12, _false_12, (vcmax25top,))
+                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+
+            def _false_24(_c):
+                lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+
+                def _true_23(_c):
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+                    lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
+                    vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
+                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
+                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+
+                def _false_23(_c):
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
+
+                    def _true_22(_c):
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
+                        sum_nscaler = jnp.float64(0.0)
+                        laican = jnp.float64(0.0)
+                        total_lai = jnp.float64(0.0)
+
+                        def _body_15(iv, _c):
+                            laican, total_lai, nscaler, sum_nscaler = _c
+
+                            def _true_14(_c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+
+                                def _true_13(_c):
+                                    laican, = _c
+                                    laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                    return (laican,)
+
+                                def _false_13(_c):
+                                    laican, = _c
+                                    laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
+                                    return (laican,)
+                                laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
+                                total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                if NLEVCAN == 1:
+                                    nscaler = jnp.float64(1.0)
+                                elif NLEVCAN > 1:
+                                    nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
+                                sum_nscaler = sum_nscaler + nscaler
+                                return (laican, total_lai, nscaler, sum_nscaler)
+
+                            def _false_14(_c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+                                return (laican, total_lai, nscaler, sum_nscaler)
+                            laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
+                            return (laican, total_lai, nscaler, sum_nscaler)
+                        laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
+
+                        def _true_16(_c):
+                            lnc, = _c
+                            lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
+                            lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
+                            return (lnc,)
+
+                        def _false_16(_c):
+                            lnc, = _c
+                            lnc = lnc.at[p - bounds__begp].set(0.0)
+                            return (lnc,)
+                        lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
+                        vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
+                        jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
+                        return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
+
+                    def _false_22(_c):
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
+
+                        def _true_21(_c):
+                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
+                            sum_nscaler = jnp.float64(0.0)
+                            laican = jnp.float64(0.0)
+                            total_lai = jnp.float64(0.0)
+
+                            def _body_19(iv, _c):
+                                laican, total_lai, nscaler, sum_nscaler = _c
+
+                                def _true_18(_c):
+                                    laican, total_lai, nscaler, sum_nscaler = _c
+
+                                    def _true_17(_c):
+                                        laican, = _c
+                                        laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                        return (laican,)
+
+                                    def _false_17(_c):
+                                        laican, = _c
+                                        laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
+                                        return (laican,)
+                                    laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
+                                    total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
+                                    if NLEVCAN == 1:
+                                        nscaler = jnp.float64(1.0)
+                                    elif NLEVCAN > 1:
+                                        nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
+                                    sum_nscaler = sum_nscaler + nscaler
+                                    return (laican, total_lai, nscaler, sum_nscaler)
+
+                                def _false_18(_c):
+                                    laican, total_lai, nscaler, sum_nscaler = _c
+                                    return (laican, total_lai, nscaler, sum_nscaler)
+                                laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
+                                return (laican, total_lai, nscaler, sum_nscaler)
+                            laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
+
+                            def _true_20(_c):
+                                lnc, lpc, vcmax25top, jmax25top = _c
+                                lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
+                                lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
+                                lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
+                                lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
+                                vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
+                                jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
+                                vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
+                                jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
+                                return (lnc, lpc, vcmax25top, jmax25top)
+
+                            def _false_20(_c):
+                                lnc, lpc, vcmax25top, jmax25top = _c
+                                lnc = lnc.at[p - bounds__begp].set(0.0)
+                                lpc = lpc.at[p - bounds__begp].set(0.0)
+                                vcmax25top = jnp.float64(0.0)
+                                jmax25top = jnp.float64(0.0)
+                                return (lnc, lpc, vcmax25top, jmax25top)
+                            lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
+                            return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
+
+                        def _false_21(_c):
+                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
+                            lnc = lnc.at[p - bounds__begp].set(0.0)
+                            vcmax25top = jnp.float64(0.0)
+                            jmax25top = jnp.float64(0.0)
+                            return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
+                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
+                        return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
+                    if _f_concrete(elm_varctl__carbonnitrogen_only):
+                        if elm_varctl__carbonnitrogen_only:
+                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _true_22((sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                        else:
+                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _false_22((sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                    else:
+                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_22, _false_22, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
+                if _f_concrete(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only):
+                    if elm_varctl__carbon_only or elm_varctl__carbonphosphorus_only:
+                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _true_23((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                    else:
+                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _false_23((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                else:
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_or(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only), _true_23, _false_23, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
             if _f_concrete(allocationmod__nu_com_leaf_physiology):
                 if not allocationmod__nu_com_leaf_physiology:
-                    lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                    vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                    if _f_concrete(elm_varctl__use_cn):
-                        if not elm_varctl__use_cn:
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        elif _f_concrete(elm_varctl__carbon_only):
-                            if elm_varctl__carbon_only:
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        else:
-
-                            def _true_11(_c):
-                                vcmax25top, = _c
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                return (vcmax25top,)
-
-                            def _false_11(_c):
-                                vcmax25top, = _c
-                                return (vcmax25top,)
-                            vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_11, _false_11, (vcmax25top,))
-                    else:
-
-                        def _true_12(_c):
-                            vcmax25top, = _c
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            return (vcmax25top,)
-
-                        def _false_12(_c):
-                            vcmax25top, = _c
-                            if _f_concrete(elm_varctl__carbon_only):
-                                if elm_varctl__carbon_only:
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            else:
-
-                                def _true_11(_c):
-                                    vcmax25top, = _c
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                    return (vcmax25top,)
-
-                                def _false_11(_c):
-                                    vcmax25top, = _c
-                                    return (vcmax25top,)
-                                vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_11, _false_11, (vcmax25top,))
-                            return (vcmax25top,)
-                        vcmax25top, = lax.cond(jnp.logical_not(elm_varctl__use_cn), _true_12, _false_12, (vcmax25top,))
-                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                elif _f_concrete(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only):
-                    if elm_varctl__carbon_only or elm_varctl__carbonphosphorus_only:
-                        lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                        vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                        vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                    elif _f_concrete(elm_varctl__carbonnitrogen_only):
-                        if elm_varctl__carbonnitrogen_only:
-                            sum_nscaler = jnp.float64(0.0)
-                            laican = jnp.float64(0.0)
-                            total_lai = jnp.float64(0.0)
-
-                            def _body_15(iv, _c):
-                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                def _true_14(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_13(_c):
-                                        laican, = _c
-                                        laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        return (laican,)
-
-                                    def _false_13(_c):
-                                        laican, = _c
-                                        laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                        return (laican,)
-                                    laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                    total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                    if NLEVCAN == 1:
-                                        nscaler = jnp.float64(1.0)
-                                    elif NLEVCAN > 1:
-                                        nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                    sum_nscaler = sum_nscaler + nscaler
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-
-                                def _false_14(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                return (laican, total_lai, nscaler, sum_nscaler)
-                            laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                            def _true_16(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                return (lnc,)
-
-                            def _false_16(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                return (lnc,)
-                            lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                            vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                        else:
-
-                            def _true_21(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_19(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_18(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_17(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_17(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                        total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_18(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_20(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                    vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                    jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_20(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    lpc = lpc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-                                lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                            def _false_21(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                vcmax25top = jnp.float64(0.0)
-                                jmax25top = jnp.float64(0.0)
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                    else:
-
-                        def _true_22(_c):
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                            sum_nscaler = jnp.float64(0.0)
-                            laican = jnp.float64(0.0)
-                            total_lai = jnp.float64(0.0)
-
-                            def _body_15(iv, _c):
-                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                def _true_14(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_13(_c):
-                                        laican, = _c
-                                        laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        return (laican,)
-
-                                    def _false_13(_c):
-                                        laican, = _c
-                                        laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                        return (laican,)
-                                    laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                    total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                    if NLEVCAN == 1:
-                                        nscaler = jnp.float64(1.0)
-                                    elif NLEVCAN > 1:
-                                        nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                    sum_nscaler = sum_nscaler + nscaler
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-
-                                def _false_14(_c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                return (laican, total_lai, nscaler, sum_nscaler)
-                            laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                            def _true_16(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                return (lnc,)
-
-                            def _false_16(_c):
-                                lnc, = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                return (lnc,)
-                            lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                            vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                            return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                        def _false_22(_c):
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                            def _true_21(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_19(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_18(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_17(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_17(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                        total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_18(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_20(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                    vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                    vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                    jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_20(_c):
-                                    lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    lpc = lpc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (lnc, lpc, vcmax25top, jmax25top)
-                                lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                            def _false_21(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                lnc = lnc.at[p - bounds__begp].set(0.0)
-                                vcmax25top = jnp.float64(0.0)
-                                jmax25top = jnp.float64(0.0)
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                            return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                        sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_22, _false_22, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _true_24((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
                 else:
-
-                    def _true_23(_c):
-                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                        lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                        vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                        vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                        return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-
-                    def _false_23(_c):
-                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                        if _f_concrete(elm_varctl__carbonnitrogen_only):
-                            if elm_varctl__carbonnitrogen_only:
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_15(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_13(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_13(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                        total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                            else:
-
-                                def _true_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_19(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_17(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_17(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                            total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                        else:
-
-                            def _true_22(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_15(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_13(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_13(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                        total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                            def _false_22(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                                def _true_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_19(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_17(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_17(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                            total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_22, _false_22, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
-                        return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_or(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only), _true_23, _false_23, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
+                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _false_24((lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
             else:
-
-                def _true_24(_c):
-                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                    lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                    vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                    if _f_concrete(elm_varctl__use_cn):
-                        if not elm_varctl__use_cn:
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        elif _f_concrete(elm_varctl__carbon_only):
-                            if elm_varctl__carbon_only:
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                        else:
-
-                            def _true_11(_c):
-                                vcmax25top, = _c
-                                vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                return (vcmax25top,)
-
-                            def _false_11(_c):
-                                vcmax25top, = _c
-                                return (vcmax25top,)
-                            vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_11, _false_11, (vcmax25top,))
-                    else:
-
-                        def _true_12(_c):
-                            vcmax25top, = _c
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            return (vcmax25top,)
-
-                        def _false_12(_c):
-                            vcmax25top, = _c
-                            if _f_concrete(elm_varctl__carbon_only):
-                                if elm_varctl__carbon_only:
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            else:
-
-                                def _true_11(_c):
-                                    vcmax25top, = _c
-                                    vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                                    return (vcmax25top,)
-
-                                def _false_11(_c):
-                                    vcmax25top, = _c
-                                    return (vcmax25top,)
-                                vcmax25top, = lax.cond(elm_varctl__carbon_only, _true_11, _false_11, (vcmax25top,))
-                            return (vcmax25top,)
-                        vcmax25top, = lax.cond(jnp.logical_not(elm_varctl__use_cn), _true_12, _false_12, (vcmax25top,))
-                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-
-                def _false_24(_c):
-                    lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                    if _f_concrete(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only):
-                        if elm_varctl__carbon_only or elm_varctl__carbonphosphorus_only:
-                            lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                            vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                        elif _f_concrete(elm_varctl__carbonnitrogen_only):
-                            if elm_varctl__carbonnitrogen_only:
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_15(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_13(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_13(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                        total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                            else:
-
-                                def _true_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_19(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_17(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_17(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                            total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                        else:
-
-                            def _true_22(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                                sum_nscaler = jnp.float64(0.0)
-                                laican = jnp.float64(0.0)
-                                total_lai = jnp.float64(0.0)
-
-                                def _body_15(iv, _c):
-                                    laican, total_lai, nscaler, sum_nscaler = _c
-
-                                    def _true_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_13(_c):
-                                            laican, = _c
-                                            laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            return (laican,)
-
-                                        def _false_13(_c):
-                                            laican, = _c
-                                            laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                            return (laican,)
-                                        laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                        total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                        if NLEVCAN == 1:
-                                            nscaler = jnp.float64(1.0)
-                                        elif NLEVCAN > 1:
-                                            nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                        sum_nscaler = sum_nscaler + nscaler
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-
-                                    def _false_14(_c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                    return (laican, total_lai, nscaler, sum_nscaler)
-                                laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                                def _true_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                    lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                    return (lnc,)
-
-                                def _false_16(_c):
-                                    lnc, = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    return (lnc,)
-                                lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                                vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                            def _false_22(_c):
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                                def _true_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_19(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_17(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_17(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                            total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_18(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                        vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                        vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                        jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_20(_c):
-                                        lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        lpc = lpc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (lnc, lpc, vcmax25top, jmax25top)
-                                    lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                def _false_21(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                    lnc = lnc.at[p - bounds__begp].set(0.0)
-                                    vcmax25top = jnp.float64(0.0)
-                                    jmax25top = jnp.float64(0.0)
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                                return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                            sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_22, _false_22, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
-                    else:
-
-                        def _true_23(_c):
-                            lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                            lnc = lnc.at[p - bounds__begp].set(1.0 / (veg_vp__slatop[veg_pp__itype[p - 1] - 0] * veg_vp__leafcn[veg_pp__itype[p - 1] - 0]))
-                            vcmax25top = lnc[p - bounds__begp] * veg_vp__flnr[veg_pp__itype[p - 1] - 0] * fnr * act25 * dayl_factor[p - bounds__begp]
-                            vcmax25top = vcmax25top * veg_vp__fnitr[veg_pp__itype[p - 1] - 0]
-                            jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                            return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-
-                        def _false_23(_c):
-                            lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = _c
-                            if _f_concrete(elm_varctl__carbonnitrogen_only):
-                                if elm_varctl__carbonnitrogen_only:
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_15(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_14(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_13(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_13(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                            total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_14(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_16(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        return (lnc,)
-
-                                    def _false_16(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        return (lnc,)
-                                    lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                                    vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                else:
-
-                                    def _true_21(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        sum_nscaler = jnp.float64(0.0)
-                                        laican = jnp.float64(0.0)
-                                        total_lai = jnp.float64(0.0)
-
-                                        def _body_19(iv, _c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_18(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                                def _true_17(_c):
-                                                    laican, = _c
-                                                    laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                    return (laican,)
-
-                                                def _false_17(_c):
-                                                    laican, = _c
-                                                    laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                    return (laican,)
-                                                laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                                total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                if NLEVCAN == 1:
-                                                    nscaler = jnp.float64(1.0)
-                                                elif NLEVCAN > 1:
-                                                    nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                                sum_nscaler = sum_nscaler + nscaler
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-
-                                            def _false_18(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-                                            laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                        def _true_20(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                            lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                            lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                            lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                            vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                            jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-
-                                        def _false_20(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(0.0)
-                                            lpc = lpc.at[p - bounds__begp].set(0.0)
-                                            vcmax25top = jnp.float64(0.0)
-                                            jmax25top = jnp.float64(0.0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-                                        lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_21(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                            else:
-
-                                def _true_22(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-                                    sum_nscaler = jnp.float64(0.0)
-                                    laican = jnp.float64(0.0)
-                                    total_lai = jnp.float64(0.0)
-
-                                    def _body_15(iv, _c):
-                                        laican, total_lai, nscaler, sum_nscaler = _c
-
-                                        def _true_14(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_13(_c):
-                                                laican, = _c
-                                                laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                return (laican,)
-
-                                            def _false_13(_c):
-                                                laican, = _c
-                                                laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                return (laican,)
-                                            laican, = lax.cond(iv == 1, _true_13, _false_13, (laican,))
-                                            total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                            if NLEVCAN == 1:
-                                                nscaler = jnp.float64(1.0)
-                                            elif NLEVCAN > 1:
-                                                nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                            sum_nscaler = sum_nscaler + nscaler
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-
-                                        def _false_14(_c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_14, _false_14, (laican, total_lai, nscaler, sum_nscaler))
-                                        return (laican, total_lai, nscaler, sum_nscaler)
-                                    laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_15, (laican, total_lai, nscaler, sum_nscaler))
-
-                                    def _true_16(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                        lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                        return (lnc,)
-
-                                    def _false_16(_c):
-                                        lnc, = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        return (lnc,)
-                                    lnc, = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_16, _false_16, (lnc,))
-                                    vcmax25top = (veg_vp__i_vc[veg_pp__itype[p - 1] - 0] + veg_vp__s_vc[veg_pp__itype[p - 1] - 0] * lnc[p - bounds__begp]) * dayl_factor[p - bounds__begp]
-                                    jmax25top = (F_2P59 - F_0P035 * _f_min(_f_max(veg_es__t_a10[p - 1] - TFRZ, F_11P), F_35P)) * vcmax25top
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-
-                                def _false_22(_c):
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = _c
-
-                                    def _true_21(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        sum_nscaler = jnp.float64(0.0)
-                                        laican = jnp.float64(0.0)
-                                        total_lai = jnp.float64(0.0)
-
-                                        def _body_19(iv, _c):
-                                            laican, total_lai, nscaler, sum_nscaler = _c
-
-                                            def _true_18(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-
-                                                def _true_17(_c):
-                                                    laican, = _c
-                                                    laican = 0.5 * surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                    return (laican,)
-
-                                                def _false_17(_c):
-                                                    laican, = _c
-                                                    laican = laican + 0.5 * (surfalb_inst__tlai_z_patch[p - 1, iv - 1 - 1] + surfalb_inst__tlai_z_patch[p - 1, iv - 1])
-                                                    return (laican,)
-                                                laican, = lax.cond(iv == 1, _true_17, _false_17, (laican,))
-                                                total_lai = total_lai + surfalb_inst__tlai_z_patch[p - 1, iv - 1]
-                                                if NLEVCAN == 1:
-                                                    nscaler = jnp.float64(1.0)
-                                                elif NLEVCAN > 1:
-                                                    nscaler = jnp.exp(-(kn[p - bounds__begp] * laican))
-                                                sum_nscaler = sum_nscaler + nscaler
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-
-                                            def _false_18(_c):
-                                                laican, total_lai, nscaler, sum_nscaler = _c
-                                                return (laican, total_lai, nscaler, sum_nscaler)
-                                            laican, total_lai, nscaler, sum_nscaler = lax.cond(iv < surfalb_inst__nrad_patch[p - 1] + 1, _true_18, _false_18, (laican, total_lai, nscaler, sum_nscaler))
-                                            return (laican, total_lai, nscaler, sum_nscaler)
-                                        laican, total_lai, nscaler, sum_nscaler = _f_fori(1, surfalb_inst__tlai_z_patch.shape[1] + 1, _body_19, (laican, total_lai, nscaler, sum_nscaler))
-
-                                        def _true_20(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(veg_ns__leafn[p - 1] / (total_lai * sum_nscaler))
-                                            lpc = lpc.at[p - bounds__begp].set(veg_ps__leafp[p - 1] / (total_lai * sum_nscaler))
-                                            lnc = lnc.at[p - bounds__begp].set(_f_min(_f_max(lnc[p - bounds__begp], F_0P25), F_3P0))
-                                            lpc = lpc.at[p - bounds__begp].set(_f_min(_f_max(lpc[p - bounds__begp], F_0P014), F_0P85))
-                                            vcmax25top = jnp.exp(pftvarcon__vcmax_np1[veg_pp__itype[p - 1] - 0] + pftvarcon__vcmax_np2[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) + pftvarcon__vcmax_np3[veg_pp__itype[p - 1] - 0] * jnp.log(lpc[p - bounds__begp]) + pftvarcon__vcmax_np4[veg_pp__itype[p - 1] - 0] * jnp.log(lnc[p - bounds__begp]) * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            jmax25top = jnp.exp(pftvarcon__jmax_np1 + pftvarcon__jmax_np2 * jnp.log(vcmax25top) + pftvarcon__jmax_np3 * jnp.log(lpc[p - bounds__begp])) * dayl_factor[p - bounds__begp]
-                                            vcmax25top = _f_min(_f_max(vcmax25top, F_10P0), F_150P0)
-                                            jmax25top = _f_min(_f_max(jmax25top, F_10P0), F_250P0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-
-                                        def _false_20(_c):
-                                            lnc, lpc, vcmax25top, jmax25top = _c
-                                            lnc = lnc.at[p - bounds__begp].set(0.0)
-                                            lpc = lpc.at[p - bounds__begp].set(0.0)
-                                            vcmax25top = jnp.float64(0.0)
-                                            jmax25top = jnp.float64(0.0)
-                                            return (lnc, lpc, vcmax25top, jmax25top)
-                                        lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(total_lai > 0.0, sum_nscaler > 0.0), _true_20, _false_20, (lnc, lpc, vcmax25top, jmax25top))
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-
-                                    def _false_21(_c):
-                                        sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = _c
-                                        lnc = lnc.at[p - bounds__begp].set(0.0)
-                                        vcmax25top = jnp.float64(0.0)
-                                        jmax25top = jnp.float64(0.0)
-                                        return (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top)
-                                    sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top = lax.cond(jnp.logical_and(veg_pp__active[p - 1], veg_pp__itype[p - 1] != pftvarcon__noveg), _true_21, _false_21, (sum_nscaler, laican, total_lai, nscaler, lnc, lpc, vcmax25top, jmax25top))
-                                    return (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc)
-                                sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc = lax.cond(elm_varctl__carbonnitrogen_only, _true_22, _false_22, (sum_nscaler, laican, total_lai, nscaler, lnc, vcmax25top, jmax25top, lpc))
-                            return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
-                        lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_or(elm_varctl__carbon_only, elm_varctl__carbonphosphorus_only), _true_23, _false_23, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
-                    return (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc)
                 lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc = lax.cond(jnp.logical_not(allocationmod__nu_com_leaf_physiology), _true_24, _false_24, (lnc, vcmax25top, jmax25top, sum_nscaler, laican, total_lai, nscaler, lpc))
             tpu25top = F_0P167 * vcmax25top
             kp25top = F_20000P * vcmax25top
@@ -4444,44 +2416,33 @@ def _photosynthesishydraulicstress_flat_k_impl(fn, filterp, esat_tv, eair, oair,
                 kn = kn.at[p - bounds__begp].set(jnp.exp(F_0P00963 * vcmax25top / dayl_factor[p - bounds__begp] - F_2P43))
                 return (kn,)
             kn, = lax.cond(dayl_factor[p - bounds__begp] == 0.0, _true_25, _false_25, (kn,))
+
+            def _true_27(_c):
+                lmr25top, = _c
+                lmr25top = F_2P525EM6 * paramsshareinst__q10_mr ** ((F_25P - F_20P) / F_10P)
+                lmr25top = lmr25top * lnc[p - bounds__begp] / F_12PEM06
+                return (lmr25top,)
+
+            def _false_27(_c):
+                lmr25top, = _c
+
+                def _true_26(_c):
+                    lmr25top, = _c
+                    lmr25top = vcmax25top * F_0P015
+                    return (lmr25top,)
+
+                def _false_26(_c):
+                    lmr25top, = _c
+                    lmr25top = vcmax25top * F_0P025
+                    return (lmr25top,)
+                lmr25top, = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_26, _false_26, (lmr25top,))
+                return (lmr25top,)
             if _f_concrete(elm_varctl__use_cn):
                 if elm_varctl__use_cn:
-                    lmr25top = F_2P525EM6 * paramsshareinst__q10_mr ** ((F_25P - F_20P) / F_10P)
-                    lmr25top = lmr25top * lnc[p - bounds__begp] / F_12PEM06
+                    lmr25top, = _true_27((lmr25top,))
                 else:
-
-                    def _true_26(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P015
-                        return (lmr25top,)
-
-                    def _false_26(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P025
-                        return (lmr25top,)
-                    lmr25top, = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_26, _false_26, (lmr25top,))
+                    lmr25top, = _false_27((lmr25top,))
             else:
-
-                def _true_27(_c):
-                    lmr25top, = _c
-                    lmr25top = F_2P525EM6 * paramsshareinst__q10_mr ** ((F_25P - F_20P) / F_10P)
-                    lmr25top = lmr25top * lnc[p - bounds__begp] / F_12PEM06
-                    return (lmr25top,)
-
-                def _false_27(_c):
-                    lmr25top, = _c
-
-                    def _true_26(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P015
-                        return (lmr25top,)
-
-                    def _false_26(_c):
-                        lmr25top, = _c
-                        lmr25top = vcmax25top * F_0P025
-                        return (lmr25top,)
-                    lmr25top, = lax.cond(photosyns_inst__c3flag_patch[p - 1], _true_26, _false_26, (lmr25top,))
-                    return (lmr25top,)
                 lmr25top, = lax.cond(elm_varctl__use_cn, _true_27, _false_27, (lmr25top,))
             laican = jnp.float64(0.0)
 
@@ -4535,21 +2496,22 @@ def _photosynthesishydraulicstress_flat_k_impl(fn, filterp, esat_tv, eair, oair,
                         jmax_z = jmax_z.at[p - bounds__begp, sha - 1, iv - 1].set(0.0)
                         photosyns_inst__tpu_z_phs_patch = photosyns_inst__tpu_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
                         photosyns_inst__kp_z_phs_patch = photosyns_inst__kp_z_phs_patch.at[p - 1, sha - 1, iv - 1].set(0.0)
+
+                        def _true_30(_c):
+                            photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _c
+                            photosyns_inst__alphapsnsun_patch = photosyns_inst__alphapsnsun_patch.at[p - 1].set(1.0)
+                            photosyns_inst__alphapsnsha_patch = photosyns_inst__alphapsnsha_patch.at[p - 1].set(1.0)
+                            return (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch)
+
+                        def _false_30(_c):
+                            photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _c
+                            return (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch)
                         if _f_concrete(elm_varctl__use_c13):
                             if elm_varctl__use_c13:
-                                photosyns_inst__alphapsnsun_patch = photosyns_inst__alphapsnsun_patch.at[p - 1].set(1.0)
-                                photosyns_inst__alphapsnsha_patch = photosyns_inst__alphapsnsha_patch.at[p - 1].set(1.0)
+                                photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _true_30((photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch))
+                            else:
+                                photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _false_30((photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch))
                         else:
-
-                            def _true_30(_c):
-                                photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _c
-                                photosyns_inst__alphapsnsun_patch = photosyns_inst__alphapsnsun_patch.at[p - 1].set(1.0)
-                                photosyns_inst__alphapsnsha_patch = photosyns_inst__alphapsnsha_patch.at[p - 1].set(1.0)
-                                return (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch)
-
-                            def _false_30(_c):
-                                photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = _c
-                                return (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch)
                             photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch = lax.cond(elm_varctl__use_c13, _true_30, _false_30, (photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch))
                         return (photosyns_inst__vcmax_z_phs_patch, jmax_z, photosyns_inst__tpu_z_phs_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__alphapsnsun_patch, photosyns_inst__alphapsnsha_patch, vcmax25_sun, jmax25_sun, tpu25_sun, vcmax25_sha, jmax25_sha, tpu25_sha, kp25_sun, kp25_sha, vcmaxse, jmaxse, tpuse, vcmaxc, jmaxc, tpuc)
 
@@ -5604,199 +3566,111 @@ def _brent_phs_flat_k_impl(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sh
                     xsun, xsha, _ret = _c
                     return (xsun, xsha, _ret)
                 xsun, xsha, _ret = lax.cond(jnp.logical_or(abs(xm[SUN - 1]) <= tol1[SUN - 1], fb[SUN - 1] == 0.0), _true_7, _false_7, (xsun, xsha, _ret))
+
+                def _true_16(_c):
+                    s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _c
+
+                    def _body_14(phase, _c):
+                        s, p, q, r, e, d, a, fa, b = _c
+
+                        def _true_13(_c):
+                            s, p, q, r, e, d, a, fa, b = _c
+
+                            def _true_11(_c):
+                                s, p, q, r, e, d = _c
+                                s = s.at[phase - 1].set(fb[phase - 1] / fa[phase - 1])
+
+                                def _true_8(_c):
+                                    p, q, r = _c
+                                    p = p.at[phase - 1].set(F_2P * xm[phase - 1] * s[phase - 1])
+                                    q = q.at[phase - 1].set(1.0 - s[phase - 1])
+                                    return (p, q, r)
+
+                                def _false_8(_c):
+                                    p, q, r = _c
+                                    q = q.at[phase - 1].set(fa[phase - 1] / fc[phase - 1])
+                                    r = r.at[phase - 1].set(fb[phase - 1] / fc[phase - 1])
+                                    p = p.at[phase - 1].set(s[phase - 1] * (F_2P * xm[phase - 1] * q[phase - 1] * (q[phase - 1] - r[phase - 1]) - (b[phase - 1] - a[phase - 1]) * (r[phase - 1] - 1.0)))
+                                    q = q.at[phase - 1].set((q[phase - 1] - 1.0) * (r[phase - 1] - 1.0) * (s[phase - 1] - 1.0))
+                                    return (p, q, r)
+                                p, q, r = lax.cond(a[phase - 1] == c[phase - 1], _true_8, _false_8, (p, q, r))
+
+                                def _true_9(_c):
+                                    q, = _c
+                                    q = q.at[phase - 1].set(-q[phase - 1])
+                                    return (q,)
+
+                                def _false_9(_c):
+                                    q, = _c
+                                    return (q,)
+                                q, = lax.cond(p[phase - 1] > 0.0, _true_9, _false_9, (q,))
+                                p = p.at[phase - 1].set(abs(p[phase - 1]))
+
+                                def _true_10(_c):
+                                    e, d = _c
+                                    e = e.at[phase - 1].set(d[phase - 1])
+                                    d = d.at[phase - 1].set(p[phase - 1] / q[phase - 1])
+                                    return (e, d)
+
+                                def _false_10(_c):
+                                    e, d = _c
+                                    d = d.at[phase - 1].set(xm[phase - 1])
+                                    e = e.at[phase - 1].set(d[phase - 1])
+                                    return (e, d)
+                                e, d = lax.cond(F_2P * p[phase - 1] < _f_min(F_3P * xm[phase - 1] * q[phase - 1] - abs(tol1[phase - 1] * q[phase - 1]), abs(e[phase - 1] * q[phase - 1])), _true_10, _false_10, (e, d))
+                                return (s, p, q, r, e, d)
+
+                            def _false_11(_c):
+                                s, p, q, r, e, d = _c
+                                d = d.at[phase - 1].set(xm[phase - 1])
+                                e = e.at[phase - 1].set(d[phase - 1])
+                                return (s, p, q, r, e, d)
+                            s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e[phase - 1]) >= tol1[phase - 1], abs(fa[phase - 1]) > abs(fb[phase - 1])), _true_11, _false_11, (s, p, q, r, e, d))
+                            a = a.at[phase - 1].set(b[phase - 1])
+                            fa = fa.at[phase - 1].set(fb[phase - 1])
+
+                            def _true_12(_c):
+                                b, = _c
+                                b = b.at[phase - 1].set(b[phase - 1] + d[phase - 1])
+                                return (b,)
+
+                            def _false_12(_c):
+                                b, = _c
+                                b = b.at[phase - 1].set(b[phase - 1] + _f_sign(tol1[phase - 1], xm[phase - 1]))
+                                return (b,)
+                            b, = lax.cond(abs(d[phase - 1]) > tol1[phase - 1], _true_12, _false_12, (b,))
+                            return (s, p, q, r, e, d, a, fa, b)
+
+                        def _false_13(_c):
+                            s, p, q, r, e, d, a, fa, b = _c
+                            return (s, p, q, r, e, d, a, fa, b)
+                        s, p, q, r, e, d, a, fa, b = lax.cond(phase < nphs + 1, _true_13, _false_13, (s, p, q, r, e, d, a, fa, b))
+                        return (s, p, q, r, e, d, a, fa, b)
+                    s, p, q, r, e, d, a, fa, b = _f_fori(1, e.shape[0] + 1, _body_14, (s, p, q, r, e, d, a, fa, b))
+                    x, _t1, _t2, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, b[SUN - 1], b[SHA - 1], ip, iv, ic, it, bsun, bsha, bflag, gb_mol, gs_mol_sun, gs_mol_sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+                    fb = fb.at[SUN - 1].set(_t1)
+                    fb = fb.at[SHA - 1].set(_t2)
+
+                    def _true_15(_c):
+                        _done_1, = _c
+                        _done_1 = True
+                        return (_done_1,)
+
+                    def _false_15(_c):
+                        _done_1, = _c
+                        return (_done_1,)
+                    _done_1, = lax.cond(jnp.logical_and(fb[SUN - 1] == 0.0, fb[SHA - 1] == 0.0), _true_15, _false_15, (_done_1,))
+                    return (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1)
+
+                def _false_16(_c):
+                    s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _c
+                    return (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1)
                 if _f_concrete(_ret):
                     if not _ret:
-
-                        def _body_14(phase, _c):
-                            s, p, q, r, e, d, a, fa, b = _c
-
-                            def _true_13(_c):
-                                s, p, q, r, e, d, a, fa, b = _c
-
-                                def _true_11(_c):
-                                    s, p, q, r, e, d = _c
-                                    s = s.at[phase - 1].set(fb[phase - 1] / fa[phase - 1])
-
-                                    def _true_8(_c):
-                                        p, q, r = _c
-                                        p = p.at[phase - 1].set(F_2P * xm[phase - 1] * s[phase - 1])
-                                        q = q.at[phase - 1].set(1.0 - s[phase - 1])
-                                        return (p, q, r)
-
-                                    def _false_8(_c):
-                                        p, q, r = _c
-                                        q = q.at[phase - 1].set(fa[phase - 1] / fc[phase - 1])
-                                        r = r.at[phase - 1].set(fb[phase - 1] / fc[phase - 1])
-                                        p = p.at[phase - 1].set(s[phase - 1] * (F_2P * xm[phase - 1] * q[phase - 1] * (q[phase - 1] - r[phase - 1]) - (b[phase - 1] - a[phase - 1]) * (r[phase - 1] - 1.0)))
-                                        q = q.at[phase - 1].set((q[phase - 1] - 1.0) * (r[phase - 1] - 1.0) * (s[phase - 1] - 1.0))
-                                        return (p, q, r)
-                                    p, q, r = lax.cond(a[phase - 1] == c[phase - 1], _true_8, _false_8, (p, q, r))
-
-                                    def _true_9(_c):
-                                        q, = _c
-                                        q = q.at[phase - 1].set(-q[phase - 1])
-                                        return (q,)
-
-                                    def _false_9(_c):
-                                        q, = _c
-                                        return (q,)
-                                    q, = lax.cond(p[phase - 1] > 0.0, _true_9, _false_9, (q,))
-                                    p = p.at[phase - 1].set(abs(p[phase - 1]))
-
-                                    def _true_10(_c):
-                                        e, d = _c
-                                        e = e.at[phase - 1].set(d[phase - 1])
-                                        d = d.at[phase - 1].set(p[phase - 1] / q[phase - 1])
-                                        return (e, d)
-
-                                    def _false_10(_c):
-                                        e, d = _c
-                                        d = d.at[phase - 1].set(xm[phase - 1])
-                                        e = e.at[phase - 1].set(d[phase - 1])
-                                        return (e, d)
-                                    e, d = lax.cond(F_2P * p[phase - 1] < _f_min(F_3P * xm[phase - 1] * q[phase - 1] - abs(tol1[phase - 1] * q[phase - 1]), abs(e[phase - 1] * q[phase - 1])), _true_10, _false_10, (e, d))
-                                    return (s, p, q, r, e, d)
-
-                                def _false_11(_c):
-                                    s, p, q, r, e, d = _c
-                                    d = d.at[phase - 1].set(xm[phase - 1])
-                                    e = e.at[phase - 1].set(d[phase - 1])
-                                    return (s, p, q, r, e, d)
-                                s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e[phase - 1]) >= tol1[phase - 1], abs(fa[phase - 1]) > abs(fb[phase - 1])), _true_11, _false_11, (s, p, q, r, e, d))
-                                a = a.at[phase - 1].set(b[phase - 1])
-                                fa = fa.at[phase - 1].set(fb[phase - 1])
-
-                                def _true_12(_c):
-                                    b, = _c
-                                    b = b.at[phase - 1].set(b[phase - 1] + d[phase - 1])
-                                    return (b,)
-
-                                def _false_12(_c):
-                                    b, = _c
-                                    b = b.at[phase - 1].set(b[phase - 1] + _f_sign(tol1[phase - 1], xm[phase - 1]))
-                                    return (b,)
-                                b, = lax.cond(abs(d[phase - 1]) > tol1[phase - 1], _true_12, _false_12, (b,))
-                                return (s, p, q, r, e, d, a, fa, b)
-
-                            def _false_13(_c):
-                                s, p, q, r, e, d, a, fa, b = _c
-                                return (s, p, q, r, e, d, a, fa, b)
-                            s, p, q, r, e, d, a, fa, b = lax.cond(phase < nphs + 1, _true_13, _false_13, (s, p, q, r, e, d, a, fa, b))
-                            return (s, p, q, r, e, d, a, fa, b)
-                        s, p, q, r, e, d, a, fa, b = _f_fori(1, e.shape[0] + 1, _body_14, (s, p, q, r, e, d, a, fa, b))
-                        x, _t1, _t2, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, b[SUN - 1], b[SHA - 1], ip, iv, ic, it, bsun, bsha, bflag, gb_mol, gs_mol_sun, gs_mol_sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
-                        fb = fb.at[SUN - 1].set(_t1)
-                        fb = fb.at[SHA - 1].set(_t2)
-
-                        def _true_15(_c):
-                            _done_1, = _c
-                            _done_1 = True
-                            return (_done_1,)
-
-                        def _false_15(_c):
-                            _done_1, = _c
-                            return (_done_1,)
-                        _done_1, = lax.cond(jnp.logical_and(fb[SUN - 1] == 0.0, fb[SHA - 1] == 0.0), _true_15, _false_15, (_done_1,))
+                        s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _true_16((s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1))
+                    else:
+                        s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _false_16((s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1))
                 else:
-
-                    def _true_16(_c):
-                        s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _c
-
-                        def _body_14(phase, _c):
-                            s, p, q, r, e, d, a, fa, b = _c
-
-                            def _true_13(_c):
-                                s, p, q, r, e, d, a, fa, b = _c
-
-                                def _true_11(_c):
-                                    s, p, q, r, e, d = _c
-                                    s = s.at[phase - 1].set(fb[phase - 1] / fa[phase - 1])
-
-                                    def _true_8(_c):
-                                        p, q, r = _c
-                                        p = p.at[phase - 1].set(F_2P * xm[phase - 1] * s[phase - 1])
-                                        q = q.at[phase - 1].set(1.0 - s[phase - 1])
-                                        return (p, q, r)
-
-                                    def _false_8(_c):
-                                        p, q, r = _c
-                                        q = q.at[phase - 1].set(fa[phase - 1] / fc[phase - 1])
-                                        r = r.at[phase - 1].set(fb[phase - 1] / fc[phase - 1])
-                                        p = p.at[phase - 1].set(s[phase - 1] * (F_2P * xm[phase - 1] * q[phase - 1] * (q[phase - 1] - r[phase - 1]) - (b[phase - 1] - a[phase - 1]) * (r[phase - 1] - 1.0)))
-                                        q = q.at[phase - 1].set((q[phase - 1] - 1.0) * (r[phase - 1] - 1.0) * (s[phase - 1] - 1.0))
-                                        return (p, q, r)
-                                    p, q, r = lax.cond(a[phase - 1] == c[phase - 1], _true_8, _false_8, (p, q, r))
-
-                                    def _true_9(_c):
-                                        q, = _c
-                                        q = q.at[phase - 1].set(-q[phase - 1])
-                                        return (q,)
-
-                                    def _false_9(_c):
-                                        q, = _c
-                                        return (q,)
-                                    q, = lax.cond(p[phase - 1] > 0.0, _true_9, _false_9, (q,))
-                                    p = p.at[phase - 1].set(abs(p[phase - 1]))
-
-                                    def _true_10(_c):
-                                        e, d = _c
-                                        e = e.at[phase - 1].set(d[phase - 1])
-                                        d = d.at[phase - 1].set(p[phase - 1] / q[phase - 1])
-                                        return (e, d)
-
-                                    def _false_10(_c):
-                                        e, d = _c
-                                        d = d.at[phase - 1].set(xm[phase - 1])
-                                        e = e.at[phase - 1].set(d[phase - 1])
-                                        return (e, d)
-                                    e, d = lax.cond(F_2P * p[phase - 1] < _f_min(F_3P * xm[phase - 1] * q[phase - 1] - abs(tol1[phase - 1] * q[phase - 1]), abs(e[phase - 1] * q[phase - 1])), _true_10, _false_10, (e, d))
-                                    return (s, p, q, r, e, d)
-
-                                def _false_11(_c):
-                                    s, p, q, r, e, d = _c
-                                    d = d.at[phase - 1].set(xm[phase - 1])
-                                    e = e.at[phase - 1].set(d[phase - 1])
-                                    return (s, p, q, r, e, d)
-                                s, p, q, r, e, d = lax.cond(jnp.logical_and(abs(e[phase - 1]) >= tol1[phase - 1], abs(fa[phase - 1]) > abs(fb[phase - 1])), _true_11, _false_11, (s, p, q, r, e, d))
-                                a = a.at[phase - 1].set(b[phase - 1])
-                                fa = fa.at[phase - 1].set(fb[phase - 1])
-
-                                def _true_12(_c):
-                                    b, = _c
-                                    b = b.at[phase - 1].set(b[phase - 1] + d[phase - 1])
-                                    return (b,)
-
-                                def _false_12(_c):
-                                    b, = _c
-                                    b = b.at[phase - 1].set(b[phase - 1] + _f_sign(tol1[phase - 1], xm[phase - 1]))
-                                    return (b,)
-                                b, = lax.cond(abs(d[phase - 1]) > tol1[phase - 1], _true_12, _false_12, (b,))
-                                return (s, p, q, r, e, d, a, fa, b)
-
-                            def _false_13(_c):
-                                s, p, q, r, e, d, a, fa, b = _c
-                                return (s, p, q, r, e, d, a, fa, b)
-                            s, p, q, r, e, d, a, fa, b = lax.cond(phase < nphs + 1, _true_13, _false_13, (s, p, q, r, e, d, a, fa, b))
-                            return (s, p, q, r, e, d, a, fa, b)
-                        s, p, q, r, e, d, a, fa, b = _f_fori(1, e.shape[0] + 1, _body_14, (s, p, q, r, e, d, a, fa, b))
-                        x, _t1, _t2, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _ci_func_phs_flat_k_impl(x, b[SUN - 1], b[SHA - 1], ip, iv, ic, it, bsun, bsha, bflag, gb_mol, gs_mol_sun, gs_mol_sha, gs_mol_sun, gs_mol_sha, jesun, jesha, cair, oair, lmr_z_sun, lmr_z_sha, par_z_sun, par_z_sha, rh_can, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, photosyns_inst__bbb_patch, photosyns_inst__c3flag_patch, photosyns_inst__cp_patch, photosyns_inst__kc_patch, photosyns_inst__ko_patch, photosyns_inst__kp_z_phs_patch, photosyns_inst__mbb_patch, photosyns_inst__qe_patch, photosyns_inst__theta_cj_patch, photosyns_inst__tpu_z_phs_patch, photosyns_inst__vcmax_z_phs_patch, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
-                        fb = fb.at[SUN - 1].set(_t1)
-                        fb = fb.at[SHA - 1].set(_t2)
-
-                        def _true_15(_c):
-                            _done_1, = _c
-                            _done_1 = True
-                            return (_done_1,)
-
-                        def _false_15(_c):
-                            _done_1, = _c
-                            return (_done_1,)
-                        _done_1, = lax.cond(jnp.logical_and(fb[SUN - 1] == 0.0, fb[SHA - 1] == 0.0), _true_15, _false_15, (_done_1,))
-                        return (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1)
-
-                    def _false_16(_c):
-                        s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = _c
-                        return (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1)
                     s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1 = lax.cond(jnp.logical_not(_ret), _true_16, _false_16, (s, p, q, r, e, d, a, fa, b, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, fb, _done_1))
                 return (iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg, _done_1)
 
@@ -5812,21 +3686,22 @@ def _brent_phs_flat_k_impl(x1sun, x2sun, f1sun, f2sun, x1sha, x2sha, f1sha, f2sh
         _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = lax.cond(jnp.logical_and(jnp.logical_not(_done_1), jnp.logical_not(_ret)), _true_18, _false_18, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
         return (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
     _done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg = _f_fori(0, 21, _body_19, (_done_1, iter, c, fc, d, e, a, b, fa, fb, tol1, xm, xsun, xsha, _ret, s, p, q, r, x, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg))
+
+    def _true_20(_c):
+        xsun, xsha = _c
+        xsun = b[SUN - 1]
+        xsha = b[SHA - 1]
+        return (xsun, xsha)
+
+    def _false_20(_c):
+        xsun, xsha = _c
+        return (xsun, xsha)
     if _f_concrete(_ret):
         if not _ret:
-            xsun = b[SUN - 1]
-            xsha = b[SHA - 1]
+            xsun, xsha = _true_20((xsun, xsha))
+        else:
+            xsun, xsha = _false_20((xsun, xsha))
     else:
-
-        def _true_20(_c):
-            xsun, xsha = _c
-            xsun = b[SUN - 1]
-            xsha = b[SHA - 1]
-            return (xsun, xsha)
-
-        def _false_20(_c):
-            xsun, xsha = _c
-            return (xsun, xsha)
         xsun, xsha = lax.cond(jnp.logical_not(_ret), _true_20, _false_20, (xsun, xsha))
     return (xsun, xsha, gs_mol_sun, gs_mol_sha, bsun, bsha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
 
@@ -5899,23 +3774,23 @@ def _ci_func_phs_flat_k_impl(x, cisun, cisha, p, iv, c, t, bsun, bsha, bflag, gb
     fnps = _f_pyfloat(F_0P15)
     theta_psii = _f_pyfloat(F_0P7)
     theta_ip = _f_pyfloat(F_0P95)
+
+    def _true_1(_c):
+        x, veg_wf__qflx_tran_veg, bsun, bsha = _c
+        x, _t1, _t2, veg_wf__qflx_tran_veg = _calcstress_flat_k_impl(p, c, t, x, gb_mol, gs0sun, gs0sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
+        bsun = _t1
+        bsha = _t2
+        return (x, veg_wf__qflx_tran_veg, bsun, bsha)
+
+    def _false_1(_c):
+        x, veg_wf__qflx_tran_veg, bsun, bsha = _c
+        return (x, veg_wf__qflx_tran_veg, bsun, bsha)
     if _f_concrete(bflag):
         if bflag:
-            x, _t1, _t2, veg_wf__qflx_tran_veg = _calcstress_flat_k_impl(p, c, t, x, gb_mol, gs0sun, gs0sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
-            bsun = _t1
-            bsha = _t2
+            x, veg_wf__qflx_tran_veg, bsun, bsha = _true_1((x, veg_wf__qflx_tran_veg, bsun, bsha))
+        else:
+            x, veg_wf__qflx_tran_veg, bsun, bsha = _false_1((x, veg_wf__qflx_tran_veg, bsun, bsha))
     else:
-
-        def _true_1(_c):
-            x, veg_wf__qflx_tran_veg, bsun, bsha = _c
-            x, _t1, _t2, veg_wf__qflx_tran_veg = _calcstress_flat_k_impl(p, c, t, x, gb_mol, gs0sun, gs0sha, qsatl, qaf, np_, canopystate_inst__elai_patch, canopystate_inst__esai_patch, canopystate_inst__htop_patch, canopystate_inst__laisha_patch, canopystate_inst__laisun_patch, canopystate_inst__tsai_patch, col_pp__z, params_inst__ck, params_inst__kmax, params_inst__psi50, soilstate_inst__bsw_col, soilstate_inst__hk_l_col, soilstate_inst__hksat_col, soilstate_inst__k_soil_root_patch, soilstate_inst__rootfr_patch, soilstate_inst__smp_l_col, soilstate_inst__sucsat_col, top_as__pbot, top_as__rhobot, veg_es__thm, veg_pp__itype, veg_wf__qflx_tran_veg, veg_ws__fdry, elm_varcon__rgas, elm_varpar__mxpft_nc, elm_varpar__nlevgrnd, elm_varpar__nlevsno, elm_varpar__nlevsoi)
-            bsun = _t1
-            bsha = _t2
-            return (x, veg_wf__qflx_tran_veg, bsun, bsha)
-
-        def _false_1(_c):
-            x, veg_wf__qflx_tran_veg, bsun, bsha = _c
-            return (x, veg_wf__qflx_tran_veg, bsun, bsha)
         x, veg_wf__qflx_tran_veg, bsun, bsha = lax.cond(bflag, _true_1, _false_1, (x, veg_wf__qflx_tran_veg, bsun, bsha))
 
     def _true_2(_c):
@@ -5995,125 +3870,74 @@ def _ci_func_phs_flat_k_impl(x, cisun, cisha, p, iv, c, t, bsun, bsha, bflag, gb
         _ret, = _c
         return (_ret,)
     _ret, = lax.cond(jnp.logical_and(photosyns_inst__an_sun_patch[p - 1, iv - 1] < 0.0, photosyns_inst__an_sha_patch[p - 1, iv - 1] < 0.0), _true_5, _false_5, (_ret,))
+
+    def _true_10(_c):
+        cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _c
+        cs_sun = cair - F_1P4 / gb_mol * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cs_sun = _f_max(cs_sun, F_10PEM06)
+        aquad = cs_sun
+        bquad = cs_sun * (gb_mol - _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cquad = -(gb_mol * (cs_sun * _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
+        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+        gs_mol_sun = _f_max(r1, r2)
+        cs_sha = cair - F_1P4 / gb_mol * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cs_sha = _f_max(cs_sha, F_10PEM06)
+        aquad = cs_sha
+        bquad = cs_sha * (gb_mol - _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
+        cquad = -(gb_mol * (cs_sha * _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
+        r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
+        gs_mol_sha = _f_max(r1, r2)
+
+        def _true_7(_c):
+            fvalsun, = _c
+
+            def _true_6(_c):
+                fvalsun, = _c
+                fvalsun = cisun - cair + photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sun + F_1P6 * gb_mol) / (gb_mol * gs_mol_sun)
+                return (fvalsun,)
+
+            def _false_6(_c):
+                fvalsun, = _c
+                fvalsun = cisun - cair
+                return (fvalsun,)
+            fvalsun, = lax.cond(gs_mol_sun > 0.0, _true_6, _false_6, (fvalsun,))
+            return (fvalsun,)
+
+        def _false_7(_c):
+            fvalsun, = _c
+            return (fvalsun,)
+        fvalsun, = lax.cond(photosyns_inst__an_sun_patch[p - 1, iv - 1] >= 0.0, _true_7, _false_7, (fvalsun,))
+
+        def _true_9(_c):
+            fvalsha, = _c
+
+            def _true_8(_c):
+                fvalsha, = _c
+                fvalsha = cisha - cair + photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sha + F_1P6 * gb_mol) / (gb_mol * gs_mol_sha)
+                return (fvalsha,)
+
+            def _false_8(_c):
+                fvalsha, = _c
+                fvalsha = cisha - cair
+                return (fvalsha,)
+            fvalsha, = lax.cond(gs_mol_sha > 0.0, _true_8, _false_8, (fvalsha,))
+            return (fvalsha,)
+
+        def _false_9(_c):
+            fvalsha, = _c
+            return (fvalsha,)
+        fvalsha, = lax.cond(photosyns_inst__an_sha_patch[p - 1, iv - 1] >= 0.0, _true_9, _false_9, (fvalsha,))
+        return (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha)
+
+    def _false_10(_c):
+        cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _c
+        return (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha)
     if _f_concrete(_ret):
         if not _ret:
-            cs_sun = cair - F_1P4 / gb_mol * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cs_sun = _f_max(cs_sun, F_10PEM06)
-            aquad = cs_sun
-            bquad = cs_sun * (gb_mol - _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cquad = -(gb_mol * (cs_sun * _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
-            r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
-            gs_mol_sun = _f_max(r1, r2)
-            cs_sha = cair - F_1P4 / gb_mol * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cs_sha = _f_max(cs_sha, F_10PEM06)
-            aquad = cs_sha
-            bquad = cs_sha * (gb_mol - _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cquad = -(gb_mol * (cs_sha * _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
-            r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
-            gs_mol_sha = _f_max(r1, r2)
-
-            def _true_7(_c):
-                fvalsun, = _c
-
-                def _true_6(_c):
-                    fvalsun, = _c
-                    fvalsun = cisun - cair + photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sun + F_1P6 * gb_mol) / (gb_mol * gs_mol_sun)
-                    return (fvalsun,)
-
-                def _false_6(_c):
-                    fvalsun, = _c
-                    fvalsun = cisun - cair
-                    return (fvalsun,)
-                fvalsun, = lax.cond(gs_mol_sun > 0.0, _true_6, _false_6, (fvalsun,))
-                return (fvalsun,)
-
-            def _false_7(_c):
-                fvalsun, = _c
-                return (fvalsun,)
-            fvalsun, = lax.cond(photosyns_inst__an_sun_patch[p - 1, iv - 1] >= 0.0, _true_7, _false_7, (fvalsun,))
-
-            def _true_9(_c):
-                fvalsha, = _c
-
-                def _true_8(_c):
-                    fvalsha, = _c
-                    fvalsha = cisha - cair + photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sha + F_1P6 * gb_mol) / (gb_mol * gs_mol_sha)
-                    return (fvalsha,)
-
-                def _false_8(_c):
-                    fvalsha, = _c
-                    fvalsha = cisha - cair
-                    return (fvalsha,)
-                fvalsha, = lax.cond(gs_mol_sha > 0.0, _true_8, _false_8, (fvalsha,))
-                return (fvalsha,)
-
-            def _false_9(_c):
-                fvalsha, = _c
-                return (fvalsha,)
-            fvalsha, = lax.cond(photosyns_inst__an_sha_patch[p - 1, iv - 1] >= 0.0, _true_9, _false_9, (fvalsha,))
+            cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _true_10((cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha))
+        else:
+            cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _false_10((cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha))
     else:
-
-        def _true_10(_c):
-            cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _c
-            cs_sun = cair - F_1P4 / gb_mol * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cs_sun = _f_max(cs_sun, F_10PEM06)
-            aquad = cs_sun
-            bquad = cs_sun * (gb_mol - _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cquad = -(gb_mol * (cs_sun * _f_max(bsun * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
-            r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
-            gs_mol_sun = _f_max(r1, r2)
-            cs_sha = cair - F_1P4 / gb_mol * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cs_sha = _f_max(cs_sha, F_10PEM06)
-            aquad = cs_sha
-            bquad = cs_sha * (gb_mol - _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0)) - photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1]
-            cquad = -(gb_mol * (cs_sha * _f_max(bsha * photosyns_inst__bbb_patch[p - 1], 1.0) + photosyns_inst__mbb_patch[p - 1] * photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * rh_can))
-            r1, r2 = _qua_jax._quadratic_k_impl(aquad, bquad, cquad)
-            gs_mol_sha = _f_max(r1, r2)
-
-            def _true_7(_c):
-                fvalsun, = _c
-
-                def _true_6(_c):
-                    fvalsun, = _c
-                    fvalsun = cisun - cair + photosyns_inst__an_sun_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sun + F_1P6 * gb_mol) / (gb_mol * gs_mol_sun)
-                    return (fvalsun,)
-
-                def _false_6(_c):
-                    fvalsun, = _c
-                    fvalsun = cisun - cair
-                    return (fvalsun,)
-                fvalsun, = lax.cond(gs_mol_sun > 0.0, _true_6, _false_6, (fvalsun,))
-                return (fvalsun,)
-
-            def _false_7(_c):
-                fvalsun, = _c
-                return (fvalsun,)
-            fvalsun, = lax.cond(photosyns_inst__an_sun_patch[p - 1, iv - 1] >= 0.0, _true_7, _false_7, (fvalsun,))
-
-            def _true_9(_c):
-                fvalsha, = _c
-
-                def _true_8(_c):
-                    fvalsha, = _c
-                    fvalsha = cisha - cair + photosyns_inst__an_sha_patch[p - 1, iv - 1] * top_as__pbot[t - 1] * (F_1P4 * gs_mol_sha + F_1P6 * gb_mol) / (gb_mol * gs_mol_sha)
-                    return (fvalsha,)
-
-                def _false_8(_c):
-                    fvalsha, = _c
-                    fvalsha = cisha - cair
-                    return (fvalsha,)
-                fvalsha, = lax.cond(gs_mol_sha > 0.0, _true_8, _false_8, (fvalsha,))
-                return (fvalsha,)
-
-            def _false_9(_c):
-                fvalsha, = _c
-                return (fvalsha,)
-            fvalsha, = lax.cond(photosyns_inst__an_sha_patch[p - 1, iv - 1] >= 0.0, _true_9, _false_9, (fvalsha,))
-            return (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha)
-
-        def _false_10(_c):
-            cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = _c
-            return (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha)
         cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha = lax.cond(jnp.logical_not(_ret), _true_10, _false_10, (cs_sun, aquad, bquad, cquad, r1, r2, gs_mol_sun, cs_sha, gs_mol_sha, fvalsun, fvalsha))
     return (x, fvalsun, fvalsha, bsun, bsha, gs_mol_sun, gs_mol_sha, photosyns_inst__ac_phs_patch, photosyns_inst__ag_phs_patch, photosyns_inst__aj_phs_patch, photosyns_inst__an_sha_patch, photosyns_inst__an_sun_patch, photosyns_inst__ap_phs_patch, veg_wf__qflx_tran_veg)
 
@@ -6537,53 +4361,38 @@ def _spaca_flat_k_impl(p, c, x, inva, qflx_sun, qflx_sha, np_, canopystate_inst_
         flag = False
         return (flag, _ret)
     flag, _ret = lax.cond(abs(determ) <= F_1PEM50, _true_3, _false_3, (flag, _ret))
+
+    def _true_4(_c):
+        leading, inva = _c
+        leading = 1.0 / determ
+        inva = inva.at[0, 0].set(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 2] - leading * a[I_4 - 1, I_4 - 1] * a[2, 1] * a[1, 2] - leading * a[I_4 - 1, 2] * a[1, 1] * a[2, I_4 - 1])
+        inva = inva.at[1, 0].set(leading * a[1, 2] * a[I_4 - 1, I_4 - 1] * a[2, 0])
+        inva = inva.at[2, 0].set(-(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 0]))
+        inva = inva.at[I_4 - 1, 0].set(leading * a[I_4 - 1, 2] * a[1, 1] * a[2, 0])
+        inva = inva.at[0, 1].set(leading * a[0, 2] * a[I_4 - 1, I_4 - 1] * a[2, 1])
+        inva = inva.at[1, 1].set(leading * a[I_4 - 1, I_4 - 1] * a[2, 2] * a[0, 0] - leading * a[I_4 - 1, I_4 - 1] * a[2, 0] * a[0, 2] - leading * a[I_4 - 1, 2] * a[0, 0] * a[2, I_4 - 1])
+        inva = inva.at[2, 1].set(-(leading * a[0, 0] * a[I_4 - 1, I_4 - 1] * a[2, 1]))
+        inva = inva.at[I_4 - 1, 1].set(leading * a[I_4 - 1, 2] * a[0, 0] * a[2, 1])
+        inva = inva.at[0, 2].set(-(leading * a[0, 2] * a[1, 1] * a[I_4 - 1, I_4 - 1]))
+        inva = inva.at[1, 2].set(-(leading * a[1, 2] * a[0, 0] * a[I_4 - 1, I_4 - 1]))
+        inva = inva.at[2, 2].set(leading * a[1, 1] * a[0, 0] * a[I_4 - 1, I_4 - 1])
+        inva = inva.at[I_4 - 1, 2].set(-(leading * a[I_4 - 1, 2] * a[0, 0] * a[1, 1]))
+        inva = inva.at[0, I_4 - 1].set(leading * a[0, 2] * a[2, I_4 - 1] * a[1, 1])
+        inva = inva.at[1, I_4 - 1].set(leading * a[1, 2] * a[2, I_4 - 1] * a[0, 0])
+        inva = inva.at[2, I_4 - 1].set(-(leading * a[2, I_4 - 1] * a[0, 0] * a[1, 1]))
+        inva = inva.at[I_4 - 1, I_4 - 1].set(leading * a[1, 1] * a[2, 2] * a[0, 0] - leading * a[1, 1] * a[2, 0] * a[0, 2] - leading * a[2, 1] * a[1, 2] * a[0, 0])
+        inva = inva.at[...].set(invfactor * inva)
+        return (leading, inva)
+
+    def _false_4(_c):
+        leading, inva = _c
+        return (leading, inva)
     if _f_concrete(_ret):
         if not _ret:
-            leading = 1.0 / determ
-            inva = inva.at[0, 0].set(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 2] - leading * a[I_4 - 1, I_4 - 1] * a[2, 1] * a[1, 2] - leading * a[I_4 - 1, 2] * a[1, 1] * a[2, I_4 - 1])
-            inva = inva.at[1, 0].set(leading * a[1, 2] * a[I_4 - 1, I_4 - 1] * a[2, 0])
-            inva = inva.at[2, 0].set(-(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 0]))
-            inva = inva.at[I_4 - 1, 0].set(leading * a[I_4 - 1, 2] * a[1, 1] * a[2, 0])
-            inva = inva.at[0, 1].set(leading * a[0, 2] * a[I_4 - 1, I_4 - 1] * a[2, 1])
-            inva = inva.at[1, 1].set(leading * a[I_4 - 1, I_4 - 1] * a[2, 2] * a[0, 0] - leading * a[I_4 - 1, I_4 - 1] * a[2, 0] * a[0, 2] - leading * a[I_4 - 1, 2] * a[0, 0] * a[2, I_4 - 1])
-            inva = inva.at[2, 1].set(-(leading * a[0, 0] * a[I_4 - 1, I_4 - 1] * a[2, 1]))
-            inva = inva.at[I_4 - 1, 1].set(leading * a[I_4 - 1, 2] * a[0, 0] * a[2, 1])
-            inva = inva.at[0, 2].set(-(leading * a[0, 2] * a[1, 1] * a[I_4 - 1, I_4 - 1]))
-            inva = inva.at[1, 2].set(-(leading * a[1, 2] * a[0, 0] * a[I_4 - 1, I_4 - 1]))
-            inva = inva.at[2, 2].set(leading * a[1, 1] * a[0, 0] * a[I_4 - 1, I_4 - 1])
-            inva = inva.at[I_4 - 1, 2].set(-(leading * a[I_4 - 1, 2] * a[0, 0] * a[1, 1]))
-            inva = inva.at[0, I_4 - 1].set(leading * a[0, 2] * a[2, I_4 - 1] * a[1, 1])
-            inva = inva.at[1, I_4 - 1].set(leading * a[1, 2] * a[2, I_4 - 1] * a[0, 0])
-            inva = inva.at[2, I_4 - 1].set(-(leading * a[2, I_4 - 1] * a[0, 0] * a[1, 1]))
-            inva = inva.at[I_4 - 1, I_4 - 1].set(leading * a[1, 1] * a[2, 2] * a[0, 0] - leading * a[1, 1] * a[2, 0] * a[0, 2] - leading * a[2, 1] * a[1, 2] * a[0, 0])
-            inva = inva.at[...].set(invfactor * inva)
+            leading, inva = _true_4((leading, inva))
+        else:
+            leading, inva = _false_4((leading, inva))
     else:
-
-        def _true_4(_c):
-            leading, inva = _c
-            leading = 1.0 / determ
-            inva = inva.at[0, 0].set(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 2] - leading * a[I_4 - 1, I_4 - 1] * a[2, 1] * a[1, 2] - leading * a[I_4 - 1, 2] * a[1, 1] * a[2, I_4 - 1])
-            inva = inva.at[1, 0].set(leading * a[1, 2] * a[I_4 - 1, I_4 - 1] * a[2, 0])
-            inva = inva.at[2, 0].set(-(leading * a[I_4 - 1, I_4 - 1] * a[1, 1] * a[2, 0]))
-            inva = inva.at[I_4 - 1, 0].set(leading * a[I_4 - 1, 2] * a[1, 1] * a[2, 0])
-            inva = inva.at[0, 1].set(leading * a[0, 2] * a[I_4 - 1, I_4 - 1] * a[2, 1])
-            inva = inva.at[1, 1].set(leading * a[I_4 - 1, I_4 - 1] * a[2, 2] * a[0, 0] - leading * a[I_4 - 1, I_4 - 1] * a[2, 0] * a[0, 2] - leading * a[I_4 - 1, 2] * a[0, 0] * a[2, I_4 - 1])
-            inva = inva.at[2, 1].set(-(leading * a[0, 0] * a[I_4 - 1, I_4 - 1] * a[2, 1]))
-            inva = inva.at[I_4 - 1, 1].set(leading * a[I_4 - 1, 2] * a[0, 0] * a[2, 1])
-            inva = inva.at[0, 2].set(-(leading * a[0, 2] * a[1, 1] * a[I_4 - 1, I_4 - 1]))
-            inva = inva.at[1, 2].set(-(leading * a[1, 2] * a[0, 0] * a[I_4 - 1, I_4 - 1]))
-            inva = inva.at[2, 2].set(leading * a[1, 1] * a[0, 0] * a[I_4 - 1, I_4 - 1])
-            inva = inva.at[I_4 - 1, 2].set(-(leading * a[I_4 - 1, 2] * a[0, 0] * a[1, 1]))
-            inva = inva.at[0, I_4 - 1].set(leading * a[0, 2] * a[2, I_4 - 1] * a[1, 1])
-            inva = inva.at[1, I_4 - 1].set(leading * a[1, 2] * a[2, I_4 - 1] * a[0, 0])
-            inva = inva.at[2, I_4 - 1].set(-(leading * a[2, I_4 - 1] * a[0, 0] * a[1, 1]))
-            inva = inva.at[I_4 - 1, I_4 - 1].set(leading * a[1, 1] * a[2, 2] * a[0, 0] - leading * a[1, 1] * a[2, 0] * a[0, 2] - leading * a[2, 1] * a[1, 2] * a[0, 0])
-            inva = inva.at[...].set(invfactor * inva)
-            return (leading, inva)
-
-        def _false_4(_c):
-            leading, inva = _c
-            return (leading, inva)
         leading, inva = lax.cond(jnp.logical_not(_ret), _true_4, _false_4, (leading, inva))
     return (inva, flag)
 
@@ -6824,132 +4633,77 @@ def _getqflx_flat_k_impl(p, c, t, gb_mol, gs_mol_sun, gs_mol_sha, qflx_sun, qflx
     cf = top_as__pbot[t - 1] / (elm_varcon__rgas * F_1PEM3 * veg_es__thm[p - 1]) * F_1PE6
     wtl = (canopystate_inst__elai_patch[p - 1] + canopystate_inst__esai_patch[p - 1]) * gb_mol
     efpot = top_as__rhobot[t - 1] * wtl * (qsatl - qaf)
+
+    def _true_6(_c):
+        rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha = _c
+
+        def _true_3(_c):
+            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = _c
+
+            def _true_1(_c):
+                rppdry_sun, qflx_sun = _c
+                rppdry_sun = veg_ws__fdry[p - 1] / gb_mol * (canopystate_inst__laisun_patch[p - 1] / (1.0 / gb_mol + 1.0 / gs_mol_sun)) / canopystate_inst__elai_patch[p - 1]
+                qflx_sun = efpot * rppdry_sun / cf
+                return (rppdry_sun, qflx_sun)
+
+            def _false_1(_c):
+                rppdry_sun, qflx_sun = _c
+                qflx_sun = jnp.float64(0.0)
+                return (rppdry_sun, qflx_sun)
+            rppdry_sun, qflx_sun = lax.cond(gs_mol_sun > 0.0, _true_1, _false_1, (rppdry_sun, qflx_sun))
+
+            def _true_2(_c):
+                rppdry_sha, qflx_sha = _c
+                rppdry_sha = veg_ws__fdry[p - 1] / gb_mol * (canopystate_inst__laisha_patch[p - 1] / (1.0 / gb_mol + 1.0 / gs_mol_sha)) / canopystate_inst__elai_patch[p - 1]
+                qflx_sha = efpot * rppdry_sha / cf
+                return (rppdry_sha, qflx_sha)
+
+            def _false_2(_c):
+                rppdry_sha, qflx_sha = _c
+                qflx_sha = jnp.float64(0.0)
+                return (rppdry_sha, qflx_sha)
+            rppdry_sha, qflx_sha = lax.cond(gs_mol_sha > 0.0, _true_2, _false_2, (rppdry_sha, qflx_sha))
+            return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha)
+
+        def _false_3(_c):
+            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = _c
+            qflx_sun = jnp.float64(0.0)
+            qflx_sha = jnp.float64(0.0)
+            return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha)
+        rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = lax.cond(jnp.logical_and(efpot > 0.0, canopystate_inst__elai_patch[p - 1] > 0.0), _true_3, _false_3, (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha))
+        return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha)
+
+    def _false_6(_c):
+        rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha = _c
+
+        def _true_4(_c):
+            gs_mol_sun, = _c
+            gs_mol_sun = gb_mol * qflx_sun * cf * canopystate_inst__elai_patch[p - 1] / (efpot * veg_ws__fdry[p - 1] * canopystate_inst__laisun_patch[p - 1] - qflx_sun * cf * canopystate_inst__elai_patch[p - 1])
+            return (gs_mol_sun,)
+
+        def _false_4(_c):
+            gs_mol_sun, = _c
+            gs_mol_sun = jnp.float64(0.0)
+            return (gs_mol_sun,)
+        gs_mol_sun, = lax.cond(qflx_sun > 0.0, _true_4, _false_4, (gs_mol_sun,))
+
+        def _true_5(_c):
+            gs_mol_sha, = _c
+            gs_mol_sha = gb_mol * qflx_sha * cf * canopystate_inst__elai_patch[p - 1] / (efpot * veg_ws__fdry[p - 1] * canopystate_inst__laisha_patch[p - 1] - qflx_sha * cf * canopystate_inst__elai_patch[p - 1])
+            return (gs_mol_sha,)
+
+        def _false_5(_c):
+            gs_mol_sha, = _c
+            gs_mol_sha = jnp.float64(0.0)
+            return (gs_mol_sha,)
+        gs_mol_sha, = lax.cond(qflx_sha > 0.0, _true_5, _false_5, (gs_mol_sha,))
+        return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha)
     if _f_concrete(havegs):
         if havegs:
-
-            def _true_3(_c):
-                rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = _c
-
-                def _true_1(_c):
-                    rppdry_sun, qflx_sun = _c
-                    rppdry_sun = veg_ws__fdry[p - 1] / gb_mol * (canopystate_inst__laisun_patch[p - 1] / (1.0 / gb_mol + 1.0 / gs_mol_sun)) / canopystate_inst__elai_patch[p - 1]
-                    qflx_sun = efpot * rppdry_sun / cf
-                    return (rppdry_sun, qflx_sun)
-
-                def _false_1(_c):
-                    rppdry_sun, qflx_sun = _c
-                    qflx_sun = jnp.float64(0.0)
-                    return (rppdry_sun, qflx_sun)
-                rppdry_sun, qflx_sun = lax.cond(gs_mol_sun > 0.0, _true_1, _false_1, (rppdry_sun, qflx_sun))
-
-                def _true_2(_c):
-                    rppdry_sha, qflx_sha = _c
-                    rppdry_sha = veg_ws__fdry[p - 1] / gb_mol * (canopystate_inst__laisha_patch[p - 1] / (1.0 / gb_mol + 1.0 / gs_mol_sha)) / canopystate_inst__elai_patch[p - 1]
-                    qflx_sha = efpot * rppdry_sha / cf
-                    return (rppdry_sha, qflx_sha)
-
-                def _false_2(_c):
-                    rppdry_sha, qflx_sha = _c
-                    qflx_sha = jnp.float64(0.0)
-                    return (rppdry_sha, qflx_sha)
-                rppdry_sha, qflx_sha = lax.cond(gs_mol_sha > 0.0, _true_2, _false_2, (rppdry_sha, qflx_sha))
-                return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha)
-
-            def _false_3(_c):
-                rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = _c
-                qflx_sun = jnp.float64(0.0)
-                qflx_sha = jnp.float64(0.0)
-                return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha)
-            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = lax.cond(jnp.logical_and(efpot > 0.0, canopystate_inst__elai_patch[p - 1] > 0.0), _true_3, _false_3, (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha))
+            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha = _true_6((rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha))
         else:
-
-            def _true_4(_c):
-                gs_mol_sun, = _c
-                gs_mol_sun = gb_mol * qflx_sun * cf * canopystate_inst__elai_patch[p - 1] / (efpot * veg_ws__fdry[p - 1] * canopystate_inst__laisun_patch[p - 1] - qflx_sun * cf * canopystate_inst__elai_patch[p - 1])
-                return (gs_mol_sun,)
-
-            def _false_4(_c):
-                gs_mol_sun, = _c
-                gs_mol_sun = jnp.float64(0.0)
-                return (gs_mol_sun,)
-            gs_mol_sun, = lax.cond(qflx_sun > 0.0, _true_4, _false_4, (gs_mol_sun,))
-
-            def _true_5(_c):
-                gs_mol_sha, = _c
-                gs_mol_sha = gb_mol * qflx_sha * cf * canopystate_inst__elai_patch[p - 1] / (efpot * veg_ws__fdry[p - 1] * canopystate_inst__laisha_patch[p - 1] - qflx_sha * cf * canopystate_inst__elai_patch[p - 1])
-                return (gs_mol_sha,)
-
-            def _false_5(_c):
-                gs_mol_sha, = _c
-                gs_mol_sha = jnp.float64(0.0)
-                return (gs_mol_sha,)
-            gs_mol_sha, = lax.cond(qflx_sha > 0.0, _true_5, _false_5, (gs_mol_sha,))
+            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha = _false_6((rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha))
     else:
-
-        def _true_6(_c):
-            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha = _c
-
-            def _true_3(_c):
-                rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = _c
-
-                def _true_1(_c):
-                    rppdry_sun, qflx_sun = _c
-                    rppdry_sun = veg_ws__fdry[p - 1] / gb_mol * (canopystate_inst__laisun_patch[p - 1] / (1.0 / gb_mol + 1.0 / gs_mol_sun)) / canopystate_inst__elai_patch[p - 1]
-                    qflx_sun = efpot * rppdry_sun / cf
-                    return (rppdry_sun, qflx_sun)
-
-                def _false_1(_c):
-                    rppdry_sun, qflx_sun = _c
-                    qflx_sun = jnp.float64(0.0)
-                    return (rppdry_sun, qflx_sun)
-                rppdry_sun, qflx_sun = lax.cond(gs_mol_sun > 0.0, _true_1, _false_1, (rppdry_sun, qflx_sun))
-
-                def _true_2(_c):
-                    rppdry_sha, qflx_sha = _c
-                    rppdry_sha = veg_ws__fdry[p - 1] / gb_mol * (canopystate_inst__laisha_patch[p - 1] / (1.0 / gb_mol + 1.0 / gs_mol_sha)) / canopystate_inst__elai_patch[p - 1]
-                    qflx_sha = efpot * rppdry_sha / cf
-                    return (rppdry_sha, qflx_sha)
-
-                def _false_2(_c):
-                    rppdry_sha, qflx_sha = _c
-                    qflx_sha = jnp.float64(0.0)
-                    return (rppdry_sha, qflx_sha)
-                rppdry_sha, qflx_sha = lax.cond(gs_mol_sha > 0.0, _true_2, _false_2, (rppdry_sha, qflx_sha))
-                return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha)
-
-            def _false_3(_c):
-                rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = _c
-                qflx_sun = jnp.float64(0.0)
-                qflx_sha = jnp.float64(0.0)
-                return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha)
-            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha = lax.cond(jnp.logical_and(efpot > 0.0, canopystate_inst__elai_patch[p - 1] > 0.0), _true_3, _false_3, (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha))
-            return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha)
-
-        def _false_6(_c):
-            rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha = _c
-
-            def _true_4(_c):
-                gs_mol_sun, = _c
-                gs_mol_sun = gb_mol * qflx_sun * cf * canopystate_inst__elai_patch[p - 1] / (efpot * veg_ws__fdry[p - 1] * canopystate_inst__laisun_patch[p - 1] - qflx_sun * cf * canopystate_inst__elai_patch[p - 1])
-                return (gs_mol_sun,)
-
-            def _false_4(_c):
-                gs_mol_sun, = _c
-                gs_mol_sun = jnp.float64(0.0)
-                return (gs_mol_sun,)
-            gs_mol_sun, = lax.cond(qflx_sun > 0.0, _true_4, _false_4, (gs_mol_sun,))
-
-            def _true_5(_c):
-                gs_mol_sha, = _c
-                gs_mol_sha = gb_mol * qflx_sha * cf * canopystate_inst__elai_patch[p - 1] / (efpot * veg_ws__fdry[p - 1] * canopystate_inst__laisha_patch[p - 1] - qflx_sha * cf * canopystate_inst__elai_patch[p - 1])
-                return (gs_mol_sha,)
-
-            def _false_5(_c):
-                gs_mol_sha, = _c
-                gs_mol_sha = jnp.float64(0.0)
-                return (gs_mol_sha,)
-            gs_mol_sha, = lax.cond(qflx_sha > 0.0, _true_5, _false_5, (gs_mol_sha,))
-            return (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha)
         rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha = lax.cond(havegs, _true_6, _false_6, (rppdry_sun, qflx_sun, rppdry_sha, qflx_sha, gs_mol_sun, gs_mol_sha))
     return (gs_mol_sun, gs_mol_sha, qflx_sun, qflx_sha)
 

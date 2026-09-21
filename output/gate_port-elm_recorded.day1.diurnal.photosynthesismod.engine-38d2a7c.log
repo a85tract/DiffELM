@@ -1,0 +1,9 @@
+fortran:photosynthesismod
+  [ok ] frontend   elm                       
+  [ok ] transform  port.elm-jax              
+  [ok ] oracle     dump-replay                 dump-replay:photosynthesismod:c69fa74d5c074cb9
+  [FAIL] verifier   differential.tolerance      failed: a dominant element is 203 ULP out (gate 32); that is where a translation defect shows, not where conditioning does; 5 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesishydraulicstress (never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it), photosynthesishydraulicstress_flat (never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
+  [ok ] store      fs-evidence                 1 verdict(s) recorded
+  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/63691d9a927f9f5da744ae44c536749ca3f4247e789c4958cf3be582e8ac5bcd.json
+
+1 unit(s), 1 verdict(s), FAILED
