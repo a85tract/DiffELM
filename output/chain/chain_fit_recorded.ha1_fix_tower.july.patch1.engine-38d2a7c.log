@@ -1,0 +1,36 @@
+1488 steps 17521..19008, read in 20 s
+  canopyhydrology: 114 params, 21 static, 43 outputs, 78 record setters
+  canopyfluxes: 328 params, 47 static, 131 outputs, 133 record setters
+  soiltemperature: 141 params, 28 static, 45 outputs, 87 record setters
+  soilfluxes: 103 params, 17 static, 33 outputs, 79 record setters
+  elm_drv_patch2col: 54 params, 7 static, 40 outputs, 46 record setters
+  hydrologynodrainage: 253 params, 55 static, 116 outputs, 116 record setters
+  hydrologydrainage: 126 params, 30 static, 35 outputs, 61 record setters
+  canopyhydrology: 34 inputs vary over the window
+  canopyfluxes: 145 inputs vary over the window
+  soiltemperature: 44 inputs vary over the window
+  soilfluxes: 38 inputs vary over the window
+  elm_drv_patch2col: 32 inputs vary over the window
+  hydrologynodrainage: 78 inputs vary over the window
+  hydrologydrainage: 21 inputs vary over the window
+  carry plan: 722 unchanged edges, 353 names carried, 533 (kernel, input) pairs from the carry
+  objective photosyns_vars__fpsn_patch patch 1: recorded window mean 10.124086 umol/m2/s = 10.5063 gC/m2/d; observation 11.07 +- 0.11 gC/m2/d (obs/model 1.05)
+  derived soilstate_vars__rootfr_patch vs recorded: max |diff| 2.220e-16, exact on 423/480 elements (roota 6, rootb 2 on pft 7)
+  forward at the start: 10.5063 gC/m2/d vs recorded 10.5063 (rel 6.7e-14); 13.6 s
+  reverse mode through the window: 849.8 s (compile included)
+    d ln GPP / d ln |veg_vp__smpsc[7]| = +0.0000   (d GPP / d ln|p| = +0.0000 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__smpso[7]| = +0.0000   (d GPP / d ln|p| = +0.0000 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__roota_par[7]| = -0.0002   (d GPP / d ln|p| = -0.0017 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__rootb_par[7]| = -0.0003   (d GPP / d ln|p| = -0.0028 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__flnr[7]| = -0.0019   (d GPP / d ln|p| = -0.0195 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__mbbopt[7]| = -0.0047   (d GPP / d ln|p| = -0.0490 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__theta_cj[7]| = -0.0084   (d GPP / d ln|p| = -0.0885 gC/m2/d per e-fold)
+  veg_vp__smpsc[7]: -224000 -> -74666.7 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5063 of 11.07 (0.0 % of the gap)
+  veg_vp__smpso[7]: -35000 -> -11666.7 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5063 of 11.07 (0.0 % of the gap)
+  veg_vp__roota_par[7]: 6 -> 2 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5066 of 11.07 (0.1 % of the gap)
+  veg_vp__rootb_par[7]: 2 -> 0.666667 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5072 of 11.07 (0.2 % of the gap)
+  veg_vp__flnr[7]: 0.1007 -> 0.0335667 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5059 of 11.07 (-0.1 % of the gap)
+  veg_vp__mbbopt[7]: 9 -> 3 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5053 of 11.07 (-0.2 % of the gap)
+  veg_vp__theta_cj[7]: 0.98 -> 0.326667 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5061 of 11.07 (-0.0 % of the gap)
+  all 7 at their favourable bounds: GPP 10.5035 of 11.07 (-0.5 % of the gap)
+  written /private/tmp/claude-501/-Users-yueqichen/2da34e81-7bea-49f1-9c32-9ea137636401/scratchpad/chain/ha1.chain_fit.json

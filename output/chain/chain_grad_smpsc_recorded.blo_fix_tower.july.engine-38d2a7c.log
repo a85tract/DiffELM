@@ -1,0 +1,24 @@
+1488 steps 87601..89088, read in 21 s
+  canopyhydrology: 114 params, 21 static, 43 outputs, 78 record setters
+  canopyfluxes: 328 params, 47 static, 131 outputs, 133 record setters
+  soiltemperature: 141 params, 28 static, 45 outputs, 87 record setters
+  soilfluxes: 103 params, 17 static, 33 outputs, 79 record setters
+  elm_drv_patch2col: 54 params, 7 static, 40 outputs, 46 record setters
+  hydrologynodrainage: 253 params, 55 static, 116 outputs, 116 record setters
+  hydrologydrainage: 126 params, 30 static, 35 outputs, 61 record setters
+  canopyhydrology: 33 inputs vary over the window
+  canopyfluxes: 146 inputs vary over the window
+  soiltemperature: 44 inputs vary over the window
+  soilfluxes: 37 inputs vary over the window
+  elm_drv_patch2col: 26 inputs vary over the window
+  hydrologynodrainage: 75 inputs vary over the window
+  hydrologydrainage: 19 inputs vary over the window
+  carry plan: 730 unchanged edges, 353 names carried, 533 (kernel, input) pairs from the carry
+  objective photosyns_vars__fpsn_patch patch 1: recorded window mean 6.906828; param veg_vp__smpsc shape (17,)
+  forward through the window: 18.1 s (compile included); kernel mean 6.906828 vs recorded 6.906828 (rel 3.7e-14)
+    final col_ws__h2osoi_liq: max |kernel - model| 8.36e-12 on scale 4.52e+02
+    final soilstate_vars__smp_l_col: max |kernel - model| 5.95e-06 on scale 2.84e+06
+    final veg_ws__h2ocan: max |kernel - model| 2.44e-17 on scale 2.44e-17
+  reverse mode through the window: 804.2 s (compile included)
+    d<photosyns_vars__fpsn_patch>/d veg_vp__smpsc[1] = -4.879895e-08; elasticity d ln obj / d ln param = 0.0018 (param -2.55e+05)
+  forward at veg_vp__smpsc[1] x 3.0: 1.5 s; window mean 6.916840 = x1.0014 of base (tangent-linear prediction x1.0036)

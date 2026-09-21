@@ -1,0 +1,45 @@
+1488 steps 17521..19008, read in 20 s
+  canopyhydrology: 114 params, 21 static, 43 outputs, 78 record setters
+  canopyfluxes: 328 params, 47 static, 131 outputs, 133 record setters
+  soiltemperature: 141 params, 28 static, 45 outputs, 87 record setters
+  soilfluxes: 103 params, 17 static, 33 outputs, 79 record setters
+  elm_drv_patch2col: 54 params, 7 static, 40 outputs, 46 record setters
+  hydrologynodrainage: 253 params, 55 static, 116 outputs, 116 record setters
+  hydrologydrainage: 126 params, 30 static, 35 outputs, 61 record setters
+  canopyhydrology: 34 inputs vary over the window
+  canopyfluxes: 145 inputs vary over the window
+  soiltemperature: 44 inputs vary over the window
+  soilfluxes: 38 inputs vary over the window
+  elm_drv_patch2col: 32 inputs vary over the window
+  hydrologynodrainage: 78 inputs vary over the window
+  hydrologydrainage: 21 inputs vary over the window
+  carry plan: 722 unchanged edges, 353 names carried, 533 (kernel, input) pairs from the carry
+  objective photosyns_vars__fpsn_patch patch 7: recorded window mean 9.649715 umol/m2/s = 10.0140 gC/m2/d; observation 11.07 +- 0.11 gC/m2/d (obs/model 1.11)
+  derived soilstate_vars__rootfr_patch vs recorded: max |diff| 2.220e-16, exact on 423/480 elements (roota 6, rootb 2 on pft 7)
+  forward at the start: 10.0140 gC/m2/d vs recorded 10.0140 (rel 1.7e-12); 14.7 s
+  reverse mode through the window: 962.8 s (compile included)
+    d ln GPP / d ln |veg_vp__smpsc[7]| = +0.0000   (d GPP / d ln|p| = +0.0000 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__smpso[7]| = +0.0000   (d GPP / d ln|p| = +0.0000 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__roota_par[7]| = +0.0071   (d GPP / d ln|p| = +0.0707 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__rootb_par[7]| = +0.0131   (d GPP / d ln|p| = +0.1312 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__flnr[7]| = +0.3762   (d GPP / d ln|p| = +3.7675 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__mbbopt[7]| = -0.4500   (d GPP / d ln|p| = -4.5062 gC/m2/d per e-fold)
+    d ln GPP / d ln |veg_vp__theta_cj[7]| = +0.8331   (d GPP / d ln|p| = +8.3431 gC/m2/d per e-fold)
+  veg_vp__smpsc[7]: -224000 -> -74666.7 (x0.3333) AT BOUND; GPP 10.0140 -> 10.0140 of 11.07 (0.0 % of the gap)
+  veg_vp__smpso[7]: -35000 -> -11666.7 (x0.3333) AT BOUND; GPP 10.0140 -> 10.0140 of 11.07 (0.0 % of the gap)
+  veg_vp__roota_par[7]: 6 -> 18 (x3) AT BOUND; GPP 10.0140 -> 10.0141 of 11.07 (0.0 % of the gap)
+  veg_vp__rootb_par[7]: 2 -> 6 (x3) AT BOUND; GPP 10.0140 -> 10.0138 of 11.07 (-0.0 % of the gap)
+  veg_vp__flnr[7]: 0.1007 -> 0.120278 (x1.194) matches 11.07 within 1.01e-04; 13 forwards so far
+  veg_vp__mbbopt[7]: 9 -> 3 (x0.3333) AT BOUND; GPP 10.0140 -> 7.4995 of 11.07 (-238.1 % of the gap)
+Traceback (most recent call last):
+  File "/Users/yueqichen/agent/recast-elm-chain-patch/case/water_path/chain_fit.py", line 215, in <module>
+    main()
+  File "/Users/yueqichen/agent/recast-elm-chain-patch/case/water_path/chain_fit.py", line 191, in main
+    th_star = brentq(f, theta0[i], b, xtol=1e-4)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yueqichen/agent/RecastEngine-elm/.venv/lib/python3.11/site-packages/scipy/optimize/_zeros_py.py", line 846, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yueqichen/agent/RecastEngine-elm/.venv/lib/python3.11/site-packages/scipy/optimize/_zeros_py.py", line 102, in f_raise
+    raise err
+ValueError: The function value at x=1.0784095813505903 is NaN; solver cannot continue.

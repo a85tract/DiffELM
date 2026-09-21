@@ -608,3 +608,24 @@ elasticities of the CanopyFluxes kernel at both sites are in recast-elm
 (`fits/elasticities_*_fix_tower_engine2da8398.json`, tabulated in the
 notes): the temperature-deactivation sensitivities that led under
 January's sun collapse, and Harvard Forest's turn negative.
+
+**The seven-link chain on both fixed-model recordings (2026-09-21, engine
+`38d2a7c`; `output/chain/`).** All seven whole-step units were re-ported to
+JAX from the recordings' staged tree and run as one differentiable month
+(recast-elm `case/water_path/`): closed over 1488 steps with no drift at
+either site (`h2osoi_liq` within 1.8e-11 of 452 at US-Blo, 2.6e-10 at
+US-Ha1; `fpsn` within 8e-11 of 20 and 1e-8 of 26), then differentiated in
+reverse through the month (13-16 min per pass). At US-Blo the month's
+elasticities equal the CanopyFluxes kernel's partials to the third digit
+(theta_cj +1.446 / +1.444, mbbopt +0.605 / +0.603, flnr +0.597 / +0.596)
+and smpsc x3 moves July GPP by x1.0014: with BTRAN at 0.99 the soil-water
+feedback the chain exists for is inactive, and the site is at the tower
+(7.17 against 7.20 +- 0.59) at default parameters. At US-Ha1 the
+deciduous patch (PFT 7, `--patch 7`; the chain's default objective on a
+two-patch column was the 15 % evergreen patch, and that run is kept as
+`*patch1*`) is 10.01 against 11.07: `flnr` x1.19 closes it, `theta_cj` at
+its physical limit of 1.0 does 39 %, and `mbbopt`'s month derivative is
+negative (-0.45) while its forward at x3 is positive, so that response is
+not monotone over the band. Every water parameter's elasticity is zero or
+within 0.013 of it at both sites. The reading is in recast-elm's two NOTES
+pages (sections dated 2026-09-21).

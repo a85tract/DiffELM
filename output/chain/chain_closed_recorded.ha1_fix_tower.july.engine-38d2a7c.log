@@ -1,0 +1,103 @@
+1488 steps 17521..19008, read in 20 s
+  canopyhydrologymod.canopyhydrology: 113 args, 43 outputs
+  canopyfluxesmod.canopyfluxes: 328 args, 131 outputs
+  soiltemperaturemod.soiltemperature: 140 args, 45 outputs
+  soilfluxesmod.soilfluxes: 103 args, 33 outputs
+  elm_driver.elm_drv_patch2col: 54 args, 40 outputs
+  hydrologynodrainagemod.hydrologynodrainage: 253 args, 116 outputs
+  hydrologydrainagemod.hydrologydrainage: 126 args, 35 outputs
+  flow audit: 724 (writer, reader, name) edges carry unchanged, 91 are rewritten outside the chain
+  canopyhydrology first call 0.7 s
+  canopyfluxes first call 3.3 s
+  soiltemperature first call 3.3 s
+  soilfluxes first call 0.3 s
+  elm_drv_patch2col first call 0.3 s
+  hydrologynodrainage first call 4.2 s
+  hydrologydrainage first call 0.7 s
+
+total 67 s
+
+== canopyhydrology: 42 outputs compared, 8 over 32 dominant ULP on some step
+    veg_ws__fdry                                  max rel-to-scale 1.0e+00 (dominant ULP 4366955449449095215) at step 18707
+    veg_ws__fwet                                  max rel-to-scale 1.0e+00 (dominant ULP 4446460715242116340) at step 18180
+    veg_ws__h2ocan                                max rel-to-scale 1.0e+00 (dominant ULP 4362897323387256832) at step 18180
+    col_es__t_soisno                              max rel-to-scale 1.6e-11 (dominant ULP 82684) at step 18958
+    veg_wf__qflx_leafdrip                         max rel-to-scale 7.9e-12 (dominant ULP 66362) at step 18804
+    veg_wf__qflx_prec_grnd                        max rel-to-scale 1.3e-12 (dominant ULP 8296) at step 18804
+    veg_wf__qflx_rain_grnd                        max rel-to-scale 1.3e-12 (dominant ULP 8296) at step 18804
+    col_ws__h2osoi_liq                            max rel-to-scale 4.1e-13 (dominant ULP 86034) at step 18958
+
+== canopyfluxes: 106 outputs compared, 81 over 32 dominant ULP on some step
+    veg_wf__qflx_tran_veg                         max rel-to-scale 1.0e+00 (dominant ULP 4298740212327165197) at step 18803
+    veg_ws__h2ocan                                max rel-to-scale 1.0e+00 (dominant ULP 4362897323387256832) at step 18179
+    frictionvel_vars__zeta_patch                  max rel-to-scale 6.9e-08 (dominant ULP 1959159536) at step 18237
+    veg_ef__eflx_sh_veg                           max rel-to-scale 3.5e-08 (dominant ULP 16056926312) at step 18957
+    frictionvel_vars__ram1_patch                  max rel-to-scale 3.2e-08 (dominant ULP 161483254) at step 18957
+    frictionvel_vars__obu_patch                   max rel-to-scale 2.5e-08 (dominant ULP 2677239291) at step 18237
+    frictionvel_vars__vpd_patch                   max rel-to-scale 2.4e-08 (dominant ULP 188012478) at step 18957
+    frictionvel_vars__u10_patch                   max rel-to-scale 1.7e-08 (dominant ULP 100202744) at step 18237
+
+== soiltemperature: 42 outputs compared, 12 over 32 dominant ULP on some step
+    col_ef__eflx_fgr12                            max rel-to-scale 7.0e-09 (dominant ULP 52933504) at step 18315
+    veg_ef__eflx_gnet                             max rel-to-scale 3.8e-09 (dominant ULP 64763427) at step 18238
+    veg_ef__dgnetdt                               max rel-to-scale 1.1e-09 (dominant ULP 8419337) at step 18957
+    col_ef__eflx_fgr                              max rel-to-scale 1.1e-10 (dominant ULP 66549177) at step 18246
+    col_es__t_grnd                                max rel-to-scale 1.6e-11 (dominant ULP 82684) at step 18957
+    col_es__t_h2osfc                              max rel-to-scale 1.6e-11 (dominant ULP 82684) at step 18957
+    col_es__t_soisno                              max rel-to-scale 1.6e-11 (dominant ULP 82684) at step 18957
+    col_es__fact                                  max rel-to-scale 8.6e-12 (dominant ULP 60753) at step 18960
+
+== soilfluxes: 28 outputs compared, 24 over 32 dominant ULP on some step
+    col_ef__errsoi                                max rel-to-scale 2.0e+00 (dominant ULP 9223180066911213105) at step 18134
+    veg_ef__eflx_lh_vege                          max rel-to-scale 1.5e+00 (dominant ULP 9218868437227405312) at step 17711
+    veg_wf__qflx_evap_can                         max rel-to-scale 1.5e+00 (dominant ULP 9218868437227405312) at step 17711
+    veg_ef__eflx_lh_vegt                          max rel-to-scale 1.0e+00 (dominant ULP 4394627159597977749) at step 18803
+    veg_ef__errsoi                                max rel-to-scale 1.0e-03 (dominant ULP 27744404766720) at step 18425
+    veg_wf__qflx_dew_grnd                         max rel-to-scale 9.7e-08 (dominant ULP 574189999) at step 18321
+    veg_ef__eflx_sh_tot                           max rel-to-scale 3.4e-08 (dominant ULP 8095478937) at step 18957
+    veg_ef__eflx_sh_tot_r                         max rel-to-scale 3.4e-08 (dominant ULP 8095478937) at step 18957
+
+== elm_drv_patch2col: 40 outputs compared, 26 over 32 dominant ULP on some step
+    col_wf__qflx_tran_veg                         max rel-to-scale 1.0e+00 (dominant ULP 4289090759485943395) at step 18707
+    col_ws__h2ocan                                max rel-to-scale 1.0e+00 (dominant ULP 4357953919108775936) at step 17706
+    veg_wf__qflx_tran_veg                         max rel-to-scale 1.0e+00 (dominant ULP 4298740212327165197) at step 18803
+    veg_ws__h2ocan                                max rel-to-scale 1.0e+00 (dominant ULP 4362897323387256832) at step 18179
+    veg_wf__qflx_dew_grnd                         max rel-to-scale 9.7e-08 (dominant ULP 574189999) at step 18321
+    col_wf__qflx_dew_grnd                         max rel-to-scale 9.7e-08 (dominant ULP 488061499) at step 18321
+    col_wf__qflx_ev_h2osfc                        max rel-to-scale 6.4e-08 (dominant ULP 295593585) at step 18957
+    col_wf__qflx_ev_snow                          max rel-to-scale 6.3e-08 (dominant ULP 295504792) at step 18957
+
+== hydrologynodrainage: 100 outputs compared, 21 over 32 dominant ULP on some step
+    col_wf__qflx_rootsoi                          max rel-to-scale 1.0e+00 (dominant ULP 4278077767052478419) at step 18707
+    soilstate_vars__rootr_col                     max rel-to-scale 1.0e+00 (dominant ULP 4595495550994984411) at step 18707
+    veg_wf__qflx_rootsoi_frac                     max rel-to-scale 1.0e+00 (dominant ULP 4607182418800017409) at step 18708
+    col_wf__qflx_gross_evap_soil                  max rel-to-scale 1.5e-09 (dominant ULP 13046805) at step 18315
+    col_wf__qflx_infl                             max rel-to-scale 1.5e-09 (dominant ULP 13046805) at step 18315
+    soilstate_vars__hk_l_col                      max rel-to-scale 9.3e-11 (dominant ULP 741171) at step 18959
+    col_es__t_grnd                                max rel-to-scale 1.6e-11 (dominant ULP 82684) at step 18957
+    col_es__t_grnd_r                              max rel-to-scale 1.6e-11 (dominant ULP 82684) at step 18957
+
+== hydrologydrainage: 31 outputs compared, 9 over 32 dominant ULP on some step
+    col_wf__qflx_infl                             max rel-to-scale 1.5e-09 (dominant ULP 13046805) at step 18315
+    col_ws__h2osoi_vol                            max rel-to-scale 1.2e-11 (dominant ULP 78602) at step 18957
+    col_ws__h2osoi_liq_depth_intg                 max rel-to-scale 1.1e-12 (dominant ULP 9556) at step 19007
+    col_wf__qflx_surf                             max rel-to-scale 4.6e-13 (dominant ULP 3418) at step 18708
+    col_wf__qflx_runoff                           max rel-to-scale 4.6e-13 (dominant ULP 3418) at step 18708
+    col_wf__qflx_runoff_r                         max rel-to-scale 4.6e-13 (dominant ULP 3418) at step 18708
+    col_ws__h2osoi_liq                            max rel-to-scale 4.1e-13 (dominant ULP 86034) at step 18957
+    col_ws__endwb                                 max rel-to-scale 2.2e-13 (dominant ULP 1199) at step 19005
+
+trajectory: max |kernel - recorded| per week / recorded scale
+  canopyhydrology      col_ws__h2osoi_liq                  w0: 1.3e-12/4.5e+02  w1: 1.3e-12/4.5e+02  w2: 4.2e-11/4.5e+02  w3: 4.2e-11/4.5e+02  w4: 2.6e-10/4.5e+02
+  canopyfluxes         energyflux_vars__btran_patch        w0: 0.0e+00/1.0e+00  w1: 0.0e+00/1.0e+00  w2: 0.0e+00/1.0e+00  w3: 0.0e+00/1.0e+00  w4: 0.0e+00/1.0e+00
+  canopyfluxes         photosyns_vars__fpsn_patch          w0: 1.0e-11/2.6e+01  w1: 1.0e-10/2.6e+01  w2: 8.1e-09/2.5e+01  w3: 2.5e-11/2.5e+01  w4: 1.1e-08/2.3e+01
+  canopyfluxes         veg_wf__qflx_tran_veg               w0: 8.8e-16/1.1e-04  w1: 2.5e-15/1.2e-04  w2: 9.4e-14/1.1e-04  w3: 9.0e-16/1.1e-04  w4: 6.0e-13/1.1e-04
+  soiltemperature      col_ws__h2osoi_liq                  w0: 1.3e-12/4.5e+02  w1: 1.3e-12/4.5e+02  w2: 4.2e-11/4.5e+02  w3: 4.2e-11/4.5e+02  w4: 2.6e-10/4.5e+02
+  elm_drv_patch2col    veg_wf__qflx_tran_veg               w0: 8.8e-16/1.1e-04  w1: 2.5e-15/1.2e-04  w2: 9.4e-14/1.1e-04  w3: 9.0e-16/1.1e-04  w4: 6.0e-13/1.1e-04
+  hydrologynodrainage  col_wf__qflx_drain                  w0: 0.0e+00/1.0e-300  w1: 0.0e+00/1.0e-300  w2: 0.0e+00/1.0e-300  w3: 0.0e+00/1.0e-300  w4: 0.0e+00/1.0e-300
+  hydrologynodrainage  col_ws__h2osoi_liq                  w0: 1.3e-12/4.5e+02  w1: 1.3e-12/4.5e+02  w2: 4.2e-11/4.5e+02  w3: 4.2e-11/4.5e+02  w4: 2.6e-10/4.5e+02
+  hydrologynodrainage  soilhydrology_vars__zwt_col         w0: 0.0e+00/8.7e+00  w1: 0.0e+00/8.6e+00  w2: 0.0e+00/8.6e+00  w3: 1.8e-15/8.6e+00  w4: 3.6e-15/8.6e+00
+  hydrologynodrainage  soilstate_vars__smp_l_col           w0: 9.6e-10/4.7e+03  w1: 9.6e-10/4.7e+03  w2: 3.4e-08/3.8e+03  w3: 1.5e-08/3.4e+03  w4: 5.1e-08/3.5e+03
+  hydrologydrainage    col_wf__qflx_drain                  w0: 2.6e-26/1.3e-10  w1: 2.6e-26/1.4e-10  w2: 5.2e-26/1.5e-10  w3: 1.1e-24/1.6e-10  w4: 1.8e-24/1.6e-10
+  hydrologydrainage    col_ws__h2osoi_liq                  w0: 1.3e-12/4.5e+02  w1: 1.3e-12/4.5e+02  w2: 4.2e-11/4.5e+02  w3: 4.2e-11/4.5e+02  w4: 2.6e-10/4.5e+02
+  hydrologydrainage    soilhydrology_vars__zwt_col         w0: 0.0e+00/8.7e+00  w1: 0.0e+00/8.6e+00  w2: 0.0e+00/8.6e+00  w3: 1.8e-15/8.6e+00  w4: 3.6e-15/8.6e+00
