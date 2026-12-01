@@ -1,8 +1,11 @@
-# elm-jax
+# DiffELM
 
 ELM's photosynthesis and, above it, its canopy fluxes, translated to
 NumPy and ported to JAX by machine, and held against the Fortran on the
 model's own run.
+
+Write-up: [ELM at Blodgett](https://a85tract.github.io/DiffELM/), a month of
+ELM differentiated and fitted to a flux tower.
 
 The Fortran is `PhotosynthesisMod.F90` and `CanopyFluxesMod.F90` of the
 E3SM Land Model (`components/elm/src/biogeophys/`, E3SM at `e508436e45`),
