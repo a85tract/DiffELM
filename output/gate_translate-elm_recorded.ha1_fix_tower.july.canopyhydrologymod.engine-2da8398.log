@@ -6,9 +6,9 @@ fortran:canopyhydrologymod
   [ok ] verifier   differential.bitexact       bit_exact: 2638224 points across 1 subprogram(s), all bit-exact
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyhydrologymod/96c9d60bf841147a24113595fb4d0178c5f079063ab9f52b3f3b0661e3725f7b.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyhydrologymod/fbb0a8f3e3b700373f48e363a418998b2021a42236383c6c002db64a388ad198.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyhydrologymod/8ea31d40bf6acd96248dd987b9fc09aa58828449d270b4c2d07b4995b5c8547c.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyhydrologymod/96c9d60bf841147a24113595fb4d0178c5f079063ab9f52b3f3b0661e3725f7b.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyhydrologymod/fbb0a8f3e3b700373f48e363a418998b2021a42236383c6c002db64a388ad198.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyhydrologymod/8ea31d40bf6acd96248dd987b9fc09aa58828449d270b4c2d07b4995b5c8547c.json
 
 1 unit(s), 3 verdict(s), all passed
 exit 0

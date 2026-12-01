@@ -2,113 +2,113 @@ photosynthesismod: adapters for ['photosynthesis', 'photosynthesishydraulicstres
 probed call sites: {'photosynthesishydraulicstress': 1, 'photosynthesis': 2}
 SourceMods/src.elm: recast_recorder.F90 CanopyFluxesMod.F90
 $ ./case.build
-Building case in directory /Users/yueqichen/agent/e3sm/cases/brazil_sp
+Building case in directory .../e3sm/cases/brazil_sp
 sharedlib_only is False
 model_only is False
 Generating component namelists as part of build
   2026-09-05 15:21:28 atm 
 Create namelist for component datm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
   2026-09-05 15:21:28 lnd 
 Create namelist for component elm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/elm/cime_config/buildnml
   2026-09-05 15:21:28 ice 
 Create namelist for component sice
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
   2026-09-05 15:21:28 ocn 
 Create namelist for component socn
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
   2026-09-05 15:21:28 rof 
 Create namelist for component srof
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
   2026-09-05 15:21:28 glc 
 Create namelist for component sglc
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
   2026-09-05 15:21:28 wav 
 Create namelist for component swav
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
   2026-09-05 15:21:28 iac 
 Create namelist for component siac
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
   2026-09-05 15:21:28 esp 
 Create namelist for component sesp
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
   2026-09-05 15:21:28 cpl 
 Create namelist for component drv
-   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+   Calling .../e3sm/E3SM/driver-mct/cime_config/buildnml
 libs from case_support_libraries []
 The model is using a deprecated method of determining support libraries, please migrate to 'CASE_SUPPORT_LIBRARIES' variable.
-Building gptl with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/gptl.bldlog.260905-152128
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.gptl
-Building mct with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/mct.bldlog.260905-152128
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.mct
-Building spio with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/spio.bldlog.260905-152128
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.spio
-Building csm_share with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/csm_share.bldlog.260905-152128
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.csm_share
-Building e3sm model with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152128
+Building gptl with output to file .../e3sm/scratch/brazil_sp/bld/gptl.bldlog.260905-152128
+   Calling .../e3sm/E3SM/share/build/buildlib.gptl
+Building mct with output to file .../e3sm/scratch/brazil_sp/bld/mct.bldlog.260905-152128
+   Calling .../e3sm/E3SM/share/build/buildlib.mct
+Building spio with output to file .../e3sm/scratch/brazil_sp/bld/spio.bldlog.260905-152128
+   Calling .../e3sm/E3SM/share/build/buildlib.spio
+Building csm_share with output to file .../e3sm/scratch/brazil_sp/bld/csm_share.bldlog.260905-152128
+   Calling .../e3sm/E3SM/share/build/buildlib.csm_share
+Building e3sm model with output to file .../e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152128
    Calling make, see top of log file for specific call
-ERROR: BUILD FAIL: build e3sm failed, cat /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152128
+ERROR: BUILD FAIL: build e3sm failed, cat .../e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152128
 $ ./case.build --clean-all
-cleaning directory /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld
+cleaning directory .../e3sm/scratch/brazil_sp/bld
 $ ./case.build
-Building case in directory /Users/yueqichen/agent/e3sm/cases/brazil_sp
+Building case in directory .../e3sm/cases/brazil_sp
 sharedlib_only is False
 model_only is False
 Generating component namelists as part of build
   2026-09-05 15:21:36 atm 
 Create namelist for component datm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
   2026-09-05 15:21:36 lnd 
 Create namelist for component elm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/elm/cime_config/buildnml
   2026-09-05 15:21:36 ice 
 Create namelist for component sice
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
   2026-09-05 15:21:36 ocn 
 Create namelist for component socn
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
   2026-09-05 15:21:36 rof 
 Create namelist for component srof
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
   2026-09-05 15:21:36 glc 
 Create namelist for component sglc
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
   2026-09-05 15:21:36 wav 
 Create namelist for component swav
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
   2026-09-05 15:21:36 iac 
 Create namelist for component siac
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
   2026-09-05 15:21:36 esp 
 Create namelist for component sesp
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
   2026-09-05 15:21:36 cpl 
 Create namelist for component drv
-   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+   Calling .../e3sm/E3SM/driver-mct/cime_config/buildnml
 libs from case_support_libraries []
 The model is using a deprecated method of determining support libraries, please migrate to 'CASE_SUPPORT_LIBRARIES' variable.
-Building gptl with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/gptl.bldlog.260905-152136
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.gptl
+Building gptl with output to file .../e3sm/scratch/brazil_sp/bld/gptl.bldlog.260905-152136
+   Calling .../e3sm/E3SM/share/build/buildlib.gptl
 Component gptl build complete with 2 warnings
-Building mct with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/mct.bldlog.260905-152136
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.mct
+Building mct with output to file .../e3sm/scratch/brazil_sp/bld/mct.bldlog.260905-152136
+   Calling .../e3sm/E3SM/share/build/buildlib.mct
 Component mct build complete with 48 warnings
-Building spio with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/spio.bldlog.260905-152136
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.spio
-Building csm_share with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/csm_share.bldlog.260905-152136
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.csm_share
-Configuring full e3sm model with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152136
+Building spio with output to file .../e3sm/scratch/brazil_sp/bld/spio.bldlog.260905-152136
+   Calling .../e3sm/E3SM/share/build/buildlib.spio
+Building csm_share with output to file .../e3sm/scratch/brazil_sp/bld/csm_share.bldlog.260905-152136
+   Calling .../e3sm/E3SM/share/build/buildlib.csm_share
+Configuring full e3sm model with output to file .../e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152136
    Calling cmake directly, see top of log file for specific call
-Building e3sm model with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152136
+Building e3sm model with output to file .../e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152136
    Calling make, see top of log file for specific call
-ERROR: BUILD FAIL: build e3sm failed, cat /Users/yueqichen/agent/e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152136
+ERROR: BUILD FAIL: build e3sm failed, cat .../e3sm/scratch/brazil_sp/bld/e3sm.bldlog.260905-152136
 Traceback (most recent call last):
-  File "/Users/yueqichen/agent/recast-elm/case/record.py", line 147, in <module>
+  File ".../recast-elm/case/record.py", line 147, in <module>
     case(["./case.build"])
-  File "/Users/yueqichen/agent/recast-elm/case/record.py", line 139, in case
+  File ".../recast-elm/case/record.py", line 139, in case
     return subprocess.run(cmd, cwd=CASE, check=check).returncode
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/yueqichen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/subprocess.py", line 571, in run
+  File "~/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/subprocess.py", line 571, in run
     raise CalledProcessError(retcode, process.args,
 subprocess.CalledProcessError: Command '['./case.build']' returned non-zero exit status 1.

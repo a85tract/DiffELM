@@ -6,8 +6,8 @@ fortran:photosynthesismod
   [ok ] verifier   differential.bitexact       bit_exact: 44928 points across 1 subprogram(s), all bit-exact; 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesishydraulicstress (never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it), photosynthesishydraulicstress_flat (never called under use_hydrstress = .false.; recorded on brazil_sp_phs (use_hydrstress = .true.), whose recording gates it), photosynthesistotal (not probed on this recording (record.py --subprograms ... photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/1872e3e23fb61744e8fba9eb0ca5f14672909775b84e39f72bfa5a060eaafec7.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/ae2ec1258caa2891cb55d29ca8bab0f89108d9f43040e81ac0bc0e899e5d4229.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/ab31576be3c6ca6554eec24dd6a8bd2a8ca763d200d4baaea7609ccc8a1b6879.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/1872e3e23fb61744e8fba9eb0ca5f14672909775b84e39f72bfa5a060eaafec7.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/ae2ec1258caa2891cb55d29ca8bab0f89108d9f43040e81ac0bc0e899e5d4229.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/ab31576be3c6ca6554eec24dd6a8bd2a8ca763d200d4baaea7609ccc8a1b6879.json
 
 1 unit(s), 3 verdict(s), all passed

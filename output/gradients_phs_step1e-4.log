@@ -1,4 +1,4 @@
-photosynthesishydraulicstress_flat from /Users/yueqichen/agent/recast-elm/output/port-elm/fortran_photosynthesismod/candidate
+photosynthesishydraulicstress_flat from .../recast-elm/output/port-elm/fortran_photosynthesismod/candidate
 sample photosynthesishydraulicstress_flat_0012.txt: phase=None, fn=4
 125 real inputs; 50 outputs
 == forward mode vs central finite difference of the NumPy adapter

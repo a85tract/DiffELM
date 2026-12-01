@@ -1,5 +1,5 @@
 {
- "recording": "/Users/yueqichen/agent/recast-elm/output/recorded.ha1_fix_tower.july",
+ "recording": ".../recast-elm/output/recorded.ha1_fix_tower.july",
  "units": [
   "canopyhydrologymod:canopyhydrology",
   "canopyfluxesmod:canopyfluxes",

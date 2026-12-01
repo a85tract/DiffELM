@@ -6,9 +6,9 @@ fortran:elm_driver
   [ok ] verifier   differential.bitexact       bit_exact: 357120 points across 1 subprogram(s), all bit-exact
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_elm_driver/42548cfea3a2c88efbdde40c10c539def31753676caa14b6a684ef7584306a1f.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_elm_driver/d88afbbe3eb8c6b1ebc66c3936be3777b666a30e4c68cf162d12a16a9fa1625f.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_elm_driver/f50bdff6eced70c769add5925e76a30212af2f511f5150cebfd5e3c64a65a57d.json
+  evidence: file://.../recast-elm/output/evidence/fortran_elm_driver/42548cfea3a2c88efbdde40c10c539def31753676caa14b6a684ef7584306a1f.json
+  evidence: file://.../recast-elm/output/evidence/fortran_elm_driver/d88afbbe3eb8c6b1ebc66c3936be3777b666a30e4c68cf162d12a16a9fa1625f.json
+  evidence: file://.../recast-elm/output/evidence/fortran_elm_driver/f50bdff6eced70c769add5925e76a30212af2f511f5150cebfd5e3c64a65a57d.json
 
 1 unit(s), 3 verdict(s), all passed
 exit 0

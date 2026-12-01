@@ -6,8 +6,8 @@ fortran:photosynthesismod
   [ok ] verifier   differential.bitexact       bit_exact: 267264 points across 1 subprogram(s), all bit-exact; 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesis (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesis_flat (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesistotal (not probed on this recording (record.py --subprograms ... photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/e5c0eaba8a092b2b2f2eab5e325523d919fa2fe7609b111e1dfd38ae622fb26c.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/b871c2bf0a5399f89ab626a25d8b66794c8dd27629228b27b017d6b668096b9a.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/3cfd95a62582184075b904881032d44939b9df66c622f981d82238b66864cc4e.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/e5c0eaba8a092b2b2f2eab5e325523d919fa2fe7609b111e1dfd38ae622fb26c.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/b871c2bf0a5399f89ab626a25d8b66794c8dd27629228b27b017d6b668096b9a.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/3cfd95a62582184075b904881032d44939b9df66c622f981d82238b66864cc4e.json
 
 1 unit(s), 3 verdict(s), all passed

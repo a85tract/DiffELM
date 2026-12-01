@@ -1,4 +1,4 @@
-photosynthesis_flat from /Users/yueqichen/agent/recast-elm/output/port-elm/fortran_photosynthesismod/candidate
+photosynthesis_flat from .../recast-elm/output/port-elm/fortran_photosynthesismod/candidate
 sample photosynthesis_flat_0001.txt: phase='sun', fn=4
 88 real inputs; 48 outputs
 == forward mode vs central finite difference of the NumPy adapter

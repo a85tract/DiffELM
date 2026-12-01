@@ -6,9 +6,9 @@ fortran:hydrologydrainagemod
   [ok ] verifier   differential.bitexact       bit_exact: 1261824 points across 1 subprogram(s), all bit-exact
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologydrainagemod/468446773668fe28877ec6617296eab9a1c0005e1b57a60396761665686a14eb.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologydrainagemod/aa13c86489d1d6edcb8ab8cc0d65ac6700138749583da6df072e9e9f393b9676.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologydrainagemod/bba9ec43e34c90697a2967c7155bb74b1b655e0f4859d5184b39e7d8a5de2da0.json
+  evidence: file://.../recast-elm/output/evidence/fortran_hydrologydrainagemod/468446773668fe28877ec6617296eab9a1c0005e1b57a60396761665686a14eb.json
+  evidence: file://.../recast-elm/output/evidence/fortran_hydrologydrainagemod/aa13c86489d1d6edcb8ab8cc0d65ac6700138749583da6df072e9e9f393b9676.json
+  evidence: file://.../recast-elm/output/evidence/fortran_hydrologydrainagemod/bba9ec43e34c90697a2967c7155bb74b1b655e0f4859d5184b39e7d8a5de2da0.json
 
 1 unit(s), 3 verdict(s), all passed
 exit 0

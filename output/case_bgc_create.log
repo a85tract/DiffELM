@@ -13,7 +13,7 @@ GLC component is Stub glacier (land ice) component
 WAV component is Stub wave component
 IAC component is Stub iac component
 ESP component is Stub external system processing (ESP) component
-Pes     specification file is /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/config_pes.xml
+Pes     specification file is .../e3sm/E3SM/components/elm/cime_config/config_pes.xml
 Machine is recast-mac
 Pes setting: grid match    is l%1x1 
 Pes setting: grid          is a%1x1_brazil_l%1x1_brazil_oi%null_r%null_g%null_w%null_z%null_m%reg 
@@ -34,19 +34,19 @@ No project info available
 No charge_account info available, using value from PROJECT
 e3sm model version found: e508436e45
 Batch_system_type is none
- Creating Case directory /Users/yueqichen/agent/e3sm/cases/brazil_bgc
+ Creating Case directory .../e3sm/cases/brazil_bgc
 Python 3.10 is recommended to run CIME. You have 3.9.
 Python 3.10 is recommended to run CIME. You have 3.9.
 Python 3.10 is recommended to run CIME. You have 3.9.
 Python 3.10 is recommended to run CIME. You have 3.9.
 Creating batch scripts
-Writing case.build script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.case.build
+Writing case.build script from input template .../e3sm/E3SM/cime_config/machines/template.case.build
 Creating file .case.build
-Writing case.run script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.case.run
+Writing case.run script from input template .../e3sm/E3SM/cime_config/machines/template.case.run
 Creating file .case.run
-Writing case.post_run_io script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.post_run_io
+Writing case.post_run_io script from input template .../e3sm/E3SM/cime_config/machines/template.post_run_io
 Creating file .case.post_run_io
-Writing case.st_archive script from input template /Users/yueqichen/agent/e3sm/E3SM/cime_config/machines/template.st_archive
+Writing case.st_archive script from input template .../e3sm/E3SM/cime_config/machines/template.st_archive
 Creating file case.st_archive
 Creating file .case.run.sh
 Creating user_nl_xxx files for components and cpl
@@ -54,159 +54,159 @@ If an old case build already exists, might want to run 'case.build --clean' befo
 Generating component namelists as part of setup
   2026-09-06 06:18:37 atm 
 Create namelist for component datm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
   2026-09-06 06:18:37 lnd 
 Create namelist for component elm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/elm/cime_config/buildnml
   2026-09-06 06:18:37 ice 
 Create namelist for component sice
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
   2026-09-06 06:18:37 ocn 
 Create namelist for component socn
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
   2026-09-06 06:18:37 rof 
 Create namelist for component srof
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
   2026-09-06 06:18:37 glc 
 Create namelist for component sglc
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
   2026-09-06 06:18:37 wav 
 Create namelist for component swav
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
   2026-09-06 06:18:37 iac 
 Create namelist for component siac
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
   2026-09-06 06:18:37 esp 
 Create namelist for component sesp
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
   2026-09-06 06:18:37 cpl 
 Create namelist for component drv
-   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+   Calling .../e3sm/E3SM/driver-mct/cime_config/buildnml
 You can now run './preview_run' to get more info on how your case will be run
 Python 3.10 is recommended to run CIME. You have 3.9.
   2026-09-06 06:18:39 atm 
 Create namelist for component datm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
   2026-09-06 06:18:39 lnd 
 Create namelist for component elm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/elm/cime_config/buildnml
   2026-09-06 06:18:39 ice 
 Create namelist for component sice
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
   2026-09-06 06:18:39 ocn 
 Create namelist for component socn
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
   2026-09-06 06:18:39 rof 
 Create namelist for component srof
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
   2026-09-06 06:18:39 glc 
 Create namelist for component sglc
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
   2026-09-06 06:18:39 wav 
 Create namelist for component swav
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
   2026-09-06 06:18:39 iac 
 Create namelist for component siac
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
   2026-09-06 06:18:39 esp 
 Create namelist for component sesp
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
   2026-09-06 06:18:39 cpl 
 Create namelist for component drv
-   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
-fetched into /Users/yueqichen/agent/e3sm/inputdata
+   Calling .../e3sm/E3SM/driver-mct/cime_config/buildnml
+fetched into .../e3sm/inputdata
 Python 3.10 is recommended to run CIME. You have 3.9.
 Loading input file list: 'Buildconf/cpl.input_data_list'
 Loading input file list: 'Buildconf/datm.input_data_list'
 Loading input file list: 'Buildconf/elm.input_data_list'
 Model elm no file specified for finidat
-Model elm missing file stream_fldfilename_ndep = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc'
-Model elm missing file stream_fldfilename_pdep = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc'
-Model elm missing file stream_fldfilename_popdens = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc'
-Model elm missing file fsoilordercon = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/paramdata/CNP_parameters_c180312.nc'
-Model elm missing file paramfile = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc'
-Model elm missing file stream_fldfilename_lightng = '/Users/yueqichen/agent/e3sm/inputdata/atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc'
+Model elm missing file stream_fldfilename_ndep = '.../e3sm/inputdata/lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc'
+Model elm missing file stream_fldfilename_pdep = '.../e3sm/inputdata/lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc'
+Model elm missing file stream_fldfilename_popdens = '.../e3sm/inputdata/lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc'
+Model elm missing file fsoilordercon = '.../e3sm/inputdata/lnd/clm2/paramdata/CNP_parameters_c180312.nc'
+Model elm missing file paramfile = '.../e3sm/inputdata/lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc'
+Model elm missing file stream_fldfilename_lightng = '.../e3sm/inputdata/atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc'
 Checking server https://web.lcrc.anl.gov/public/e3sm/inputdata/ with protocol wget
 Using protocol wget with user  and passwd 
 Connection established with nonzero code 0
 Loading input file list: 'Buildconf/cpl.input_data_list'
 Loading input file list: 'Buildconf/datm.input_data_list'
 Loading input file list: 'Buildconf/elm.input_data_list'
-Model elm missing file stream_fldfilename_ndep = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc'
-Trying to download file: 'lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc' to path '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc' using WGET protocol.
+Model elm missing file stream_fldfilename_ndep = '.../e3sm/inputdata/lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc'
+Trying to download file: 'lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc' to path '.../e3sm/inputdata/lnd/clm2/ndepdata/fndep_elm_cbgc_exp_simyr1849-2101_1.9x2.5_ssp245_c240903.nc' using WGET protocol.
 SUCCESS
 
-Model elm missing file stream_fldfilename_pdep = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc'
-Trying to download file: 'lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc' to path '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc' using WGET protocol.
+Model elm missing file stream_fldfilename_pdep = '.../e3sm/inputdata/lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc'
+Trying to download file: 'lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc' to path '.../e3sm/inputdata/lnd/clm2/pdepdata/fpdep_clm_hist_simyr2000_1.9x2.5_c150929.nc' using WGET protocol.
 SUCCESS
 
-Model elm missing file stream_fldfilename_popdens = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc'
-Trying to download file: 'lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc' to path '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc' using WGET protocol.
+Model elm missing file stream_fldfilename_popdens = '.../e3sm/inputdata/lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc'
+Trying to download file: 'lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc' to path '.../e3sm/inputdata/lnd/clm2/firedata/elmforc.Li_20181205_mod_hist_SSP2_CMIP6_hdm_0.5x0.5_AVHRR_simyr1850-2100_c240906.nc' using WGET protocol.
 SUCCESS
 
-Model elm missing file fsoilordercon = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/paramdata/CNP_parameters_c180312.nc'
-Trying to download file: 'lnd/clm2/paramdata/CNP_parameters_c180312.nc' to path '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/paramdata/CNP_parameters_c180312.nc' using WGET protocol.
+Model elm missing file fsoilordercon = '.../e3sm/inputdata/lnd/clm2/paramdata/CNP_parameters_c180312.nc'
+Trying to download file: 'lnd/clm2/paramdata/CNP_parameters_c180312.nc' to path '.../e3sm/inputdata/lnd/clm2/paramdata/CNP_parameters_c180312.nc' using WGET protocol.
 SUCCESS
 
 Model elm no file specified for finidat
-Model elm missing file paramfile = '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc'
-Trying to download file: 'lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc' to path '/Users/yueqichen/agent/e3sm/inputdata/lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc' using WGET protocol.
+Model elm missing file paramfile = '.../e3sm/inputdata/lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc'
+Trying to download file: 'lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc' to path '.../e3sm/inputdata/lnd/clm2/paramdata/clm_params.cbgc.c07292018.nc' using WGET protocol.
 SUCCESS
 
-Model elm missing file stream_fldfilename_lightng = '/Users/yueqichen/agent/e3sm/inputdata/atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc'
-Trying to download file: 'atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc' to path '/Users/yueqichen/agent/e3sm/inputdata/atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc' using WGET protocol.
+Model elm missing file stream_fldfilename_lightng = '.../e3sm/inputdata/atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc'
+Trying to download file: 'atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc' to path '.../e3sm/inputdata/atm/datm7/NASA_LIS/clmforc.Li_2012_climo1995-2011.T62.lnfm_Total_c140423.nc' using WGET protocol.
 SUCCESS
 
 Python 3.10 is recommended to run CIME. You have 3.9.
-Building case in directory /Users/yueqichen/agent/e3sm/cases/brazil_bgc
+Building case in directory .../e3sm/cases/brazil_bgc
 sharedlib_only is False
 model_only is False
 Generating component namelists as part of build
   2026-09-06 06:18:50 atm 
 Create namelist for component datm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/data_comps/datm/cime_config/buildnml
   2026-09-06 06:18:50 lnd 
 Create namelist for component elm
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/elm/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/elm/cime_config/buildnml
   2026-09-06 06:18:50 ice 
 Create namelist for component sice
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sice/cime_config/buildnml
   2026-09-06 06:18:50 ocn 
 Create namelist for component socn
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/socn/cime_config/buildnml
   2026-09-06 06:18:50 rof 
 Create namelist for component srof
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/srof/cime_config/buildnml
   2026-09-06 06:18:50 glc 
 Create namelist for component sglc
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sglc/cime_config/buildnml
   2026-09-06 06:18:50 wav 
 Create namelist for component swav
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/swav/cime_config/buildnml
   2026-09-06 06:18:50 iac 
 Create namelist for component siac
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/siac/cime_config/buildnml
   2026-09-06 06:18:50 esp 
 Create namelist for component sesp
-   Calling /Users/yueqichen/agent/e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
+   Calling .../e3sm/E3SM/components/stub_comps/sesp/cime_config/buildnml
   2026-09-06 06:18:50 cpl 
 Create namelist for component drv
-   Calling /Users/yueqichen/agent/e3sm/E3SM/driver-mct/cime_config/buildnml
+   Calling .../e3sm/E3SM/driver-mct/cime_config/buildnml
 libs from case_support_libraries []
 The model is using a deprecated method of determining support libraries, please migrate to 'CASE_SUPPORT_LIBRARIES' variable.
-Building gptl with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_bgc/bld/gptl.bldlog.260906-061850
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.gptl
+Building gptl with output to file .../e3sm/scratch/brazil_bgc/bld/gptl.bldlog.260906-061850
+   Calling .../e3sm/E3SM/share/build/buildlib.gptl
 Component gptl build complete with 2 warnings
-Building mct with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_bgc/bld/mct.bldlog.260906-061850
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.mct
+Building mct with output to file .../e3sm/scratch/brazil_bgc/bld/mct.bldlog.260906-061850
+   Calling .../e3sm/E3SM/share/build/buildlib.mct
 Component mct build complete with 48 warnings
-Building spio with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_bgc/bld/spio.bldlog.260906-061850
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.spio
-Building csm_share with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_bgc/bld/csm_share.bldlog.260906-061850
-   Calling /Users/yueqichen/agent/e3sm/E3SM/share/build/buildlib.csm_share
-Configuring full e3sm model with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_bgc/bld/e3sm.bldlog.260906-061850
+Building spio with output to file .../e3sm/scratch/brazil_bgc/bld/spio.bldlog.260906-061850
+   Calling .../e3sm/E3SM/share/build/buildlib.spio
+Building csm_share with output to file .../e3sm/scratch/brazil_bgc/bld/csm_share.bldlog.260906-061850
+   Calling .../e3sm/E3SM/share/build/buildlib.csm_share
+Configuring full e3sm model with output to file .../e3sm/scratch/brazil_bgc/bld/e3sm.bldlog.260906-061850
    Calling cmake directly, see top of log file for specific call
-Building e3sm model with output to file /Users/yueqichen/agent/e3sm/scratch/brazil_bgc/bld/e3sm.bldlog.260906-061850
+Building e3sm model with output to file .../e3sm/scratch/brazil_bgc/bld/e3sm.bldlog.260906-061850
    Calling make, see top of log file for specific call
 Total build time: 108.898441 seconds
 MODEL BUILD HAS FINISHED SUCCESSFULLY

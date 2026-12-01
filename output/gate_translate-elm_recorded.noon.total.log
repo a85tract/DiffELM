@@ -6,8 +6,8 @@ fortran:photosynthesismod
   [ok ] verifier   differential.bitexact       bit_exact: 162816 points across 2 subprogram(s), all bit-exact; 5 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesishydraulicstress (never called under the case's flags (use_hydrstress = .false., use_c13 = .false.); its own state object params_inst is of a type private to the module, which no recorder can use-associate -- a later unit under its own case), photosynthesishydraulicstress_flat (never called under the case's flags (use_hydrstress = .false., use_c13 = .false.); its own state object params_inst is of a type private to the module, which no recorder can use-associate -- a later unit under its own case), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/675f895224ba20d124084533b085a066b82b1a4ef579a8aef37349ef99ed6b62.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/49ccbd36b7380a1a33b5badb5af233dd774c86cd44a4914a3f92e977901d3f52.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/c5830a1143fcbd926da3439b6ea227d70760548463a466ac560e5be3e201c8ca.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/675f895224ba20d124084533b085a066b82b1a4ef579a8aef37349ef99ed6b62.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/49ccbd36b7380a1a33b5badb5af233dd774c86cd44a4914a3f92e977901d3f52.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/c5830a1143fcbd926da3439b6ea227d70760548463a466ac560e5be3e201c8ca.json
 
 1 unit(s), 3 verdict(s), all passed

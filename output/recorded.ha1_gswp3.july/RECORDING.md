@@ -1,5 +1,5 @@
-case: /Users/yueqichen/agent/e3sm/cases/us_ha1_gswp3
-run: /Users/yueqichen/agent/e3sm/scratch/us_ha1_gswp3/run
+case: .../e3sm/cases/us_ha1_gswp3
+run: .../e3sm/scratch/us_ha1_gswp3/run
 compiler: gnu
 E3SM: e508436e45
 calls per probe: 1500

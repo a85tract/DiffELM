@@ -6,8 +6,8 @@ fortran:canopyfluxesmod
   [ok ] verifier   differential.bitexact       bit_exact: 82192 points across 1 subprogram(s), all bit-exact
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/fcc623429726b28e829c237b6b948afaf401a5bb4f9fc568b5d389b1897e1ce2.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/fb9f4f7fdbfb99e29fa5e0cd7508f429f5260739de3a4ef91ae3d566047f5f1b.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/8594df2361b67fd79104af074815ce7420b957b3ab4d21788434ab8df35e0ab5.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyfluxesmod/fcc623429726b28e829c237b6b948afaf401a5bb4f9fc568b5d389b1897e1ce2.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyfluxesmod/fb9f4f7fdbfb99e29fa5e0cd7508f429f5260739de3a4ef91ae3d566047f5f1b.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyfluxesmod/8594df2361b67fd79104af074815ce7420b957b3ab4d21788434ab8df35e0ab5.json
 
 1 unit(s), 3 verdict(s), all passed

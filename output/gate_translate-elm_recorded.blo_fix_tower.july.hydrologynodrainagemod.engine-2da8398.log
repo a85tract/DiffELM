@@ -3,7 +3,7 @@ fortran:hydrologynodrainagemod
   [ok ] transform  translate.elm             
   [FAIL] verifier   static.rwset                failed: 1/3 blocks disagree: store_tsl_moisture/B001
   [ok ] store      fs-evidence                 1 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologynodrainagemod/9f80968ed89cb7f909205eab2bd29814cfadbe1d98fdcc63978303195a1bbc13.json
+  evidence: file://.../recast-elm/output/evidence/fortran_hydrologynodrainagemod/9f80968ed89cb7f909205eab2bd29814cfadbe1d98fdcc63978303195a1bbc13.json
 
 1 unit(s), 1 verdict(s), FAILED
 exit 1

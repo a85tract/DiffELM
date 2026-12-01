@@ -1,6 +1,6 @@
-engine: e3c6717 (/Users/yueqichen/agent/RecastEngine-Pro)
-staged: /Users/yueqichen/agent/recast-elm/output/staged
-baseline: /Users/yueqichen/agent/e3sm/elm-jax/output
+engine: e3c6717 (.../RecastEngine-Pro)
+staged: .../recast-elm/output/staged
+baseline: .../e3sm/elm-jax/output
 port-elm (port.elm-jax):
   117 identical, 34 changed, 0 new, 0 gone
     ~ annualfluxdribbler_jax_runtime.py: 1024 lines

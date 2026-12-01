@@ -1,5 +1,5 @@
-case: /Users/yueqichen/agent/e3sm/cases/us_blo_fix_tower_uniformroots
-run: /Users/yueqichen/agent/e3sm/scratch/us_blo_fix_tower_uniformroots/run
+case: .../e3sm/cases/us_blo_fix_tower_uniformroots
+run: .../e3sm/scratch/us_blo_fix_tower_uniformroots/run
 compiler: gnu
 E3SM: e508436e45
 calls per probe: 1488

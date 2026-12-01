@@ -6,9 +6,9 @@ fortran:hydrologynodrainagemod
   [ok ] verifier   differential.bitexact       bit_exact: 4577087 points across 1 subprogram(s), all bit-exact; 2 subprogram(s) ungated, no reference: eval_tsl_moist_tend (public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it), store_tsl_moisture (public in ELM, not probed by this recording; called only inside hydrologynodrainage, whose replay compares it)
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologynodrainagemod/f5d5622bb6414c5114636b86e21bbf5b7c50449963cdcce752d0f1e149c52fb2.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologynodrainagemod/80cf6dcc993a03f4259603af1e92617849501126bc72f7e47a56c16d1e1e9458.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_hydrologynodrainagemod/07d43a07bbbbe338799e09b2b6d42e9a3a8953c1b4aee5b10bbc72055422dcb7.json
+  evidence: file://.../recast-elm/output/evidence/fortran_hydrologynodrainagemod/f5d5622bb6414c5114636b86e21bbf5b7c50449963cdcce752d0f1e149c52fb2.json
+  evidence: file://.../recast-elm/output/evidence/fortran_hydrologynodrainagemod/80cf6dcc993a03f4259603af1e92617849501126bc72f7e47a56c16d1e1e9458.json
+  evidence: file://.../recast-elm/output/evidence/fortran_hydrologynodrainagemod/07d43a07bbbbe338799e09b2b6d42e9a3a8953c1b4aee5b10bbc72055422dcb7.json
 
 1 unit(s), 3 verdict(s), all passed
 exit 0

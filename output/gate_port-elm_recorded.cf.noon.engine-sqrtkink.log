@@ -4,7 +4,7 @@ fortran:canopyfluxesmod
   [ok ] oracle     dump-replay                 dump-replay:canopyfluxesmod:bcb6a0c8c44b293a
   [ok ] verifier   differential.tolerance      toleranced: a dominant element is 1115 ULP out (gate 32) and max_rel=4.376e-14 (gate 1e-12), both inside the reference's own spread under its transcendentals' measured ULP envelope (6422528 ULP, 2.658e-11 relative, on the worst recorded samples): conditioning, not a defect
   [ok ] store      fs-evidence                 1 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/29a6dde23c025fa74a1a3f94ecab0686bbf30b023fba5193c69aea675a6318df.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyfluxesmod/29a6dde23c025fa74a1a3f94ecab0686bbf30b023fba5193c69aea675a6318df.json
 
 1 unit(s), 1 verdict(s), all passed
 exit 0

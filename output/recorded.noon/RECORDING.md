@@ -1,5 +1,5 @@
-case: /Users/yueqichen/agent/e3sm/cases/brazil_sp
-run: /Users/yueqichen/agent/e3sm/scratch/brazil_sp/run
+case: .../e3sm/cases/brazil_sp
+run: .../e3sm/scratch/brazil_sp/run
 compiler: gnu
 E3SM: e508436e45
 calls per probe: 96

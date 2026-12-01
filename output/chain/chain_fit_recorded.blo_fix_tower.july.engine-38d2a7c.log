@@ -32,14 +32,14 @@
   veg_vp__flnr[1]: 0.0509 -> 0.0513108 (x1.008) matches 7.2 within 1.17e-04; 13 forwards so far
   veg_vp__mbbopt[1]: 9 -> 9.06032 (x1.007) matches 7.2 within 1.21e-04; 20 forwards so far
 Traceback (most recent call last):
-  File "/Users/yueqichen/agent/recast-elm/case/water_path/chain_fit.py", line 213, in <module>
+  File ".../recast-elm/case/water_path/chain_fit.py", line 213, in <module>
     main()
-  File "/Users/yueqichen/agent/recast-elm/case/water_path/chain_fit.py", line 189, in main
+  File ".../recast-elm/case/water_path/chain_fit.py", line 189, in main
     th_star = brentq(f, theta0[i], b, xtol=1e-4)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/yueqichen/agent/RecastEngine-elm/.venv/lib/python3.11/site-packages/scipy/optimize/_zeros_py.py", line 846, in brentq
+  File ".../RecastEngine-elm/.venv/lib/python3.11/site-packages/scipy/optimize/_zeros_py.py", line 846, in brentq
     r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/yueqichen/agent/RecastEngine-elm/.venv/lib/python3.11/site-packages/scipy/optimize/_zeros_py.py", line 102, in f_raise
+  File ".../RecastEngine-elm/.venv/lib/python3.11/site-packages/scipy/optimize/_zeros_py.py", line 102, in f_raise
     raise err
 ValueError: The function value at x=1.0784095813505903 is NaN; solver cannot continue.

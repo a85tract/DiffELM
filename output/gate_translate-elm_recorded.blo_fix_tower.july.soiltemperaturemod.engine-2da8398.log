@@ -3,7 +3,7 @@ fortran:soiltemperaturemod
   [ok ] transform  translate.elm             
   [FAIL] verifier   static.rwset                failed: 3/56 blocks disagree: assemblematrixfromsubmatrices/B001, setmatrix_standingsurfacewater/B002, setmatrix_standingsurfacewater_soil/B002
   [ok ] store      fs-evidence                 1 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_soiltemperaturemod/389068c55dafeab2e3e831582aaba7e07d1877b58942597e06cf5ce12605cdc0.json
+  evidence: file://.../recast-elm/output/evidence/fortran_soiltemperaturemod/389068c55dafeab2e3e831582aaba7e07d1877b58942597e06cf5ce12605cdc0.json
 
 1 unit(s), 1 verdict(s), FAILED
 exit 1

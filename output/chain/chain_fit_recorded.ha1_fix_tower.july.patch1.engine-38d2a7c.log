@@ -33,4 +33,4 @@
   veg_vp__mbbopt[7]: 9 -> 3 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5053 of 11.07 (-0.2 % of the gap)
   veg_vp__theta_cj[7]: 0.98 -> 0.326667 (x0.3333) AT BOUND; GPP 10.5063 -> 10.5061 of 11.07 (-0.0 % of the gap)
   all 7 at their favourable bounds: GPP 10.5035 of 11.07 (-0.5 % of the gap)
-  written /private/tmp/claude-501/-Users-yueqichen/2da34e81-7bea-49f1-9c32-9ea137636401/scratchpad/chain/ha1.chain_fit.json
+  written .../scratchpad/chain/ha1.chain_fit.json

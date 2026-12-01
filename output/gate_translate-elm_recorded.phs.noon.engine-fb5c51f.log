@@ -6,8 +6,8 @@ fortran:photosynthesismod
   [ok ] verifier   differential.bitexact       bit_exact: 267264 points across 1 subprogram(s), all bit-exact; 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesis (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesis_flat (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesistotal (not probed on this recording (record.py --subprograms ... photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
   [ok ] verifier   symbolic.notary             symbolic: no rewrites to notarize; the translation is print-order faithful
   [ok ] store      fs-evidence                 3 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/e8bdaf8231a30adca1e3cb385086cfdb717f9ca13621213a4791101d55fdb44b.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/e778ae7fa2275570862a7dc15f37b77ed009d076beb3f78a142402a90c6006c9.json
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/b734506049ed0a3e3eb947880bb24b28552e93d16661210db20e814c2a37cd5f.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/e8bdaf8231a30adca1e3cb385086cfdb717f9ca13621213a4791101d55fdb44b.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/e778ae7fa2275570862a7dc15f37b77ed009d076beb3f78a142402a90c6006c9.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/b734506049ed0a3e3eb947880bb24b28552e93d16661210db20e814c2a37cd5f.json
 
 1 unit(s), 3 verdict(s), all passed

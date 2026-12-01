@@ -9,11 +9,11 @@ verify: 21.7s for 1488 samples = 0.01 s/sample; failed: a dominant element is 43
    Ordered by: internal time
    List reduced from 6781 to 35 due to restriction <35>
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-       39    2.099    0.054    2.099    0.054 /Users/yueqichen/agent/RecastEngine-elm/.venv/lib/python3.11/site-packages/jax/_src/compiler.py:292(backend_compile_and_load)
-   272304    1.381    0.000    1.818    0.000 /Users/yueqichen/agent/RecastEngine-elm/.venv/lib/python3.11/site-packages/jax/_src/dispatch.py:81(apply_primitive)
-        7    1.301    0.186   19.834    2.833 /Users/yueqichen/agent/RecastEngine-elm/src/recast/verify/bitexact.py:1342(_compare_subprogram)
-   198120    0.980    0.000    3.206    0.000 /Users/yueqichen/agent/RecastEngine-elm/src/recast/verify/ulp.py:54(ulp_audit)
-     1488    0.722    0.000    9.990    0.007 /private/tmp/claude-501/-Users-yueqichen-agent-RecastEngine-Pro/48c23157-73c5-40c8-9eea-8ab67d6b3764/scratchpad/prof_recorded.blo_gswp3.july_1488/candidat
+       39    2.099    0.054    2.099    0.054 .../RecastEngine-elm/.venv/lib/python3.11/site-packages/jax/_src/compiler.py:292(backend_compile_and_load)
+   272304    1.381    0.000    1.818    0.000 .../RecastEngine-elm/.venv/lib/python3.11/site-packages/jax/_src/dispatch.py:81(apply_primitive)
+        7    1.301    0.186   19.834    2.833 .../RecastEngine-elm/src/recast/verify/bitexact.py:1342(_compare_subprogram)
+   198120    0.980    0.000    3.206    0.000 .../RecastEngine-elm/src/recast/verify/ulp.py:54(ulp_audit)
+     1488    0.722    0.000    9.990    0.007 .../scratchpad/prof_recorded.blo_gswp3.july_1488/candidat
   1503662    0.651    0.000    0.651    0.000 {built-in method numpy.asarray}
-295344/295221    0.598    0.000    4.978    0.000 /Users/yueqichen/agent/RecastEngine-elm/.venv/lib/python3.11/site-packages/jax/_src/core.py:660(bind)
+295344/295221    0.598    0.000    4.978    0.000 .../RecastEngine-elm/.venv/lib/python3.11/site-packages/jax/_src/core.py:660(bind)
       376    0.531    0.001    0.531    0.001 {built-in method builtins.compile}

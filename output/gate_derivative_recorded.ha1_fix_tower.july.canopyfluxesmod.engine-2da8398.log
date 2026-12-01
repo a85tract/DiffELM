@@ -4,7 +4,7 @@ fortran:canopyfluxesmod
   [ok ] oracle     dump-replay                 dump-replay:canopyfluxesmod:69c7631fb33283ca
   [FAIL] verifier   differential.tolerance      failed: a dominant element is 4362897323387256832 ULP out (gate 32); that is where a translation defect shows, not where conditioning does
   [ok ] store      fs-evidence                 1 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_canopyfluxesmod/654960e63798a7374cf61e5004efda24645e3aaa0f741b075216aad220ba1737.json
+  evidence: file://.../recast-elm/output/evidence/fortran_canopyfluxesmod/654960e63798a7374cf61e5004efda24645e3aaa0f741b075216aad220ba1737.json
 
 1 unit(s), 1 verdict(s), FAILED
 exit 1

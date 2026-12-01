@@ -1,5 +1,5 @@
-case: /Users/yueqichen/agent/e3sm/cases/us_ha1_fix_tower
-run: /Users/yueqichen/agent/e3sm/scratch/us_ha1_fix_tower/run
+case: .../e3sm/cases/us_ha1_fix_tower
+run: .../e3sm/scratch/us_ha1_fix_tower/run
 compiler: gnu
 E3SM: e508436e45
 calls per probe: 1488

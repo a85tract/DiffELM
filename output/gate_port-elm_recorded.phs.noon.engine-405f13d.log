@@ -4,6 +4,6 @@ fortran:photosynthesismod
   [ok ] oracle     dump-replay                 dump-replay:photosynthesismod:b696f6d3b44bcf8d
   [ok ] verifier   differential.tolerance      ulp_bounded: every one of 72960 points within 23 ULP (gate 32); 7 subprogram(s) ungated, no reference: fractionation (C13 fractionation: never called under use_c13 = .false.), fractionation_flat (C13 fractionation: never called under use_c13 = .false.), photosynthesis (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesis_flat (never called under use_hydrstress = .true.; recorded on brazil_sp, whose recordings gate it), photosynthesistotal (not probed on this recording (record.py --subprograms ... photosynthesistotal records it); the canopy sums, no solver), photosynthesistotal_flat (not probed on this recording; see photosynthesistotal), plc (vulnerability curve of the hydraulic-stress path; a function, not a subroutine an adapter wraps, and never called under use_hydrstress = .false.)
   [ok ] store      fs-evidence                 1 verdict(s) recorded
-  evidence: file:///Users/yueqichen/agent/recast-elm/output/evidence/fortran_photosynthesismod/339f3df4e17295b4ad4ac4a8d9b7319f263b1c9b5206ba0a333a60aa8d1e3db8.json
+  evidence: file://.../recast-elm/output/evidence/fortran_photosynthesismod/339f3df4e17295b4ad4ac4a8d9b7319f263b1c9b5206ba0a333a60aa8d1e3db8.json
 
 1 unit(s), 1 verdict(s), all passed
